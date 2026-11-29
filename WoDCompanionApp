@@ -577,19 +577,19 @@
                     <div class="line-content" id="lineContent">
                         <div class="section-heading">
                             <h2 id="lineContentTitle">Vampiro: La Mascarada</h2>
-                            <span id="lineContentEdition">V20</span>
+                            <span id="lineContentEdition"></span>
                         </div>
+
                         <div class="tabs" id="lineInfoSelectors">
-                            <button class="tab-button active" data-info="overview">Descripción</button>
+                            <button class="tab-button active" data-info="description">Descripción</button>
+                            <button class="tab-button" data-info="setting">Ambientación</button>
                             <button class="tab-button" data-info="rules">Reglas</button>
-                            <button class="tab-button" data-info="traits">Rasgos y poderes</button>
+                            <button class="tab-button" data-info="powers">Poderes</button>
+                            <button class="tab-button" data-info="recommended">Recomendados</button>
                         </div>
-                        <div class="info-panel">
-                            <h3 id="lineInfoTitle">Descripción general</h3>
-                            <p id="lineInfoText">
-                                Información general de la línea de juego seleccionada.
-                            </p>
-                        </div>
+
+                        <div id="lineInfoContent"></div>
+
                     </div>
                 </section>
 
@@ -2859,7 +2859,281 @@
         ];
         
         // --- DISCIPLINAS ---
+        const disciplne = {
+            id: "disciplines", name: "Disciplinas",
+            description: "Las Disciplinas son capacidades sobrenaturales propias de los vampiros, manifestaciones del poder de la sangre que les permiten realizar hazañas imposibles para los mortales. Cada Disciplina representa un ámbito distinto de poder, como dominar la mente, percibir lo sobrenatural, controlar a las bestias, manipular las sombras o desarrollar capacidades físicas extraordinarias. Se adquieren y perfeccionan mediante la experiencia y el gasto de puntos de experiencia. Cada Disciplina posee distintos niveles de poder, y cada nivel otorga nuevas facultades o mejora las ya existentes. Su disponibilidad y facilidad de aprendizaje dependen del clan, la generación y las circunstancias del personaje."
+        };
+        // --- ANIMALISMO ---
+        const disciplineAnimalism = {
+            id: "disciplineAnimalism", name: "Animalismo", source: ["vampire", "core"],
+            description: "El Animalismo permite a los vampiros comunicarse, influir y controlar animales, además de interactuar con la Bestia que reside en todos los seres sobrenaturales.",
+            power: [
+                { rank: 1, name: "Susurros Salvajes", description: "Permite percibir y comprender mejor los impulsos, emociones y comportamiento de los animales.", system: "Facilita la comunicación empática y la interpretación del comportamiento animal. La interacción depende de la naturaleza de la criatura y la situación." },
+                { rank: 2, name: "Llamada", description: "Permite atraer animales de una especie determinada mediante una llamada sobrenatural.", system: "El usuario convoca animales de una especie elegida que puedan percibir la llamada y encontrarse en las proximidades. Su llegada y comportamiento dependen del entorno." },
+                { rank: 3, name: "Canto de Serenidad", description: "Permite calmar temporalmente la Bestia de otro ser, reduciendo su agresividad e impulsividad.", system: "Se emplea una tirada apropiada contra la resistencia del objetivo. Puede apaciguar estados de frenesí o agitación, según el contexto." },
+                { rank: 4, name: "Comunión de Espíritus", description: "Permite transferir la conciencia del vampiro a un animal y percibir el mundo a través de sus sentidos.", system: "El vampiro proyecta su conciencia sobre un animal. Su cuerpo permanece vulnerable mientras utiliza los sentidos y capacidades de la criatura." },
+                { rank: 5, name: "Expulsar a la Bestia", description: "Permite proyectar la Bestia propia sobre otro individuo, desplazando su impulso destructivo.", system: "Puede inducir una crisis de naturaleza bestial en otro sujeto. El resultado depende de la resistencia del objetivo y de las circunstancias." }
+            ]
+        };
+
+        // --- AUSPEX ---
+        const disciplineAuspex = {
+            id: "disciplineAuspex", name: "Auspex", source: ["vampire", "core"],
+            description: "Auspex es la Disciplina de la percepción sobrenatural, la sensibilidad psíquica y la comprensión de aquello que los sentidos ordinarios no pueden revelar.",
+            power: [
+                { rank: 1, name: "Sentidos Agudizados", description: "Amplifica los sentidos naturales, permitiendo detectar estímulos que normalmente pasarían inadvertidos.", system: "Mejora la percepción sensorial. El exceso de estímulos puede resultar abrumador y determinadas circunstancias pueden perjudicar la percepción." },
+                { rank: 2, name: "Percepción del Aura", description: "Permite observar el aura de seres vivos y sobrenaturales, revelando indicios de su estado emocional y naturaleza.", system: "La observación del aura permite interpretar colores, patrones y anomalías. La lectura depende de los éxitos obtenidos y de las características del sujeto." },
+                { rank: 3, name: "Toque del Espíritu", description: "Permite obtener impresiones psíquicas de objetos, lugares y elementos que han estado vinculados a acontecimientos o personas.", system: "El contacto proporciona impresiones subjetivas de la historia o emociones asociadas al objeto. La información obtenida depende de los éxitos." },
+                { rank: 4, name: "Telepatía", description: "Permite establecer contacto mental y transmitir o captar pensamientos de otros individuos.", system: "Permite leer pensamientos superficiales o establecer comunicación mental. La resistencia, distancia y naturaleza del sujeto pueden afectar el resultado." },
+                { rank: 5, name: "Clarividencia", description: "Permite percibir acontecimientos, lugares o personas distantes mediante una percepción extrasensorial.", system: "El vampiro concentra su percepción en un lugar o sujeto distante. La claridad y precisión de las visiones dependen de los éxitos y de las circunstancias." }
+            ]
+        };
+
+        // --- CELERIDAD ---
+        const disciplineCelerity = {
+            id: "disciplineCelerity", name: "Celeridad", source: ["vampire", "core"],
+            description: "Celeridad permite a los vampiros desplazarse y actuar a velocidades sobrenaturales, superando los límites físicos de los mortales.",
+            power: [
+                { rank: 1, name: "Rapidez Sobrenatural", description: "El vampiro comienza a moverse y reaccionar a velocidades extraordinarias.", system: "Permite realizar acciones físicas adicionales o incrementar la rapidez de movimiento conforme a las reglas de Celeridad aplicables." },
+                { rank: 2, name: "Movimiento Extraordinario", description: "La velocidad sobrenatural permite ejecutar secuencias físicas que resultarían imposibles para un humano.", system: "Amplía la capacidad de efectuar acciones físicas adicionales durante turnos de combate, según el nivel de Celeridad." },
+                { rank: 3, name: "Velocidad Sobrenatural", description: "El vampiro supera ampliamente la velocidad de movimiento de los seres humanos.", system: "Permite realizar acciones adicionales de acuerdo con las reglas de Celeridad y la estructura de turnos." },
+                { rank: 4, name: "Reflejos Sobrehumanos", description: "El vampiro se desplaza y reacciona a una velocidad difícil de seguir.", system: "Incrementa las posibilidades de actuar rápidamente y realizar acciones adicionales, conforme a las reglas de la Disciplina." },
+                { rank: 5, name: "Dominio de la Velocidad", description: "La velocidad del vampiro alcanza un nivel excepcional, permitiéndole ejecutar múltiples acciones físicas en un breve intervalo.", system: "La capacidad de acciones adicionales alcanza su máxima expresión dentro de las reglas de Celeridad." }
+            ]
+        };
+
+        // --- QUIMERISMO ---
+        const disciplineChimerstry = {
+            id: "disciplineChimerstry", name: "Quimerismo", source: ["vampire", "core"],
+            description: "Quimerismo permite al Ravnos manipular la percepción mediante ilusiones que pueden afectar uno o varios sentidos.",
+            power: [
+                { rank: 1, name: "Ignis Fatuus", description: "Permite crear ilusiones visuales estáticas y sencillas.", system: "Produce una ilusión visual limitada. Su complejidad y credibilidad dependen de la concentración, la imaginación y los éxitos." },
+                { rank: 2, name: "Fata Morgana", description: "Permite crear ilusiones que incorporan múltiples sentidos, haciéndolas mucho más convincentes.", system: "Las ilusiones pueden incluir estímulos sensoriales adicionales. La interacción y el escrutinio pueden revelar inconsistencias." },
+                { rank: 3, name: "Aparición", description: "Permite crear ilusiones animadas y capaces de reaccionar de manera limitada.", system: "Las ilusiones pueden moverse e interactuar de forma simulada. Su complejidad queda limitada por la capacidad del usuario." },
+                { rank: 4, name: "Permanencia", description: "Permite mantener una ilusión durante períodos prolongados, incluso cuando el vampiro deja de concentrarse.", system: "Una ilusión puede persistir sin concentración continua, aunque su estabilidad y duración dependen de la ejecución." },
+                { rank: 5, name: "Realidad", description: "Permite proyectar una ilusión de tal intensidad que puede afectar la experiencia física de sus víctimas.", system: "Las ilusiones pueden generar consecuencias aparentes o tangibles para los afectados. Su alcance y efectos dependen de la tirada y las limitaciones del poder." }
+            ]
+        };
+
+        // --- DAIMONION ---
+        const disciplineDaimonion = {
+            id: "disciplineDaimonion", name: "Daimonion", source: ["vampire", "clanBookBaali"],
+            description: "Daimonion es una Disciplina asociada a los Baali, vinculada a fuerzas infernales, corrupción, percepción sobrenatural y manifestaciones destructivas.",
+            power: [
+                { rank: 1, name: "Ojo del Infierno", description: "Permite percibir indicios de corrupción, influencias sobrenaturales y determinados rastros ocultos.", system: "La percepción sobrenatural permite identificar señales de influencias o anomalías asociadas a fuerzas oscuras. La información depende de los éxitos." },
+                { rank: 2, name: "Aversión", description: "Permite generar una reacción sobrenatural de rechazo, temor o repulsión.", system: "El efecto induce una respuesta emocional o instintiva en el blanco. La intensidad depende de la tirada y de la resistencia." },
+                { rank: 3, name: "Conflagración", description: "Permite invocar una manifestación destructiva de naturaleza infernal.", system: "Produce una manifestación sobrenatural ofensiva. Sus efectos se resuelven mediante las reglas de daño y las particularidades del poder." },
+                { rank: 4, name: "Corrupción", description: "Permite alterar o degradar aspectos de la naturaleza física, espiritual o emocional de un objetivo.", system: "El poder induce una alteración sobrenatural en el objetivo. Su magnitud, duración y resistencia dependen del efecto y de los éxitos." },
+                { rank: 5, name: "Invocar al Horrendo", description: "Permite convocar o manifestar una presencia sobrenatural de naturaleza infernal.", system: "El poder permite producir una manifestación vinculada a entidades infernales. La entidad, sus características y su comportamiento dependen de las condiciones del efecto." }
+            ]
+        };
+
+        // --- DEMENTACIÓN ---
+        const disciplineDementation = {
+            id: "disciplineDementation", name: "Dementación", source: ["vampire", "core"],
+            description: "Dementación permite alterar la percepción, las emociones y la estabilidad mental de otros individuos, manifestando la naturaleza perturbadora del Malkavian.",
+            power: [
+                { rank: 1, name: "Pasión", description: "Permite intensificar o alterar las emociones de un individuo.", system: "Modifica las emociones del blanco. La intensidad y duración dependen de los éxitos y de la resistencia del sujeto." },
+                { rank: 2, name: "Confusión", description: "Permite perturbar la percepción, el pensamiento y la concentración de una víctima.", system: "El blanco experimenta confusión mental y dificultades para mantener el control de sus acciones. Se resuelve según la resistencia y los éxitos." },
+                { rank: 3, name: "Ojos del Caos", description: "Permite percibir patrones, conexiones y anomalías ocultas en aquello que parece desordenado.", system: "El vampiro interpreta patrones y conexiones a través de una percepción sobrenatural. La profundidad de la información depende de los éxitos." },
+                { rank: 4, name: "Voz de la Locura", description: "Permite transmitir una perturbación mental intensa a través de la interacción y la comunicación.", system: "Induce estados de alteración mental y emocional en los sujetos afectados. Los efectos y su duración dependen de la tirada y de la resistencia." },
+                { rank: 5, name: "Locura Total", description: "Permite desencadenar una alteración mental profunda y potencialmente duradera.", system: "El efecto puede inducir una perturbación mental severa. Su naturaleza, duración y resistencia se determinan por las reglas y el contexto." }
+            ]
+        };
+
+        // --- DOMINACIÓN ---
+        const disciplineDominate = {
+            id: "disciplineDominate", name: "Dominación", source: ["vampire", "core"],
+            description: "Dominación permite imponer la voluntad del vampiro sobre otros, alterando decisiones, recuerdos y comportamientos.",
+            power: [
+                { rank: 1, name: "Orden", description: "Permite imponer una instrucción breve mediante contacto visual y autoridad sobrenatural.", system: "El vampiro emite una orden sencilla. El sujeto debe resistir la influencia sobrenatural según las reglas de Dominación." },
+                { rank: 2, name: "Mesmerismo", description: "Permite implantar instrucciones o condicionamientos más elaborados en la mente de un individuo.", system: "El usuario establece instrucciones más complejas. Su ejecución, resistencia y limitaciones dependen del efecto." },
+                { rank: 3, name: "La Mente Olvidadiza", description: "Permite alterar, eliminar o reconstruir recuerdos de una víctima.", system: "Manipula recuerdos del sujeto. La extensión y precisión de la alteración dependen de la tirada y de la resistencia." },
+                { rank: 4, name: "Condicionamiento", description: "Permite someter progresivamente a un individuo a una influencia mental profunda.", system: "El condicionamiento requiere un proceso de interacción prolongado. Su desarrollo, resistencia y mantenimiento dependen de las reglas del poder." },
+                { rank: 5, name: "Posesión", description: "Permite tomar el control del cuerpo de un mortal, desplazando temporalmente su conciencia.", system: "El vampiro controla el cuerpo de un mortal mientras su propia conciencia se proyecta. La resistencia y las limitaciones dependen del poder." }
+            ]
+        };
+
+        // --- FORTALEZA ---
+        const disciplineFortitude = {
+            id: "disciplineFortitude", name: "Fortaleza", source: ["vampire", "core"],
+            description: "Fortaleza permite resistir lesiones, agresiones y condiciones físicas que resultarían devastadoras para otros seres.",
+            power: [
+                { rank: 1, name: "Resistencia Sobrenatural", description: "El vampiro soporta lesiones y agresiones físicas con una resistencia superior.", system: "Proporciona una resistencia sobrenatural frente a daño conforme al nivel de Fortaleza y las reglas aplicables." },
+                { rank: 2, name: "Endurecimiento", description: "La resistencia sobrenatural permite soportar impactos y lesiones que incapacitarían a otros.", system: "Mejora la capacidad de soportar daño. Los efectos se aplican de acuerdo con las reglas de Fortaleza." },
+                { rank: 3, name: "Tenacidad", description: "El vampiro mantiene su integridad física frente a agresiones severas.", system: "La resistencia a daño aumenta según las reglas de la Disciplina y las condiciones del daño recibido." },
+                { rank: 4, name: "Resistencia Extrema", description: "La capacidad de resistir lesiones se vuelve extraordinaria, incluso frente a agresiones devastadoras.", system: "Fortaleza ofrece protección frente a daño y circunstancias que normalmente incapacitarían al vampiro." },
+                { rank: 5, name: "Invulnerabilidad", description: "El vampiro alcanza una capacidad excepcional para soportar lesiones y continuar actuando.", system: "La resistencia alcanza su máximo nivel dentro de las reglas de Fortaleza. No supone inmunidad absoluta a todos los tipos de daño." }
+            ]
+        };
+
+        // --- MELPÓMENE ---
+        const disciplineMelpominee = {
+            id: "disciplineMelpominee", name: "Melpómene", source: ["vampire", "clanBookDaughtersOfCacophony"],
+            description: "Melpómene es la Disciplina de las Hijas de la Cacofonía, vinculada a la voz, el canto, la emoción y la expresión sobrenatural.",
+            power: [
+                { rank: 1, name: "La Voz", description: "Permite proyectar una voz sobrenaturalmente cautivadora y alterar su cualidad.", system: "La voz puede producir efectos sobrenaturales de fascinación o atención. La resistencia y las circunstancias determinan el resultado." },
+                { rank: 2, name: "Fascinación", description: "Permite cautivar emocionalmente a los oyentes mediante la voz y la interpretación.", system: "Induce fascinación o atención intensa en quienes escuchan. Los resultados dependen de la tirada y la resistencia." },
+                { rank: 3, name: "Musa", description: "Permite inspirar o alterar la creatividad y las emociones de quienes escuchan.", system: "La voz influye en el estado emocional o creativo de los oyentes. La intensidad y duración dependen de los éxitos." },
+                { rank: 4, name: "Disonancia", description: "Permite generar una perturbación sobrenatural mediante sonidos y vocalizaciones.", system: "Produce un efecto disruptivo a través de la voz. Sus consecuencias dependen de la tirada y las circunstancias." },
+                { rank: 5, name: "Virtuosismo", description: "La voz alcanza una expresión sobrenatural capaz de producir efectos extraordinarios.", system: "La expresión vocal puede producir efectos de gran intensidad. El alcance y las consecuencias dependen del poder y los éxitos." }
+            ]
+        };
+
+        // --- NIGROMANCIA ---
+        const disciplineNecromancy = {
+            id: "disciplineNecromancy", name: "Nigromancia", source: ["vampire", "core"],
+            description: "Nigromancia permite interactuar con los muertos, convocar espíritus, percibir el mundo espectral y manipular sus manifestaciones.",
+            power: [
+                { rank: 1, name: "Visión del Sudario", description: "Permite percibir el mundo de los muertos y detectar presencias espectrales.", system: "El vampiro percibe fenómenos del mundo espiritual y señales de presencia espectral. La claridad depende de los éxitos y las condiciones." },
+                { rank: 2, name: "Invocar Espíritu", description: "Permite llamar a un espíritu de un muerto para que se manifieste o responda.", system: "El usuario intenta convocar un espíritu. La disponibilidad, disposición y resistencia del espíritu determinan el resultado." },
+                { rank: 3, name: "Compelir Espíritu", description: "Permite ejercer una influencia sobrenatural sobre un espíritu convocado o presente.", system: "El vampiro intenta imponer una tarea, orden o condición al espíritu. Su resistencia y las limitaciones de la invocación determinan el éxito." },
+                { rank: 4, name: "Tormento", description: "Permite infligir sufrimiento sobrenatural a un espíritu, afectando su esencia.", system: "El poder provoca daño o sufrimiento a un espíritu. La naturaleza y magnitud del efecto dependen de la tirada y las reglas espirituales." },
+                { rank: 5, name: "Dominio del Espíritu", description: "Permite ejercer un control más profundo sobre los espíritus y sus manifestaciones.", system: "El usuario ejerce una influencia sobrenatural avanzada sobre los espíritus. El resultado depende de su resistencia y de las circunstancias." }
+            ]
+        };
+
+        // --- OFUSCACIÓN ---
+        const disciplineObfuscate = {
+            id: "disciplineObfuscate", name: "Ofuscación", source: ["vampire", "core"],
+            description: "Ofuscación permite ocultar la presencia, alterar la apariencia y manipular la percepción de los observadores.",
+            power: [
+                { rank: 1, name: "Capa de Sombras", description: "Permite ocultarse de la percepción de los observadores mediante una alteración sobrenatural de la atención.", system: "El vampiro puede ocultarse mientras mantiene determinadas condiciones. Las acciones, la observación y las circunstancias pueden revelar su presencia." },
+                { rank: 2, name: "Presencia Invisible", description: "Permite ocultar la propia presencia y desplazarse sin llamar la atención.", system: "El vampiro permanece oculto mientras respeta las limitaciones del poder. Los observadores pueden detectarlo mediante circunstancias especiales." },
+                { rank: 3, name: "Máscara de las Mil Caras", description: "Permite alterar la apariencia percibida, adoptando una identidad visual distinta.", system: "El vampiro altera su apariencia percibida. La credibilidad, la interacción y las observaciones detalladas pueden afectar el resultado." },
+                { rank: 4, name: "Desvanecimiento", description: "Permite desaparecer de la percepción de otros incluso durante situaciones de interacción intensa.", system: "El vampiro puede desaparecer de la percepción de los observadores. El efecto puede ser resistido o interrumpido por determinadas circunstancias." },
+                { rank: 5, name: "Encubrimiento", description: "Permite ocultar objetos, individuos o elementos adicionales mediante una alteración sobrenatural de la percepción.", system: "Permite extender el ocultamiento a otros sujetos u objetos. El número, tamaño y condiciones dependen del efecto y de los éxitos." }
+            ]
+        };
+
+        // --- OBTENEBRACIÓN ---
+        const disciplineObtenebration = {
+            id: "disciplineObtenebration", name: "Obtenebración", source: ["vampire", "core"],
+            description: "Obtenebración permite a los Lasombra manipular la oscuridad y manifestar sombras sobrenaturales que interactúan con el mundo físico.",
+            power: [
+                { rank: 1, name: "Juego de Sombras", description: "Permite manipular las sombras de manera sobrenatural, alterando su comportamiento.", system: "El usuario controla sombras dentro de las limitaciones del poder. La iluminación, el entorno y los éxitos afectan el resultado." },
+                { rank: 2, name: "Sudario de Oscuridad", description: "Permite crear una oscuridad sobrenatural que dificulta la percepción de quienes quedan dentro.", system: "Genera oscuridad sobrenatural que afecta la percepción y orientación de los sujetos. Los efectos dependen de las condiciones." },
+                { rank: 3, name: "Brazos del Abismo", description: "Permite manifestar sombras que se comportan como extensiones físicas capaces de interactuar con el entorno.", system: "Las sombras manifestadas pueden sujetar, manipular o afectar objetivos. Sus capacidades dependen de la tirada y las reglas del poder." },
+                { rank: 4, name: "Noche Negra", description: "Permite crear una oscuridad intensa que domina una zona y altera la percepción de los presentes.", system: "La oscuridad sobrenatural afecta un área. La percepción, las acciones y la interacción con el entorno se resuelven conforme a las reglas." },
+                { rank: 5, name: "Forma Tenebrosa", description: "Permite transformar el cuerpo en una manifestación de oscuridad, adquiriendo capacidades sobrenaturales.", system: "El vampiro adopta una forma de sombras que altera sus capacidades físicas e interacción con el entorno. Los efectos dependen del poder." }
+            ]
+        };
+
+        // --- POTENCIA ---
+        const disciplinePotence = {
+            id: "disciplinePotence", name: "Potencia", source: ["vampire", "core"],
+            description: "Potencia incrementa la fuerza física del vampiro más allá de las capacidades humanas.",
+            power: [
+                { rank: 1, name: "Fuerza Sobrenatural", description: "El vampiro posee una fuerza física superior a la que su cuerpo podría alcanzar naturalmente.", system: "Potencia aumenta la capacidad de fuerza física conforme a las reglas de la Disciplina." },
+                { rank: 2, name: "Impacto", description: "La fuerza sobrenatural permite realizar proezas físicas y golpes de gran potencia.", system: "Mejora la capacidad de realizar acciones físicas de fuerza y producir impactos conforme al nivel de Potencia." },
+                { rank: 3, name: "Dominio Físico", description: "El vampiro puede ejercer fuerza excepcional sobre objetos, adversarios y obstáculos.", system: "Incrementa las capacidades físicas de fuerza. Los resultados dependen de las tiradas y las reglas de fuerza." },
+                { rank: 4, name: "Fuerza Devastadora", description: "La fuerza del vampiro alcanza niveles capaces de superar obstáculos físicos extraordinarios.", system: "Permite superar obstáculos y ejercer fuerza extraordinaria. Los efectos se resuelven conforme a las reglas de Potencia." },
+                { rank: 5, name: "Poder Inhumano", description: "La fuerza física del vampiro alcanza su expresión sobrenatural más elevada.", system: "Potencia alcanza su máximo nivel de fuerza sobrenatural dentro de las reglas de la Disciplina." }
+            ]
+        };
+
+        // --- PRESENCIA ---
+        const disciplinePresence = {
+            id: "disciplinePresence", name: "Presencia", source: ["vampire", "core"],
+            description: "Presencia permite influir emocionalmente en otros mediante la proyección sobrenatural de carisma, temor, admiración y autoridad.",
+            power: [
+                { rank: 1, name: "Fascinación", description: "Permite atraer la atención y despertar interés en quienes perciben al vampiro.", system: "Induce fascinación y atención. Los sujetos pueden resistir y sus circunstancias emocionales pueden afectar el resultado." },
+                { rank: 2, name: "Mirada Terrible", description: "Permite proyectar una presencia aterradora que provoca temor e intimidación.", system: "Induce temor sobrenatural. La resistencia y la situación determinan el comportamiento del objetivo." },
+                { rank: 3, name: "Encanto", description: "Permite potenciar el carisma y la influencia emocional del vampiro.", system: "Mejora la capacidad de influir en otros mediante presencia y carisma sobrenaturales." },
+                { rank: 4, name: "Invocación", description: "Permite atraer sobrenaturalmente a un individuo que el vampiro conoce o ha identificado.", system: "El vampiro intenta atraer al sujeto. La disposición, circunstancias y resistencia pueden afectar la llegada y el comportamiento." },
+                { rank: 5, name: "Majestad", description: "Permite proyectar una presencia sobrenaturalmente dominante, imponiendo respeto, temor o admiración.", system: "Los sujetos experimentan una reacción intensa ante el vampiro. La resistencia y las circunstancias determinan sus respuestas." }
+            ]
+        };
+
+        // --- PROTEAN ---
+        const disciplineProtean = {
+            id: "disciplineProtean", name: "Protean", source: ["vampire", "core"],
+            description: "Protean permite alterar el cuerpo vampírico, manifestar características animales, adoptar formas y modificar la interacción física con el entorno.",
+            power: [
+                { rank: 1, name: "Ojos de la Bestia", description: "Permite adquirir visión sobrenatural adaptada a la oscuridad.", system: "El vampiro obtiene una capacidad de visión mejorada en condiciones de oscuridad, con limitaciones particulares." },
+                { rank: 2, name: "Garras de la Bestia", description: "Permite manifestar garras sobrenaturales capaces de producir heridas especialmente peligrosas.", system: "Las garras alteran las capacidades ofensivas y el tipo de daño que puede producir el vampiro." },
+                { rank: 3, name: "Fusión con la Tierra", description: "Permite hundirse en la tierra y entrar en un estado de refugio sobrenatural.", system: "El vampiro se integra con la tierra para descansar o refugiarse. Las condiciones del terreno y las circunstancias afectan el resultado." },
+                { rank: 4, name: "Forma de la Bestia", description: "Permite transformarse en una forma animal, adquiriendo sus capacidades y limitaciones.", system: "El vampiro adopta una forma animal. Sus capacidades físicas, sentidos y restricciones dependen de la forma." },
+                { rank: 5, name: "Forma de Niebla", description: "Permite transformar el cuerpo en una manifestación gaseosa, alterando la interacción física.", system: "El vampiro adopta una forma gaseosa, modificando su interacción con obstáculos, ataques y entorno." }
+            ]
+        };
+
+        // --- QUIETUS ---
+        const disciplineQuietus = {
+            id: "disciplineQuietus", name: "Quietus", source: ["vampire", "core"],
+            description: "Quietus es una Disciplina asociada a los Assamitas, vinculada a la sangre, el silencio y las técnicas sobrenaturales de debilitamiento.",
+            power: [
+                { rank: 1, name: "Silencio de la Muerte", description: "Permite crear un efecto sobrenatural que amortigua sonidos en el entorno.", system: "Genera un efecto de silencio localizado. Su alcance y duración dependen de los éxitos y las condiciones." },
+                { rank: 2, name: "Debilidad", description: "Permite afectar sobrenaturalmente la vitalidad o resistencia de un individuo.", system: "El efecto perjudica la resistencia física del objetivo. La resistencia y los resultados dependen de la tirada." },
+                { rank: 3, name: "Envenenar la Sangre", description: "Permite alterar sobrenaturalmente la sangre para producir efectos perjudiciales en quien la consume.", system: "La sangre afectada produce efectos sobrenaturales sobre quien la consume. La intensidad y consecuencias dependen del poder." },
+                { rank: 4, name: "Llamada de la Sangre", description: "Permite manipular sobrenaturalmente la sangre y ejercer una influencia sobre su flujo o comportamiento.", system: "El usuario ejerce una influencia sobrenatural sobre la sangre de un objetivo. La resistencia y circunstancias determinan el efecto." },
+                { rank: 5, name: "Sangre Silenciosa", description: "Permite controlar aspectos avanzados de la sangre, produciendo efectos sobrenaturales sobre los objetivos.", system: "El poder permite manipular la sangre de manera avanzada. Los efectos y las consecuencias dependen de la tirada y las reglas aplicables." }
+            ]
+        };
+
+        // --- SERPENTIS ---
+        const disciplineSerpentis = {
+            id: "disciplineSerpentis", name: "Serpentis", source: ["vampire", "core"],
+            description: "Serpentis es una Disciplina asociada a los Seguidores de Set, vinculada a características serpentinas, transformación y poderes relacionados con la simbología de la serpiente.",
+            power: [
+                { rank: 1, name: "Ojos de la Serpiente", description: "Permite manifestar ojos reptilianos que producen una reacción de fascinación o temor.", system: "Los ojos inducen una reacción sobrenatural en quienes los observan. La resistencia y circunstancias determinan el resultado." },
+                { rank: 2, name: "Lengua de la Serpiente", description: "Permite transformar la lengua y adquirir capacidades sensoriales o físicas propias de un reptil.", system: "La transformación proporciona capacidades sensoriales o físicas adaptadas a la forma reptiliana." },
+                { rank: 3, name: "Piel de la Víbora", description: "Permite transformar la piel en una superficie escamosa de resistencia sobrenatural.", system: "La transformación proporciona protección y características físicas especiales. Los efectos se resuelven conforme a las reglas." },
+                { rank: 4, name: "Forma de la Cobra", description: "Permite adoptar una forma serpentina o reptiliana de naturaleza sobrenatural.", system: "El vampiro transforma su cuerpo, adquiriendo características de una forma serpentina. Sus capacidades dependen de la transformación." },
+                { rank: 5, name: "Corazón de las Tinieblas", description: "Permite alterar o retirar el corazón del vampiro, modificando ciertas vulnerabilidades.", system: "El vampiro altera su corazón y sus vulnerabilidades asociadas. La operación, conservación y consecuencias se resuelven según las reglas del poder." }
+            ]
+        };
+
+        // --- TAUMATURGIA ---
+        const disciplineThaumaturgy = {
+            id: "disciplineThaumaturgy", name: "Taumaturgia", source: ["vampire", "core"],
+            description: "Taumaturgia es la magia de sangre de los Tremere y otras tradiciones vampíricas. Se estructura mediante sendas y rituales, cada uno con sus propios efectos.",
+            power: [
+                { rank: 1, name: "Aprendiz Taumaturgo", description: "El vampiro comienza a dominar la magia de sangre y sus aplicaciones rituales.", system: "Permite utilizar capacidades iniciales de magia de sangre y acceder a las prácticas correspondientes a su dominio." },
+                { rank: 2, name: "Practicante", description: "El taumaturgo desarrolla un control más preciso sobre la sangre y las fuerzas que canaliza.", system: "El nivel habilita efectos más complejos y mayor dominio de las sendas o prácticas que se hayan aprendido." },
+                { rank: 3, name: "Adepto", description: "El taumaturgo amplía su dominio sobre las fuerzas mágicas y sus aplicaciones.", system: "Permite realizar efectos de mayor alcance o complejidad conforme a la senda dominada." },
+                { rank: 4, name: "Maestro", description: "El taumaturgo domina técnicas avanzadas de magia de sangre.", system: "Permite acceder a efectos avanzados de la senda, sujetos a sus requisitos, tiradas y limitaciones." },
+                { rank: 5, name: "Gran Maestro", description: "El taumaturgo alcanza el dominio más elevado de la senda o técnica estudiada.", system: "Permite ejecutar los efectos más avanzados de la senda o práctica dominada. Los requisitos y limitaciones dependen del efecto." }
+            ]
+        };
+
+        // --- VICISSITUD ---
+        const disciplineVicissitude = {
+            id: "disciplineVicissitude", name: "Vicissitud", source: ["vampire", "core"],
+            description: "Vicissitud permite a los Tzimisce alterar y moldear su cuerpo y el de otros seres, manipulando carne, huesos y estructura corporal.",
+            power: [
+                { rank: 1, name: "Aspecto Maleable", description: "Permite modificar superficialmente la apariencia y determinadas características de la piel y tejidos.", system: "Permite realizar modificaciones limitadas de apariencia, tejidos y características superficiales. La precisión y extensión dependen de los éxitos." },
+                { rank: 2, name: "Moldear la Carne", description: "Permite alterar la carne, modificar rasgos y realizar transformaciones corporales más elaboradas.", system: "Permite manipular carne y características corporales. Las modificaciones requieren tiempo, concentración y los resultados dependen de los éxitos." },
+                { rank: 3, name: "Moldear el Hueso", description: "Permite alterar la estructura ósea, modificando forma, proporciones y características estructurales.", system: "Permite modificar huesos y estructura corporal. Las transformaciones y sus consecuencias dependen de la tirada y las circunstancias." },
+                { rank: 4, name: "Forma Horrenda", description: "Permite transformar el cuerpo en una manifestación monstruosa diseñada para potenciar sus capacidades físicas.", system: "El vampiro adopta una forma monstruosa que modifica capacidades físicas y características corporales. Los efectos se resuelven según las reglas." },
+                { rank: 5, name: "Forma de Sangre", description: "Permite transformar el cuerpo en una forma líquida, alterando la interacción con el entorno.", system: "El vampiro transforma su cuerpo en una forma líquida de sangre, modificando sus capacidades físicas y su interacción con el entorno." }
+            ]
+        };
+        
+        const disciplines = [
+            disciplineAnimalism,
+            disciplineAuspex,
+            disciplineCelerity,
+            disciplineChimerstry,
+            disciplineDaimonion,
+            disciplineDementation,
+            disciplineDominate,
+            disciplineFortitude,
+            disciplineMelpominee,
+            disciplineNecromancy,
+            disciplineObfuscate,
+            disciplineObtenebration,
+            disciplinePotence,
+            disciplinePresence,
+            disciplineProtean,
+            disciplineQuietus,
+            disciplineSerpentis,
+            disciplineThaumaturgy,
+            disciplineVicissitude
+        ];
+        
         // --- DISCIPLINAS COMBINADAS ---
+        
         // --- RITUALES TAUMATÚRGICOS ---
         // --- RITUALES DE SANGRE ---
         
@@ -6867,19 +7141,30 @@
             // Conjunto de reglas y sistemas propios o vinculados.
             // Puede referenciar datos existentes como Humanidad, Fuerza de Voluntad,
             // Virtudes, Sangre, etc., sin duplicar sus bases de datos.
-            rules: [],
+            rules: [
+                { name: "Reserva de Sangre", data: bloodPool },
+                { name: "Humanidad", data: humanity },
+                { name: "Fuerza de Voluntad", data: willpower },
+                { name: "Conciencia", data: conscience },
+                { name: "Autocontrol", data: selfControl },
+                { name: "Coraje", data: courage },
+                { name: "Disciplinas", data: disciplines }
+            ],
             // Descripcion extensa del sistema, sus mecanicas, filosofia de juego
             // y particularidades, destinada a una lectura mas profunda.
-            description: "",
+            description: "Descripcion del juego, que involucra y todo lo que se me ocurra",
             // Ambientacion, lore, contexto historico, sociedades,
             // conflictos, cosmologia y elementos propios del mundo.
-            setting: "",
+            setting: "Descripcion del setting core, mencion de otros continentes",
             // Poderes y capacidades propias de la linea, como Disciplinas,
             // Sendas, rituales y otros elementos sobrenaturales.
             powers: [],
             // Contenido recomendado: peliculas, libros, series, comics,
             // videojuegos y otros medios relacionados con la ambientacion.
-            recommended: []
+            recommended: [
+                { name: "Nombre de la obra", year: 1999, format: "Película", title: "Título original", style: "Horror gótico", description: "Breve descripción y relación con la línea de juego." },
+                { name: "Nombre de la obra", year: 1999, format: "Película", title: "Título original", style: "Horror gótico", description: "Breve descripción y relación con la línea de juego." }
+            ]
         };
 
         // --- HOMBRE LOBO ---
@@ -7187,34 +7472,275 @@
         };
 
         let selectedLine = "vampire";
-        let selectedLineInfo = "overview";
+        let selectedLineInfo = "description";
+        let selectedLineRule = 0;
+        let selectedLinePower = 0;
 
         const lineButtons = document.querySelectorAll("#lineSelectors .line-card");
         const lineInfoButtons = document.querySelectorAll("#lineInfoSelectors .tab-button");
+        const lineInfoContent = document.getElementById("lineInfoContent");
 
+        // --- UTILIDAD PARA PRESENTAR TEXTO ---
+        function lineText(value) {
+            if (value === null || value === undefined || value === "") {
+                return "Contenido pendiente.";
+            }
+
+            if (Array.isArray(value)) {
+                return value.join("\n\n");
+            }
+
+            return String(value);
+        }
+
+        // --- RENDERIZAR DESCRIPCIÓN ---
+        function renderLineDescription(data) {
+            lineInfoContent.innerHTML = `
+                <div class="info-panel">
+                    <h3>Descripción</h3>
+                    <div id="lineDescriptionText"></div>
+                </div>
+            `;
+
+            document.getElementById("lineDescriptionText").textContent =
+                lineText(data.description);
+        }
+
+        // --- RENDERIZAR AMBIENTACIÓN ---
+        function renderLineSetting(data) {
+            lineInfoContent.innerHTML = `
+                <div class="info-panel">
+                    <h3>Ambientación</h3>
+                    <div id="lineSettingText"></div>
+                </div>
+            `;
+
+            document.getElementById("lineSettingText").textContent =
+                lineText(data.setting);
+        }
+
+        // --- RENDERIZAR REGLAS ---
+        function renderLineRules(data) {
+            const rules = data.rules || [];
+
+            if (!rules.length) {
+                lineInfoContent.innerHTML = `
+                    <div class="info-panel">
+                        <h3>Reglas</h3>
+                        <p>Las referencias de reglas para esta línea todavía no están conectadas.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (selectedLineRule >= rules.length) {
+                selectedLineRule = 0;
+            }
+
+            const rule = rules[selectedLineRule];
+
+            lineInfoContent.innerHTML = `
+                <div class="info-panel">
+
+                    <div class="tabs" id="lineRuleSelectors"></div>
+
+                    <h3 id="lineRuleTitle"></h3>
+                    <div id="lineRuleContent"></div>
+
+                </div>
+            `;
+
+            const selectors = document.getElementById("lineRuleSelectors");
+
+            rules.forEach(function(item, index) {
+                const button = document.createElement("button");
+
+                button.className = "tab-button";
+                button.textContent = item.name || item.title || item.label || item.id || `Regla ${index + 1}`;
+
+                button.classList.toggle("active", index === selectedLineRule);
+
+                button.addEventListener("click", function() {
+                    selectedLineRule = index;
+                    renderLineRules(data);
+                });
+
+                selectors.appendChild(button);
+            });
+
+            document.getElementById("lineRuleTitle").textContent =
+                rule.name || rule.title || rule.label || "Regla";
+
+            const content = document.getElementById("lineRuleContent");
+
+            if (rule.description || rule.content || rule.system) {
+                content.textContent = lineText(
+                    rule.content || rule.system || rule.description
+                );
+            } else {
+                content.textContent =
+                    "Esta regla está seleccionada, pero todavía no tiene contenido asociado.";
+            }
+        }
+
+        // --- RENDERIZAR PODERES ---
+        function renderLinePowers(data) {
+            const powers = data.powers || [];
+
+            if (!powers.length) {
+                lineInfoContent.innerHTML = `
+                    <div class="info-panel">
+                        <h3>Poderes</h3>
+                        <p>Los poderes de esta línea todavía no están conectados.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            if (selectedLinePower >= powers.length) {
+                selectedLinePower = 0;
+            }
+
+            lineInfoContent.innerHTML = `
+                <div class="info-panel">
+
+                    <div style="margin-bottom:20px">
+                        <select id="linePowerSelector"
+                            style="width:100%;padding:12px;background:var(--panel-light);
+                            color:var(--text);border:1px solid var(--border);
+                            font:inherit;border-radius:4px;">
+                        </select>
+                    </div>
+
+                    <h3 id="linePowerTitle"></h3>
+                    <div id="linePowerContent"></div>
+
+                </div>
+            `;
+
+            const selector = document.getElementById("linePowerSelector");
+
+            powers.forEach(function(power, index) {
+                const option = document.createElement("option");
+
+                option.value = index;
+                option.textContent =
+                    typeof power === "string"
+                        ? power
+                        : power.name || power.title || power.label || power.id || `Poder ${index + 1}`;
+
+                selector.appendChild(option);
+            });
+
+            selector.value = selectedLinePower;
+
+            selector.addEventListener("change", function() {
+                selectedLinePower = Number(selector.value);
+                renderLinePowers(data);
+            });
+
+            const power = powers[selectedLinePower];
+
+            document.getElementById("linePowerTitle").textContent =
+                typeof power === "string"
+                    ? power
+                    : power.name || power.title || power.label || power.id || "Poder";
+
+            document.getElementById("linePowerContent").textContent =
+                typeof power === "string"
+                    ? "Este poder todavía no tiene una referencia de contenido asociada."
+                    : lineText(power.description || power.content || power.system);
+        }
+
+        // --- RENDERIZAR RECOMENDADOS ---
+        function renderLineRecommended(data) {
+            const recommended = data.recommended || [];
+
+            if (!recommended.length) {
+                lineInfoContent.innerHTML = `
+                    <div class="info-panel">
+                        <h3>Recomendados</h3>
+                        <p>Todavía no hay recomendaciones cargadas para esta línea.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            lineInfoContent.innerHTML = `
+                <div class="rule-list" id="lineRecommendedList"></div>
+            `;
+
+            const list = document.getElementById("lineRecommendedList");
+
+            recommended.forEach(function(item) {
+                const card = document.createElement("div");
+                card.className = "rule-item";
+
+                const title = document.createElement("strong");
+                title.textContent = item.name || item.title || "Obra recomendada";
+
+                const metadata = document.createElement("span");
+                metadata.textContent = [
+                    item.year,
+                    item.format,
+                    item.style
+                ].filter(Boolean).join(" · ");
+
+                const description = document.createElement("p");
+                description.textContent = item.description || "";
+                description.style.marginTop = "12px";
+
+                card.appendChild(title);
+                card.appendChild(metadata);
+                card.appendChild(description);
+
+                list.appendChild(card);
+            });
+        }
+
+        // --- SELECCIÓN DE PESTAÑA ---
         function updateLineContent() {
             const data = lineData[selectedLine];
 
+            if (!data) return;
+
             document.getElementById("lineContentTitle").textContent = data.title;
 
-            document.getElementById("lineContentEdition").textContent = data.id;
+            // El ID técnico no se presenta como edición.
+            document.getElementById("lineContentEdition").textContent = "";
 
-            const infoTitles = {
-                overview: "Descripción general",
-                rules: "Reglas del sistema",
-                traits: "Rasgos y poderes"
-            };
+            lineInfoButtons.forEach(function(button) {
+                button.classList.toggle(
+                    "active",
+                    button.dataset.info === selectedLineInfo
+                );
+            });
 
-            document.getElementById("lineInfoTitle").textContent =
-                infoTitles[selectedLineInfo];
+            switch (selectedLineInfo) {
 
-            document.getElementById("lineInfoText").textContent =
-                selectedLineInfo === "overview"
-                    ? data.overview
-                    : "Contenido pendiente de conexión.";
+                case "description":
+                    renderLineDescription(data);
+                    break;
+
+                case "setting":
+                    renderLineSetting(data);
+                    break;
+
+                case "rules":
+                    renderLineRules(data);
+                    break;
+
+                case "powers":
+                    renderLinePowers(data);
+                    break;
+
+                case "recommended":
+                    renderLineRecommended(data);
+                    break;
+            }
         }
 
-        // Actualizar botones y sus textos desde la DB
+        // --- ACTUALIZAR TARJETAS DE LÍNEAS ---
         lineButtons.forEach(function(button) {
             const data = lineData[button.dataset.line];
 
@@ -7224,9 +7750,12 @@
             button.querySelector("p").textContent = data.overview;
         });
 
-        // Seleccionar línea de juego
+
+        // --- EVENTOS: SELECCIÓN DE LÍNEA ---
+
         lineButtons.forEach(function(button) {
             button.addEventListener("click", function() {
+
                 selectedLine = button.dataset.line;
 
                 lineButtons.forEach(function(item) {
@@ -7235,94 +7764,28 @@
 
                 button.classList.add("active");
 
-                selectedLineInfo = "overview";
-
-                lineInfoButtons.forEach(function(item) {
-                    item.classList.toggle(
-                        "active",
-                        item.dataset.info === selectedLineInfo
-                    );
-                });
+                selectedLineInfo = "description";
+                selectedLineRule = 0;
+                selectedLinePower = 0;
 
                 updateLineContent();
             });
         });
 
-        // Seleccionar pestaña de información
+        // --- EVENTOS: SELECCIÓN DE PESTAÑA ---
         lineInfoButtons.forEach(function(button) {
             button.addEventListener("click", function() {
+
                 selectedLineInfo = button.dataset.info;
-
-                lineInfoButtons.forEach(function(item) {
-                    item.classList.remove("active");
-                });
-
-                button.classList.add("active");
+                selectedLineRule = 0;
+                selectedLinePower = 0;
 
                 updateLineContent();
             });
         });
 
+        // --- INICIALIZACIÓN ---
         updateLineContent();
-
-        function updateLineContent() {
-            const data = lineData[selectedLine];
-
-            document.getElementById("lineContentTitle").textContent = data.title;
-            document.getElementById("lineContentEdition").textContent = data.edition;
-
-            const infoTitles = {
-                overview: "Descripción general",
-                rules: "Reglas del sistema",
-                traits: "Rasgos y poderes"
-            };
-
-            document.getElementById("lineInfoTitle").textContent =
-                infoTitles[selectedLineInfo];
-
-            document.getElementById("lineInfoText").textContent =
-                data[selectedLineInfo];
-        }
-
-        lineButtons.forEach(function(button) {
-            button.addEventListener("click", function() {
-                selectedLine = button.dataset.line;
-
-                lineButtons.forEach(function(item) {
-                    item.classList.remove("active");
-                });
-
-                button.classList.add("active");
-
-                selectedLineInfo = "overview";
-
-                lineInfoButtons.forEach(function(item) {
-                    item.classList.toggle(
-                        "active",
-                        item.dataset.info === selectedLineInfo
-                    );
-                });
-
-                updateLineContent();
-            });
-        });
-
-        lineInfoButtons.forEach(function(button) {
-            button.addEventListener("click", function() {
-                selectedLineInfo = button.dataset.info;
-
-                lineInfoButtons.forEach(function(item) {
-                    item.classList.remove("active");
-                });
-
-                button.classList.add("active");
-
-                updateLineContent();
-            });
-        });
-
-        updateLineContent();
-
 
     </script>
     </body>
