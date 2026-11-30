@@ -584,7 +584,7 @@
                             <button class="tab-button active" data-info="description">Descripción</button>
                             <button class="tab-button" data-info="setting">Ambientación</button>
                             <button class="tab-button" data-info="rules">Reglas</button>
-                            <button class="tab-button" data-info="powers">Poderes</button>
+                            <button class="tab-button" data-info="powers">Disciplinas</button>
                             <button class="tab-button" data-info="recommended">Recomendados</button>
                         </div>
 
@@ -3483,6 +3483,24 @@
             ventrue: "informacion insuficiente"
         }
         };
+
+        const clans = [
+            clanAssamite,
+            clanBrujah,
+            clanGangrel,
+            clanGiovanni,
+            clanLasombra,
+            clanMalkavian,
+            clanNosferatu,
+            clanRavnos,
+            clanFollowersOfSet,
+            clanToreador,
+            clanTremere,
+            clanTzimisce,
+            clanVentrue,
+            clanSalubri,
+            clanBaali
+        ];
         
         // --- SECTAS ---
         // --- DAUGHTERS OF CACOPHONY ---
@@ -4065,6 +4083,39 @@
             description: "Los Bastet de Night son reservados, solitarios y desconfiados. Protegen ferozmente su intimidad y suelen inclinarse por actividades discretas, como la investigación, el asesinato, la ciencia o las artes oscuras."
         };
 
+        // --- AUSPICIOS GAROU ---
+        const auspiciosGarou = [ auspicioRagabash, auspicioTheurge, auspicioPhilodox, auspicioGalliard, auspicioAhroun ];
+
+        // --- AUSPICIOS GURAHL ---
+        const auspiciosGurahl = [ auspicioArcas, auspicioUzmati, auspicioKojubat, auspicioKieh, auspicioRishi ];
+
+        // --- AUSPICIOS MOKOLÉ (SOLARES) ---
+        const auspiciosMokoleSolares = [ auspicioStriking, auspicioUnshading, auspicioWarding, auspicioGathering, auspicioConcealing, auspicioShining, auspicioCrowning ];
+
+        // --- AUSPICIOS MOKOLÉ (ESTACIONALES) ---
+        const auspiciosMokoleEstacionales = [ auspicioVasanta, auspicioGrisma, auspicioZarad, auspicioHemanta ]; 
+
+        // --- AUSPICIOS NAGAH ---
+        const auspiciosNagah = [ auspicioKamakshi, auspicioKartikeya, auspicioKamsa, auspicioKali ];
+
+        // --- AUSPICIOS ROKEA ---
+        const auspiciosRokea = [ auspicioBrightwater, auspicioDimwater, auspicioDarkwater ];
+
+        // --- AUSPICIOS HENGEYOKAI ---
+        const auspiciosHengeyokai = [ auspicioLantern, auspicioFist, auspicioMirror, auspicioLeaf, auspicioPillar, auspicioCourtier ];
+
+        // --- ASPECTOS ANANASI: TENERE ---
+        const aspectosAnanasiTenere = [ aspectoTenereMyrmidon, aspectoTenereViskr, aspectoTenereWyrsta ];  
+
+        // --- ASPECTOS ANANASI: HATAR ---
+        const aspectosAnanasiHatar = [ aspectoHatarMyrmidon, aspectoHatarViskr, aspectoHatarWyrsta ];
+
+        // --- ASPECTOS ANANASI: KUMOTI ---
+        const aspectosAnanasiKumoti = [ aspectoKumotiMyrmidon, aspectoKumotiViskr, aspectoKumotiWyrsta ];
+
+        // --- ASPECTOS RATKIN ---
+        const aspectosRatkin = [ aspectoRatkinEngineer, aspectoRatkinKnifeSkulker, aspectoRatkinMunchmausen, aspectoRatkinPlagueLord, aspectoRatkinShadowSeer, aspectoRatkinTunnelRunner, aspectoRatkinTwitcher, aspectoRatkinWarrior ];
+
         // --- RENOMBRE ---
         const renownCunning = {
             id: "renown_cunning", name: "Astucia", source: [ "ajaba", "ananasi", "bastet", "nagah", "nuwisha", "ratkin" ],
@@ -4226,6 +4277,42 @@
             },
             description: "Se obtiene mediante acciones que protegen y restauran el equilibrio de Sea. Se pierde por contaminar, destruir ecosistemas o ignorar las necesidades del océano."
         };
+
+        // --- RENOMBRE AJABA ---
+        const renownAjaba = [ renownCunning, renownFerocity, renownObligation ];
+
+        // --- RENOMBRE ANANASI ---
+        const renownAnanasi = [ renownCunning, renownObedience, renownWisdom ];
+
+        // --- RENOMBRE BASTET ---
+        const renownBastet = [ renownCunning, renownFerocity, renownHonor ];
+
+        // --- RENOMBRE CORAX ---
+        const renownCorax = [ renownGlory, renownHonor, renownWisdom ];
+
+        // --- RENOMBRE GAROU ---
+        const renownGarou = [ renownGlory, renownHonor, renownWisdom ];
+
+        // --- RENOMBRE GURAHL ---
+        const renownGurahl = [ renownHonor, renownSuccor, renownWisdom ];
+
+        // --- RENOMBRE KITSUNE ---
+        const renownKitsune = [ renownGlory, renownHonor, renownChie, renownToku, renownKagayaki ];
+
+        // --- RENOMBRE MOKOLÉ ---
+        const renownMokole = [ renownGlory, renownHonor, renownWisdom ];
+
+        // --- RENOMBRE NAGAH ---
+        const renownNagah = [ renownCunning, renownWisdom ];
+
+        // --- RENOMBRE NUWISHA ---
+        const renownNuwisha = [ renownCunning, renownGlory, renownHumor ];
+
+        // --- RENOMBRE RATKIN ---
+        const renownRatkin = [ renownCunning, renownInfamy, renownInnovation, renownObligation ];
+
+        // --- RENOMBRE ROKEA ---
+        const renownRokea = [ renownInnovation, renownValor, renownHarmony ];
 
         // --- RABIA ---
         const rage = {
@@ -4683,6 +4770,24 @@
             }
         ];
 
+        // --- DONES GAROU ---
+        const giftsGarou = gifts.filter(gift => gift.source.includes("garou"));
+
+        // --- DONES AJABA ---
+        const giftsAjaba = gifts.filter(gift => gift.source.includes("ajaba"));
+
+        // --- DONES ANANASI ---
+        const giftsAnanasi = gifts.filter(gift => gift.source.includes("ananasi"));
+
+        // --- DONES BASTET ---
+        const giftsBastet = gifts.filter(gift => gift.source.includes("bastet"));
+
+        // --- DONES RATKIN ---
+        const giftsRatkin = gifts.filter(gift => gift.source.includes("ratkin"));
+
+        // --- DONES ROKEA ---
+        const giftsRokea = gifts.filter(gift => gift.source.includes("rokea"));
+
         // --- RITUALES ---
         const rituals = [
             {
@@ -4776,6 +4881,10 @@
                 ]
             }
         ];
+
+        // --- RITUALES GAROU ---
+        const ritualsGarou = rituals.filter(ritual => ritual.source.includes("garou")); 
+
         // --- FETICHES ---
         // --- TÓTEMS ---
         // --- TRIBUS ---
@@ -5027,6 +5136,22 @@
                     uktena: "Comparten una historia y una conexión cultural profunda, y suelen reconocerse como aliados en la defensa de sus territorios y conocimientos."
                 }
             }
+        ];
+
+        const tribesList = [
+            blackFuries,
+            boneGnawers,
+            childrenOfGaia,
+            fianna,
+            getOfFenris,
+            glassWalkers,
+            redTalons,
+            shadowLords,
+            silentStriders,
+            silverFangs,
+            stargazers,
+            uktena,
+            wendigo
         ];
 
         // --- MAGO ---
@@ -7148,7 +7273,6 @@
                 { name: "Conciencia", data: conscience },
                 { name: "Autocontrol", data: selfControl },
                 { name: "Coraje", data: courage },
-                { name: "Disciplinas", data: disciplines }
             ],
             // Descripcion extensa del sistema, sus mecanicas, filosofia de juego
             // y particularidades, destinada a una lectura mas profunda.
@@ -7158,7 +7282,9 @@
             setting: "Descripcion del setting core, mencion de otros continentes",
             // Poderes y capacidades propias de la linea, como Disciplinas,
             // Sendas, rituales y otros elementos sobrenaturales.
-            powers: [],
+            powers: [
+                { name: "Disciplinas", data: disciplines }
+            ],
             // Contenido recomendado: peliculas, libros, series, comics,
             // videojuegos y otros medios relacionados con la ambientacion.
             recommended: [
@@ -7474,6 +7600,8 @@
         let selectedLine = "vampire";
         let selectedLineInfo = "description";
         let selectedLineRule = 0;
+        let selectedLineRuleEntry = 0;
+        let selectedLineRulePower = 0;
         let selectedLinePower = 0;
 
         const lineButtons = document.querySelectorAll("#lineSelectors .line-card");
@@ -7527,60 +7655,164 @@
                 lineInfoContent.innerHTML = `
                     <div class="info-panel">
                         <h3>Reglas</h3>
-                        <p>Las referencias de reglas para esta línea todavía no están conectadas.</p>
+                        <p>Las reglas de esta línea todavía no están conectadas.</p>
                     </div>
                 `;
                 return;
             }
 
-            if (selectedLineRule >= rules.length) {
-                selectedLineRule = 0;
-            }
+            if (selectedLineRule >= rules.length) selectedLineRule = 0;
 
             const rule = rules[selectedLineRule];
+            const entries = Array.isArray(rule.data) ? rule.data : [rule.data];
+
+            if (!entries.length) return;
+
+            if (selectedLineRuleEntry >= entries.length) {
+                selectedLineRuleEntry = 0;
+            }
+
+            const entry = entries[selectedLineRuleEntry];
 
             lineInfoContent.innerHTML = `
                 <div class="info-panel">
-
                     <div class="tabs" id="lineRuleSelectors"></div>
-
-                    <h3 id="lineRuleTitle"></h3>
                     <div id="lineRuleContent"></div>
-
                 </div>
             `;
 
+            // Selector de reglas
             const selectors = document.getElementById("lineRuleSelectors");
 
             rules.forEach(function(item, index) {
                 const button = document.createElement("button");
 
                 button.className = "tab-button";
-                button.textContent = item.name || item.title || item.label || item.id || `Regla ${index + 1}`;
+                button.textContent = item.name || item.title || item.label;
 
                 button.classList.toggle("active", index === selectedLineRule);
 
                 button.addEventListener("click", function() {
                     selectedLineRule = index;
+                    selectedLineRuleEntry = 0;
+                    selectedLineRulePower = 0;
                     renderLineRules(data);
                 });
 
                 selectors.appendChild(button);
             });
 
-            document.getElementById("lineRuleTitle").textContent =
-                rule.name || rule.title || rule.label || "Regla";
-
             const content = document.getElementById("lineRuleContent");
 
-            if (rule.description || rule.content || rule.system) {
-                content.textContent = lineText(
-                    rule.content || rule.system || rule.description
-                );
-            } else {
-                content.textContent =
-                    "Esta regla está seleccionada, pero todavía no tiene contenido asociado.";
+            // Descripción de la regla
+            const title = document.createElement("h3");
+            title.textContent = rule.name;
+            content.appendChild(title);
+
+            // Caso especial: Disciplinas
+            if (Array.isArray(rule.data) && entry && Array.isArray(entry.power)) {
+                renderRuleDiscipline(content, entry);
+                return;
             }
+
+            // Selector de niveles o entradas
+            if (entries.length > 1) {
+                const entrySelectors = document.createElement("div");
+                entrySelectors.className = "tabs";
+
+                entries.forEach(function(item, index) {
+                    const button = document.createElement("button");
+
+                    button.className = "tab-button";
+                    button.textContent = item.level === null || item.level === undefined
+                        ? item.name
+                        : `Nivel ${item.level}`;
+
+                    button.classList.toggle(
+                        "active",
+                        index === selectedLineRuleEntry
+                    );
+
+                    button.addEventListener("click", function() {
+                        selectedLineRuleEntry = index;
+                        renderLineRules(data);
+                    });
+
+                    entrySelectors.appendChild(button);
+                });
+
+                content.appendChild(entrySelectors);
+            }
+
+            // Descripción de la entrada
+            const description = document.createElement("p");
+            description.textContent = entry.description || "";
+            content.appendChild(description);
+
+            // Sistema de la entrada
+            if (entry.system) {
+                const systemTitle = document.createElement("h4");
+                systemTitle.textContent = "Sistema";
+                content.appendChild(systemTitle);
+
+                const system = document.createElement("div");
+                system.textContent = lineText(entry.system);
+                content.appendChild(system);
+            }
+        }
+
+
+        // --- RENDERIZAR DISCIPLINAS DENTRO DE REGLAS ---
+        function renderRuleDiscipline(container, discipline) {
+            const description = document.createElement("p");
+            description.textContent = discipline.description || "";
+            container.appendChild(description);
+
+            const powers = discipline.power || [];
+
+            if (!powers.length) return;
+
+            if (selectedLineRulePower >= powers.length) {
+                selectedLineRulePower = 0;
+            }
+
+            const selectors = document.createElement("div");
+            selectors.className = "tabs";
+
+            powers.forEach(function(power, index) {
+                const button = document.createElement("button");
+
+                button.className = "tab-button";
+                button.textContent = `Nivel ${power.rank}`;
+                button.classList.toggle("active", index === selectedLineRulePower);
+
+                button.addEventListener("click", function() {
+                    selectedLineRulePower = index;
+                    renderLineRules(lineData[selectedLine]);
+                });
+
+                selectors.appendChild(button);
+            });
+
+            container.appendChild(selectors);
+
+            const power = powers[selectedLineRulePower];
+
+            const title = document.createElement("h4");
+            title.textContent = power.name;
+            container.appendChild(title);
+
+            const powerDescription = document.createElement("p");
+            powerDescription.textContent = power.description || "";
+            container.appendChild(powerDescription);
+
+            const systemTitle = document.createElement("h4");
+            systemTitle.textContent = "Sistema";
+            container.appendChild(systemTitle);
+
+            const system = document.createElement("p");
+            system.textContent = lineText(power.system);
+            container.appendChild(system);
         }
 
         // --- RENDERIZAR PODERES ---
@@ -7779,6 +8011,8 @@
                 selectedLineInfo = button.dataset.info;
                 selectedLineRule = 0;
                 selectedLinePower = 0;
+                selectedLineRuleEntry = 0;
+                selectedLineRulePower = 0;
 
                 updateLineContent();
             });
