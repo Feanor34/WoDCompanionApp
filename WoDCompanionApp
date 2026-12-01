@@ -285,6 +285,41 @@
         }
         .rule-item strong { display: block; margin-bottom: 6px; font-weight: normal; }
         .rule-item span { color: var(--muted); font-size: 12px; }
+
+        /* CONTENIDO DE LOS PANELES */
+        .info-panel {
+            color: var(--muted);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
+        .info-panel p,
+        .info-panel li,
+        .info-panel span,
+        .rule-item p,
+        .rule-item span {
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
+        /* Los títulos conservan su jerarquía visual */
+        .info-panel h2,
+        .info-panel h3,
+        .info-panel h4,
+        .rule-item strong {
+            color: var(--text);
+        }
+
+        /* Texto descriptivo de las tarjetas */
+        .rule-item {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.75;
+        }
+
         /* LINE CARDS */
         .line-card {
             background: var(--panel);
@@ -4454,35 +4489,35 @@
         const gifts = [
             // GAROU
             {
-                id: "gift_apecrafts_blessings", rank: 1, name: "Apecraft's Blessings", source: ["garou"],
+                id: "gift_apecrafts_blessings", rank: 1, name: "Apecraft's Blessings", source: ["garou"], spirit: "Espíritu de la herramienta", tribes: [ "Caminantes de Cristal" ], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite despertar temporalmente los espíritus de herramientas y objetos creados por humanos para que ayuden al Garou en su utilización.",
                 system: [
                     "El Garou concentra su atención en una herramienta u objeto que esté utilizando y solicita la ayuda de su espíritu."
                 ]
             },
             {
-                id: "gift_beast_speech", rank: 1, name: "Beast Speech", source: ["garou"],
+                id: "gift_beast_speech", rank: 1, name: "Beast Speech", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite comunicarse con animales de distintas especies, desde peces hasta mamíferos.",
                 system: [
                     "El Garou puede comprender y comunicarse con animales, aunque no altera sus instintos ni su comportamiento natural."
                 ]
             },
             {
-                id: "gift_call_of_the_wyld", rank: 1, name: "Call of the Wyld", source: ["garou"],
+                id: "gift_call_of_the_wyld", rank: 1, name: "Call of the Wyld", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite emitir un aullido sobrenatural que transmite emociones intensas a quienes lo escuchan.",
                 system: [
                     "El aullido puede inspirar a otros Garou y provocar temor o inquietud en quienes no comparten su naturaleza."
                 ]
             },
             {
-                id: "gift_heightened_senses", rank: 1, name: "Heightened Senses", source: ["garou"],
+                id: "gift_heightened_senses", rank: 1, name: "Heightened Senses", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Agudiza los sentidos del Garou, permitiéndole percibir detalles que normalmente pasarían inadvertidos.",
                 system: [
                     "Mejora temporalmente la vista, el oído, el olfato, el gusto y el tacto."
                 ]
             },
             {
-                id: "gift_mothers_touch", rank: 1, name: "Mother's Touch", source: ["garou"],
+                id: "gift_mothers_touch", rank: 1, name: "Mother's Touch", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite sanar las heridas de una criatura viva mediante el contacto de las manos.",
                 system: [
                     "Puede curar daño contundente, letal o agravado según las reglas del Don.",
@@ -4490,56 +4525,56 @@
                 ]
             },
             {
-                id: "gift_persuasion", rank: 1, name: "Persuasion", source: ["garou"],
+                id: "gift_persuasion", rank: 1, name: "Persuasion", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Refuerza la capacidad del Garou para convencer a otras personas, haciendo que sus argumentos resulten más creíbles.",
                 system: [
                     "Mejora las interacciones sociales basadas en convencer, negociar o influir mediante argumentos."
                 ]
             },
             {
-                id: "gift_resist_toxin", rank: 1, name: "Resist Toxin", source: ["garou"],
+                id: "gift_resist_toxin", rank: 1, name: "Resist Toxin", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Otorga resistencia sobrenatural frente a venenos y toxinas.",
                 system: [
                     "Permite resistir los efectos de venenos y sustancias tóxicas con mayor facilidad."
                 ]
             },
             {
-                id: "gift_hare_leap", rank: 1, name: "Hare's Leap", source: ["garou"],
+                id: "gift_hare_leap", rank: 1, name: "Hare's Leap", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite realizar saltos extraordinarios, superando las distancias que un cuerpo normal podría alcanzar.",
                 system: [
                     "Aumenta considerablemente la capacidad de salto del Garou."
                 ]
             },
             {
-                id: "gift_faerie_light", rank: 1, name: "Faerie Light", source: ["garou"],
+                id: "gift_faerie_light", rank: 1, name: "Faerie Light", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite crear una pequeña esfera luminosa que puede flotar y desplazarse.",
                 system: [
                     "La esfera ilumina un área pequeña y puede utilizarse para señalar lugares o distraer."
                 ]
             },
             {
-                id: "gift_jam_weapon", rank: 1, name: "Jam Weapon", source: ["garou"],
+                id: "gift_jam_weapon", rank: 1, name: "Jam Weapon", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite interferir sobrenaturalmente con un arma, provocando que deje de funcionar correctamente.",
                 system: [
                     "El Garou utiliza Gnosis para afectar el funcionamiento de un arma, especialmente armas mecánicas o tecnológicas."
                 ]
             },
             {
-                id: "gift_sense_wyrm", rank: 1, name: "Sense Wyrm", source: ["garou"],
+                id: "gift_sense_wyrm", rank: 1, name: "Sense Wyrm", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite detectar la presencia de corrupción del Wyrm en criaturas, objetos o lugares.",
                 system: [
                     "El Don revela indicios de corrupción, aunque no identifica automáticamente su origen ni su naturaleza exacta."
                 ]
             },
             {
-                id: "gift_spirit_speech", rank: 1, name: "Spirit Speech", source: ["garou"],
+                id: "gift_spirit_speech", rank: 1, name: "Spirit Speech", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite comunicarse con espíritus y comprender su lenguaje.",
                 system: [
                     "El Garou puede hablar con espíritus sin necesitar un idioma común."
                 ]
             },
             {
-                id: "gift_blur_of_the_milky_eye", rank: 1, name: "Desvanecerse ante la Mirada", source: ["garou"],
+                id: "gift_blur_of_the_milky_eye", rank: 1, name: "Desvanecerse ante la Mirada", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou distorsiona su apariencia y sus movimientos para pasar inadvertido, incluso cuando se encuentra a plena vista.",
                 system: [
                     "El Garou se vuelve difícil de percibir mientras no atraiga directamente la atención.",
@@ -4547,7 +4582,7 @@
                 ]
             },
             {
-                id: "gift_resist_pain", rank: 1, name: "Resistir el Dolor", source: ["garou"],
+                id: "gift_resist_pain", rank: 1, name: "Resistir el Dolor", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou utiliza su fuerza de voluntad para ignorar el dolor de sus heridas y continuar actuando.",
                 system: [
                     "Permite ignorar temporalmente los penalizadores por heridas.",
@@ -4555,14 +4590,14 @@
                 ]
             },
             {
-                id: "gift_scent_of_the_true_form", rank: 1, name: "Olfato de la Verdadera Forma", source: ["garou"],
+                id: "gift_scent_of_the_true_form", rank: 1, name: "Olfato de la Verdadera Forma", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou puede reconocer la verdadera naturaleza de una criatura mediante su olor sobrenatural.",
                 system: [
                     "Permite identificar la verdadera forma de una criatura, incluso si está disfrazada o transformada."
                 ]
             },
             {
-                id: "gift_truth_of_gaia", rank: 1, name: "Verdad de Gaia", source: ["garou"],
+                id: "gift_truth_of_gaia", rank: 1, name: "Verdad de Gaia", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou puede percibir si alguien está diciendo la verdad o mintiendo.",
                 system: [
                     "Permite determinar si las palabras de una persona son verdaderas o falsas.",
@@ -4570,7 +4605,7 @@
                 ]
             },
             {
-                id: "gift_mind_whisper", rank: 1, name: "Susurro Mental", source: ["garou"],
+                id: "gift_mind_whisper", rank: 1, name: "Susurro Mental", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou establece una comunicación mental silenciosa con otras personas, transmitiendo pensamientos sin necesidad de hablar.",
                 system: [
                     "Permite transmitir pensamientos a los individuos seleccionados.",
@@ -4578,7 +4613,7 @@
                 ]
             },
             {
-                id: "gift_trip", rank: 1, name: "Toque Derribador", source: ["garou"],
+                id: "gift_trip", rank: 1, name: "Toque Derribador", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Mediante un contacto preciso, el Garou puede derribar a un adversario con una fuerza sobrenatural.",
                 system: [
                     "Requiere un ataque de contacto exitoso.",
@@ -4586,7 +4621,7 @@
                 ]
             },
             {
-                id: "gift_razor_claws", rank: 1, name: "Garras de Navaja", source: ["garou"],
+                id: "gift_razor_claws", rank: 1, name: "Garras de Navaja", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou afila sobrenaturalmente sus garras hasta convertirlas en armas mucho más peligrosas.",
                 system: [
                     "El Garou utiliza Gnosis para potenciar sus garras.",
@@ -4594,7 +4629,7 @@
                 ]
             },
             {
-                id: "gift_spirit_of_the_fish", rank: 1, name: "Garras Espontáneas", source: ["garou"],
+                id: "gift_spirit_of_the_fish", rank: 1, name: "Garras Espontáneas", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou hace crecer sus garras de manera sobrenatural, incluso en formas en las que normalmente no las tendría.",
                 system: [
                     "Permite manifestar garras utilizables como armas naturales.",
@@ -4602,7 +4637,7 @@
                 ]
             },
             {
-                id: "gift_inspiration", rank: 1, name: "Inspiración", source: ["garou"],
+                id: "gift_inspiration", rank: 1, name: "Inspiración", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou inspira a sus compañeros y refuerza su determinación para afrontar el peligro.",
                 system: [
                     "Gasta 1 punto de Gnosis.",
@@ -4610,7 +4645,7 @@
                 ]
             },
             {
-                id: "gift_balance", rank: 1, name: "Equilibrio", source: ["garou"],
+                id: "gift_balance", rank: 1, name: "Equilibrio", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou obtiene un equilibrio sobrenatural que le permite mantenerse estable en superficies difíciles.",
                 system: [
                     "Mejora extraordinariamente su equilibrio.",
@@ -4620,7 +4655,7 @@
 
             // RANGO 2
             {
-                id: "gift_alter_scent", rank: 2, name: "Alterar el Aroma", source: ["garou"],
+                id: "gift_alter_scent", rank: 2, name: "Alterar el Aroma", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Ragabash. Permite modificar el rastro olfativo del Garou para ocultar su paso o crear rastros falsos.",
                 system: [
                     "Tirada de Wits + Primal-Urge, dificultad 6.",
@@ -4629,7 +4664,7 @@
                 ]
             },
             {
-                id: "gift_blissful_ignorance", rank: 2, name: "Bendita Ignorancia", source: ["garou"],
+                id: "gift_blissful_ignorance", rank: 2, name: "Bendita Ignorancia", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Disponible para Ragabash, Moradores del Cristal y Caminantes Silenciosos. Permite volverse imperceptible para los sentidos, espíritus y dispositivos de vigilancia mientras permanece inmóvil.",
                 system: [
                     "Tirada de Dexterity + Stealth, dificultad 7.",
@@ -4639,7 +4674,7 @@
                 ]
             },
             {
-                id: "gift_command_spirit", rank: 2, name: "Comandar Espíritu", source: ["garou"],
+                id: "gift_command_spirit", rank: 2, name: "Comandar Espíritu", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Theurge. Permite impartir órdenes sencillas a los espíritus que encuentra y obligarlos sobrenaturalmente a obedecer.",
                 system: [
                     "Gasta 1 punto de Fuerza de Voluntad.",
@@ -4649,7 +4684,7 @@
                 ]
             },
             {
-                id: "gift_battle_cry", rank: 2, name: "Grito de Batalla", source: ["garou"],
+                id: "gift_battle_cry", rank: 2, name: "Grito de Batalla", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Galliard. Mediante un aullido o grito sobrenatural, prepara a sus compañeros para el combate y los alerta del peligro.",
                 system: [
                     "Tirada de Charisma + Expression, dificultad 6.",
@@ -4661,7 +4696,7 @@
 
             // RANGO 3
             {
-                id: "gift_adaptation", rank: 3, name: "Adaptación", source: ["garou"],
+                id: "gift_adaptation", rank: 3, name: "Adaptación", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Caminantes Silenciosos. Permite sobrevivir en entornos extremos y resistir enfermedades y venenos.",
                 system: [
                     "Gasta 1 punto de Gnosis.",
@@ -4672,7 +4707,7 @@
                 ]
             },
             {
-                id: "gift_calm_the_savage_beast", rank: 3, name: "Calmar a la Bestia Salvaje", source: ["garou"],
+                id: "gift_calm_the_savage_beast", rank: 3, name: "Calmar a la Bestia Salvaje", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Disponible para Garou Homínidos e Hijos de Gaia. Permite liberar a otro Garou del frenesí, calmando la Rabia que lo domina.",
                 system: [
                     "Gasta 1 punto de Fuerza de Voluntad.",
@@ -4683,7 +4718,7 @@
                 ]
             },
             {
-                id: "gift_chameleon", rank: 3, name: "Camaleón", source: ["garou"],
+                id: "gift_chameleon", rank: 3, name: "Camaleón", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Metis. Permite camuflarse sobrenaturalmente con el entorno, incluso mientras se desplaza o ataca.",
                 system: [
                     "Gasta 1 punto de Gnosis.",
@@ -4694,7 +4729,7 @@
                 ]
             },
             {
-                id: "gift_combat_healing", rank: 3, name: "Curación en Combate", source: ["garou"],
+                id: "gift_combat_healing", rank: 3, name: "Curación en Combate", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Ahroun. Permite sanar heridas durante el combate sin interrumpir sus acciones.",
                 system: [
                     "Gasta 2 puntos de Rabia para activar el Don.",
@@ -4706,7 +4741,7 @@
 
             // AJABA
             {
-                id: "gift_tears_of_the_heavens", rank: 1, name: "Tears of the Heavens", source: ["ajaba"],
+                id: "gift_tears_of_the_heavens", rank: 1, name: "Tears of the Heavens", source: ["ajaba"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite invocar lluvia mediante una conexión sobrenatural con las fuerzas del clima.",
                 system: [
                     "El Ajaba solicita a los espíritus del clima que provoquen lluvia en el área."
@@ -4715,14 +4750,14 @@
 
             // ANANASI
             {
-                id: "gift_many_eyes", rank: 1, name: "Many Eyes", source: ["ananasi"],
+                id: "gift_many_eyes", rank: 1, name: "Many Eyes", source: ["ananasi"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite al Ananasi utilizar sus capacidades arácnidas para obtener una percepción extraordinaria de su entorno.",
                 system: [
                     "El Ananasi puede valerse de sus múltiples ojos y sentidos arácnidos para vigilar su entorno."
                 ]
             },
             {
-                id: "gift_stolen_moments", rank: 1, name: "Stolen Moments", source: ["ananasi"],
+                id: "gift_stolen_moments", rank: 1, name: "Stolen Moments", source: ["ananasi"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite al Ananasi aprovechar pequeños intervalos de tiempo para actuar con una precisión sobrenatural.",
                 system: [
                     "Su efecto está relacionado con la manipulación de breves momentos; consultar el texto del Don para sus límites y resolución exactos."
@@ -4731,7 +4766,7 @@
 
             // BASTET
             {
-                id: "gift_banish_sickness", rank: 1, name: "Banish Sickness", source: ["bastet"],
+                id: "gift_banish_sickness", rank: 1, name: "Banish Sickness", source: ["bastet"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite al Bastet curar enfermedades menores y expulsar venenos mediante un gesto de cuidado.",
                 system: [
                     "Gasta 1 punto de Gnosis.",
@@ -4741,7 +4776,7 @@
                 ]
             },
             {
-                id: "gift_catfeet", rank: 1, name: "Catfeet", source: ["bastet"],
+                id: "gift_catfeet", rank: 1, name: "Catfeet", source: ["bastet"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Otorga al Bastet la agilidad y el equilibrio sobrenatural de un felino.",
                 system: [
                     "Mejora su capacidad para desplazarse con equilibrio y realizar movimientos ágiles."
@@ -4750,7 +4785,7 @@
 
             // RATKIN
             {
-                id: "gift_danger_sense", rank: 1, name: "Danger Sense", source: ["ratkin"],
+                id: "gift_danger_sense", rank: 1, name: "Danger Sense", source: ["ratkin"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Proporciona al Ratkin una advertencia instintiva cuando un peligro está a punto de manifestarse.",
                 system: [
                     "El Narrador advierte al personaje de un peligro inminente un turno antes de que aparezca.",
@@ -4761,7 +4796,7 @@
 
             // ROKEA
             {
-                id: "gift_fast", rank: 1, name: "Fast", source: ["rokea"],
+                id: "gift_fast", rank: 1, name: "Fast", source: ["rokea"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite al Rokea sobrevivir durante largos períodos utilizando sus reservas internas.",
                 system: [
                     "Gasta 1 punto de Gnosis.",
@@ -4890,57 +4925,57 @@
         // --- TRIBUS ---
         const tribes = [
             {
-                id: "black_furies", name: "Furias Negras", description: "Defensoras de los lugares sagrados, de los débiles y de quienes sufren opresión. Suelen luchar contra las injusticias y proteger a las mujeres y a las comunidades vulnerables.",
+                id: "blackFuries", name: "Furias Negras", description: "Defensoras de los lugares sagrados, de los débiles y de quienes sufren opresión. Suelen luchar contra las injusticias y proteger a las mujeres y a las comunidades vulnerables.",
                 gifts: [ "gift_breath_of_the_wyld", "gift_mans_skin", "gift_heightened_senses", "gift_sense_wyrm", "gift_wyld_resurgence" ],
                 weakness: "El Pegaso rechaza a los varones nacidos dentro de la tribu, con la excepción de los Metis. Su fuerte sentido de la justicia también puede llevarlas a la inflexibilidad y al enfrentamiento.",
                 howItsSeen: {
-                    bone_gnawers: "Las consideran guerreras orgullosas y privilegiadas, aunque respetan su disposición a defender a los indefensos.",
-                    children_of_gaia: "Comparten su preocupación por los oprimidos, pero a veces consideran que las Furias recurren demasiado rápido a la violencia.",
+                    boneGnawers: "Las consideran guerreras orgullosas y privilegiadas, aunque respetan su disposición a defender a los indefensos.",
+                    childrenOfGaia: "Comparten su preocupación por los oprimidos, pero a veces consideran que las Furias recurren demasiado rápido a la violencia.",
                     fianna: "Admiran su pasión y valentía, aunque pueden encontrarlas demasiado severas y poco dispuestas a celebrar la vida.",
-                    get_of_fenris: "Respetan su ferocidad en combate, pero algunos cuestionan sus restricciones hacia los varones.",
-                    glass_walkers: "Las consideran aliadas valiosas en ciertas causas, aunque su rechazo de algunas estructuras modernas puede resultarles frustrante.",
-                    red_talons: "Desconfían de su relación con los humanos y consideran que su preocupación por las comunidades humanas las distrae de la defensa de Gaia.",
-                    shadow_lords: "Las consideran poderosas y decididas, pero demasiado guiadas por sus convicciones para ser manipuladas fácilmente.",
-                    silent_striders: "Respetan su determinación y su compromiso con los vulnerables, aunque perciben su orgullo como una posible debilidad.",
-                    silver_fangs: "Reconocen su valor y su importancia dentro de la Nación Garou, aunque pueden considerar que su independencia desafía las jerarquías tradicionales.",
+                    getOfFenris: "Respetan su ferocidad en combate, pero algunos cuestionan sus restricciones hacia los varones.",
+                    glassWalkers: "Las consideran aliadas valiosas en ciertas causas, aunque su rechazo de algunas estructuras modernas puede resultarles frustrante.",
+                    redTalons: "Desconfían de su relación con los humanos y consideran que su preocupación por las comunidades humanas las distrae de la defensa de Gaia.",
+                    shadowLords: "Las consideran poderosas y decididas, pero demasiado guiadas por sus convicciones para ser manipuladas fácilmente.",
+                    silentStriders: "Respetan su determinación y su compromiso con los vulnerables, aunque perciben su orgullo como una posible debilidad.",
+                    silverFangs: "Reconocen su valor y su importancia dentro de la Nación Garou, aunque pueden considerar que su independencia desafía las jerarquías tradicionales.",
                     stargazers: "Admiran su compromiso con la justicia, pero creen que su pasión puede impedirles alcanzar la serenidad necesaria.",
                     uktena: "Respetan su defensa de los lugares sagrados, aunque pueden desconfiar de su tendencia a intervenir sin conocer todos los secretos implicados.",
                     wendigo: "Comparten su rechazo a la opresión, pero pueden cuestionar su visión de los conflictos y sus métodos."
                 }
             },
             {
-                id: "bone_gnawers", name: "Roe de Huesos", description: "Supervivientes que prosperan en los márgenes de la sociedad. Conocen las calles, los barrios pobres y los lugares olvidados, y suelen proteger a quienes la sociedad ha abandonado.",
+                id: "boneGnawers", name: "Roe de Huesos", description: "Supervivientes que prosperan en los márgenes de la sociedad. Conocen las calles, los barrios pobres y los lugares olvidados, y suelen proteger a quienes la sociedad ha abandonado.",
                 gifts: [ "gift_cooking", "gift_desperate_strength", "gift_resist_toxin", "gift_scent_of_sweet_honey", "gift_trash_is_treasure" ],
                 weakness: "Su posición social suele ser precaria y su tribu carece del prestigio de otras. Tienen restricciones relacionadas con ciertos Trasfondos y suelen ser despreciados por las tribus más aristocráticas.",
                 howItsSeen: {
-                    black_furies: "Los consideran supervivientes ingeniosos, aunque a veces creen que su tolerancia hacia la miseria y la corrupción es excesiva.",
-                    children_of_gaia: "Los respetan por proteger a los marginados y por su conocimiento de los problemas de la sociedad humana.",
+                    blackFuries: "Los consideran supervivientes ingeniosos, aunque a veces creen que su tolerancia hacia la miseria y la corrupción es excesiva.",
+                    childrenOfGaia: "Los respetan por proteger a los marginados y por su conocimiento de los problemas de la sociedad humana.",
                     fianna: "Los encuentran divertidos y resistentes, aunque pueden subestimar su capacidad para organizarse y sobrevivir.",
-                    get_of_fenris: "Suelen considerarlos débiles, desordenados y poco honorables, aunque respetan a quienes demuestran valor en combate.",
-                    glass_walkers: "Los ven como expertos en los rincones olvidados de las ciudades, aunque consideran que su falta de recursos limita su influencia.",
-                    red_talons: "Los consideran demasiado cercanos a los humanos y demasiado acostumbrados a vivir entre sus desperdicios.",
-                    shadow_lords: "Los consideran útiles por sus contactos e información, pero poco fiables y difíciles de controlar.",
-                    silent_striders: "Respetan su capacidad para sobrevivir en cualquier lugar y valoran sus redes de información.",
-                    silver_fangs: "A menudo los desprecian por su pobreza y falta de linaje, aunque reconocen que conocen aspectos de la sociedad que otras tribus ignoran.",
+                    getOfFenris: "Suelen considerarlos débiles, desordenados y poco honorables, aunque respetan a quienes demuestran valor en combate.",
+                    glassWalkers: "Los ven como expertos en los rincones olvidados de las ciudades, aunque consideran que su falta de recursos limita su influencia.",
+                    redTalons: "Los consideran demasiado cercanos a los humanos y demasiado acostumbrados a vivir entre sus desperdicios.",
+                    shadowLords: "Los consideran útiles por sus contactos e información, pero poco fiables y difíciles de controlar.",
+                    silentStriders: "Respetan su capacidad para sobrevivir en cualquier lugar y valoran sus redes de información.",
+                    silverFangs: "A menudo los desprecian por su pobreza y falta de linaje, aunque reconocen que conocen aspectos de la sociedad que otras tribus ignoran.",
                     stargazers: "Ven en ellos una forma práctica de humildad y supervivencia, aunque les preocupa que se acostumbren demasiado a las condiciones que padecen.",
                     uktena: "Valoran su conocimiento de lugares olvidados y comunidades marginales, aunque pueden considerarlos poco disciplinados.",
                     wendigo: "Desconfían de su cercanía a las ciudades humanas, pero respetan su capacidad para resistir y sobrevivir."
                 }
             },
             {
-                id: "children_of_gaia", name: "Hijos de Gaia", description: "Mediadores y defensores de la paz, buscan evitar conflictos innecesarios y unir a los Garou frente a las amenazas que ponen en peligro a Gaia.",
+                id: "childrenOfGaia", name: "Hijos de Gaia", description: "Mediadores y defensores de la paz, buscan evitar conflictos innecesarios y unir a los Garou frente a las amenazas que ponen en peligro a Gaia.",
                 gifts: [ "gift_brothers_scent", "gift_jam_weapon", "gift_mercy", "gift_mothers_touch", "gift_resist_pain" ],
                 weakness: "Su compasión puede dificultarles tomar decisiones violentas cuando estas parecen necesarias. Otros Garou pueden confundir su voluntad de negociar con debilidad.",
                 howItsSeen: {
-                    black_furies: "Los consideran aliados en la defensa de los vulnerables, aunque a veces creen que su búsqueda de conciliación demora la justicia.",
-                    bone_gnawers: "Los aprecian por su preocupación por los marginados, aunque pueden considerarlos ingenuos respecto a la dureza de la vida.",
+                    blackFuries: "Los consideran aliados en la defensa de los vulnerables, aunque a veces creen que su búsqueda de conciliación demora la justicia.",
+                    boneGnawers: "Los aprecian por su preocupación por los marginados, aunque pueden considerarlos ingenuos respecto a la dureza de la vida.",
                     fianna: "Los respetan por su generosidad, aunque sus intentos de moderar los excesos pueden resultarles molestos.",
-                    get_of_fenris: "Los consideran demasiado pacifistas y poco dispuestos a aceptar que algunas amenazas solo pueden resolverse mediante la fuerza.",
-                    glass_walkers: "Valoran su capacidad para negociar y construir alianzas, aunque a veces los consideran poco prácticos.",
-                    red_talons: "Los desprecian por su voluntad de convivir con los humanos y por su oposición a exterminarlos.",
-                    shadow_lords: "Los consideran idealistas y fáciles de anticipar, aunque reconocen que su capacidad para unir aliados es valiosa.",
-                    silent_striders: "Respetan su papel como mediadores y su esfuerzo por mantener unida a la Nación Garou.",
-                    silver_fangs: "Los consideran útiles para mantener la cohesión de la Nación, aunque pueden frustrarse con sus críticas a la autoridad.",
+                    getOfFenris: "Los consideran demasiado pacifistas y poco dispuestos a aceptar que algunas amenazas solo pueden resolverse mediante la fuerza.",
+                    glassWalkers: "Valoran su capacidad para negociar y construir alianzas, aunque a veces los consideran poco prácticos.",
+                    redTalons: "Los desprecian por su voluntad de convivir con los humanos y por su oposición a exterminarlos.",
+                    shadowLords: "Los consideran idealistas y fáciles de anticipar, aunque reconocen que su capacidad para unir aliados es valiosa.",
+                    silentStriders: "Respetan su papel como mediadores y su esfuerzo por mantener unida a la Nación Garou.",
+                    silverFangs: "Los consideran útiles para mantener la cohesión de la Nación, aunque pueden frustrarse con sus críticas a la autoridad.",
                     stargazers: "Comparten su búsqueda de equilibrio, aunque pueden considerar que los Hijos de Gaia se involucran demasiado en los conflictos externos.",
                     uktena: "Los respetan por su voluntad de proteger la vida, aunque desconfían de su tendencia a buscar soluciones abiertas para asuntos que requieren discreción.",
                     wendigo: "Pueden valorar su preocupación por la justicia, pero desconfían de su disposición a reconciliarse con quienes consideran enemigos."
@@ -4951,129 +4986,129 @@
                 gifts: [ "gift_faerie_light", "gift_hares_leap", "gift_persuasion", "gift_resist_toxin", "gift_two_tongues" ],
                 weakness: "Son propensos a dejarse llevar por sus emociones y pasiones. Su amor por la celebración, las disputas y los excesos puede provocar conflictos y decisiones imprudentes.",
                 howItsSeen: {
-                    black_furies: "Los consideran apasionados y valientes, aunque a veces demasiado indulgentes con sus propios excesos.",
-                    bone_gnawers: "Disfrutan de su hospitalidad y sus celebraciones, aunque pueden considerarlos arrogantes por sus tradiciones ancestrales.",
-                    children_of_gaia: "Aprecian su calidez y sentido comunitario, pero les preocupa su temperamento y su inclinación a los conflictos.",
-                    get_of_fenris: "Respetan su valor y su tradición guerrera, aunque pueden considerar que sus celebraciones y emociones los distraen del combate.",
-                    glass_walkers: "Los ven como guardianes de tradiciones valiosas, aunque a veces los consideran anticuados.",
-                    red_talons: "Desconfían de su vínculo con la cultura humana y de su apego a las costumbres de los hombres.",
-                    shadow_lords: "Los consideran orgullosos y temperamentales, características que pueden convertirlos en aliados impredecibles.",
-                    silent_striders: "Aprecian sus historias y canciones, y suelen encontrar en ellos buenos anfitriones y compañeros.",
-                    silver_fangs: "Respetan su linaje y su historia, aunque pueden considerar que su orgullo y sus pasiones amenazan su juicio.",
+                    blackFuries: "Los consideran apasionados y valientes, aunque a veces demasiado indulgentes con sus propios excesos.",
+                    boneGnawers: "Disfrutan de su hospitalidad y sus celebraciones, aunque pueden considerarlos arrogantes por sus tradiciones ancestrales.",
+                    childrenOfGaia: "Aprecian su calidez y sentido comunitario, pero les preocupa su temperamento y su inclinación a los conflictos.",
+                    getOfFenris: "Respetan su valor y su tradición guerrera, aunque pueden considerar que sus celebraciones y emociones los distraen del combate.",
+                    glassWalkers: "Los ven como guardianes de tradiciones valiosas, aunque a veces los consideran anticuados.",
+                    redTalons: "Desconfían de su vínculo con la cultura humana y de su apego a las costumbres de los hombres.",
+                    shadowLords: "Los consideran orgullosos y temperamentales, características que pueden convertirlos en aliados impredecibles.",
+                    silentStriders: "Aprecian sus historias y canciones, y suelen encontrar en ellos buenos anfitriones y compañeros.",
+                    silverFangs: "Respetan su linaje y su historia, aunque pueden considerar que su orgullo y sus pasiones amenazan su juicio.",
                     stargazers: "Valoran su conexión con la memoria y la tradición, pero consideran que sus excesos revelan falta de disciplina.",
                     uktena: "Respetan su conocimiento de las antiguas historias, aunque pueden desconfiar de su tendencia a compartir secretos.",
                     wendigo: "Reconocen su orgullo tribal y su apego a la tierra, pero pueden desconfiar de sus vínculos con tradiciones europeas."
                 }
             },
             {
-                id: "get_of_fenris", name: "Camadas de Fenris", description: "Guerreros que valoran la fuerza, el valor y la gloria obtenida en combate. Consideran que la supervivencia de Gaia exige luchar sin vacilaciones contra sus enemigos.",
+                id: "getOfFenris", name: "Camadas de Fenris", description: "Guerreros que valoran la fuerza, el valor y la gloria obtenida en combate. Consideran que la supervivencia de Gaia exige luchar sin vacilaciones contra sus enemigos.",
                 gifts: [ "gift_lightning_reflexes", "gift_master_of_fire", "gift_razor_claws", "gift_resist_pain", "gift_visage_of_fenris" ],
                 weakness: "Su orgullo guerrero puede llevarlos a la arrogancia, la brutalidad y la búsqueda innecesaria de conflictos. Algunos miembros consideran la fuerza física como medida principal del valor.",
                 howItsSeen: {
-                    black_furies: "Respetan su ferocidad, pero desaprueban su machismo y su tendencia a resolver los problemas mediante la fuerza.",
-                    bone_gnawers: "Los consideran arrogantes y violentos, aunque reconocen su eficacia como guerreros.",
-                    children_of_gaia: "Los ven como combatientes necesarios, pero les preocupa su brutalidad y su desprecio por la negociación.",
+                    blackFuries: "Respetan su ferocidad, pero desaprueban su machismo y su tendencia a resolver los problemas mediante la fuerza.",
+                    boneGnawers: "Los consideran arrogantes y violentos, aunque reconocen su eficacia como guerreros.",
+                    childrenOfGaia: "Los ven como combatientes necesarios, pero les preocupa su brutalidad y su desprecio por la negociación.",
                     fianna: "Admiran su valor y espíritu guerrero, aunque los consideran demasiado severos y obsesionados con la fuerza.",
-                    glass_walkers: "Los respetan como combatientes, pero los consideran poco flexibles y desconfiados de los cambios modernos.",
-                    red_talons: "Comparten su desprecio por la debilidad, aunque pueden considerarlos demasiado interesados en las jerarquías humanas.",
-                    shadow_lords: "Los consideran poderosos pero manipulables mediante su orgullo y su deseo de demostrar superioridad.",
-                    silent_striders: "Respetan su determinación, aunque prefieren evitar sus conflictos internos y su actitud agresiva.",
-                    silver_fangs: "Los consideran guerreros valiosos, aunque su independencia y desprecio por la política pueden generar tensiones.",
+                    glassWalkers: "Los respetan como combatientes, pero los consideran poco flexibles y desconfiados de los cambios modernos.",
+                    redTalons: "Comparten su desprecio por la debilidad, aunque pueden considerarlos demasiado interesados en las jerarquías humanas.",
+                    shadowLords: "Los consideran poderosos pero manipulables mediante su orgullo y su deseo de demostrar superioridad.",
+                    silentStriders: "Respetan su determinación, aunque prefieren evitar sus conflictos internos y su actitud agresiva.",
+                    silverFangs: "Los consideran guerreros valiosos, aunque su independencia y desprecio por la política pueden generar tensiones.",
                     stargazers: "Los ven como esclavos de sus impulsos y de una concepción demasiado limitada del honor.",
                     uktena: "Respetan su fuerza, pero desconfían de su impaciencia y de su tendencia a atacar antes de comprender.",
                     wendigo: "Pueden compartir su espíritu combativo, pero desconfían de su arrogancia y de sus actitudes hacia otras culturas."
                 }
             },
             {
-                id: "glass_walkers", name: "Caminantes de Cristal", description: "Garou urbanos que comprenden la tecnología, las finanzas, las comunicaciones y las estructuras de poder de la sociedad moderna. Consideran que la ciudad también es un campo de batalla por Gaia.",
+                id: "glassWalkers", name: "Caminantes de Cristal", description: "Garou urbanos que comprenden la tecnología, las finanzas, las comunicaciones y las estructuras de poder de la sociedad moderna. Consideran que la ciudad también es un campo de batalla por Gaia.",
                 gifts: [ "gift_control_simple_machine", "gift_diagnostics", "gift_persuasion", "gift_plug_and_play", "gift_trick_shot" ],
                 weakness: "Su conexión con la Tejedora y los entornos urbanos puede generar dependencia de la tecnología y dificultades para desenvolverse lejos de las ciudades.",
                 howItsSeen: {
-                    black_furies: "Los consideran útiles para combatir la corrupción urbana, aunque desconfían de su cercanía con las estructuras humanas.",
-                    bone_gnawers: "Los ven como rivales en el territorio urbano, pero también como aliados con recursos y contactos importantes.",
-                    children_of_gaia: "Valoran su capacidad para influir en la sociedad humana, aunque les preocupa su dependencia de la tecnología y el poder.",
+                    blackFuries: "Los consideran útiles para combatir la corrupción urbana, aunque desconfían de su cercanía con las estructuras humanas.",
+                    boneGnawers: "Los ven como rivales en el territorio urbano, pero también como aliados con recursos y contactos importantes.",
+                    childrenOfGaia: "Valoran su capacidad para influir en la sociedad humana, aunque les preocupa su dependencia de la tecnología y el poder.",
                     fianna: "Los consideran extraños y demasiado absorbidos por la vida moderna, aunque reconocen su ingenio.",
-                    get_of_fenris: "Los consideran demasiado dependientes de herramientas humanas y poco conectados con la naturaleza salvaje.",
-                    red_talons: "Los desprecian por su cercanía a las ciudades y a la Tejedora.",
-                    shadow_lords: "Los consideran competidores peligrosos en el terreno político y económico, pero también aliados útiles.",
-                    silent_striders: "Valoran sus redes de información y su capacidad para moverse por las ciudades, aunque pueden considerarlos demasiado sedentarios.",
-                    silver_fangs: "Reconocen su influencia en el mundo moderno, aunque desconfían de su independencia y de su relación con la Tejedora.",
+                    getOfFenris: "Los consideran demasiado dependientes de herramientas humanas y poco conectados con la naturaleza salvaje.",
+                    redTalons: "Los desprecian por su cercanía a las ciudades y a la Tejedora.",
+                    shadowLords: "Los consideran competidores peligrosos en el terreno político y económico, pero también aliados útiles.",
+                    silentStriders: "Valoran sus redes de información y su capacidad para moverse por las ciudades, aunque pueden considerarlos demasiado sedentarios.",
+                    silverFangs: "Reconocen su influencia en el mundo moderno, aunque desconfían de su independencia y de su relación con la Tejedora.",
                     stargazers: "Los consideran demasiado preocupados por los asuntos materiales y las distracciones del mundo moderno.",
                     uktena: "Desconfían de su fascinación por la tecnología, aunque reconocen que sus conocimientos pueden resultar útiles.",
                     wendigo: "Los consideran demasiado integrados en la sociedad humana y desconectados de las tradiciones ancestrales."
                 }
             },
             {
-                id: "red_talons", name: "Garras Rojas", description: "Una tribu compuesta casi exclusivamente por Garou Lupus y algunos Metis. Consideran que los humanos son una amenaza para Gaia y que la naturaleza debe recuperar el lugar que le corresponde.",
+                id: "redTalons", name: "Garras Rojas", description: "Una tribu compuesta casi exclusivamente por Garou Lupus y algunos Metis. Consideran que los humanos son una amenaza para Gaia y que la naturaleza debe recuperar el lugar que le corresponde.",
                 gifts: [ "gift_beast_speech", "gift_eye_of_the_hunter", "gift_hidden_killer", "gift_scent_of_running_water", "gift_wolf_at_the_door" ],
                 weakness: "Su odio hacia la humanidad puede llevarlos al extremismo y a la violencia indiscriminada. Sus Kinfolk son exclusivamente lobos, lo que limita sus posibilidades de reproducción.",
                 howItsSeen: {
-                    black_furies: "Los consideran una amenaza para los inocentes y desaprueban su odio indiscriminado hacia los humanos.",
-                    bone_gnawers: "Los consideran peligrosos y extremistas, especialmente por su desprecio hacia los humanos que viven en condiciones vulnerables.",
-                    children_of_gaia: "Los ven como una de las expresiones más peligrosas del odio y la desesperación dentro de la Nación Garou.",
+                    blackFuries: "Los consideran una amenaza para los inocentes y desaprueban su odio indiscriminado hacia los humanos.",
+                    boneGnawers: "Los consideran peligrosos y extremistas, especialmente por su desprecio hacia los humanos que viven en condiciones vulnerables.",
+                    childrenOfGaia: "Los ven como una de las expresiones más peligrosas del odio y la desesperación dentro de la Nación Garou.",
                     fianna: "Los consideran salvajes y difíciles de tratar, aunque respetan su vínculo con la naturaleza.",
-                    get_of_fenris: "Respetan su ferocidad y su rechazo a la debilidad humana, pero pueden considerar que su extremismo los vuelve poco estratégicos.",
-                    glass_walkers: "Los consideran enemigos ideológicos y una amenaza directa para sus territorios urbanos.",
-                    shadow_lords: "Los ven como armas poderosas pero impredecibles, difíciles de controlar y peligrosas para la estabilidad de la Nación.",
-                    silent_striders: "Comprenden su rabia, pero consideran que su odio puede impedirles ver amenazas más importantes.",
-                    silver_fangs: "Los consideran una amenaza para la unidad de la Nación y un desafío a la autoridad de los líderes Garou.",
+                    getOfFenris: "Respetan su ferocidad y su rechazo a la debilidad humana, pero pueden considerar que su extremismo los vuelve poco estratégicos.",
+                    glassWalkers: "Los consideran enemigos ideológicos y una amenaza directa para sus territorios urbanos.",
+                    shadowLords: "Los ven como armas poderosas pero impredecibles, difíciles de controlar y peligrosas para la estabilidad de la Nación.",
+                    silentStriders: "Comprenden su rabia, pero consideran que su odio puede impedirles ver amenazas más importantes.",
+                    silverFangs: "Los consideran una amenaza para la unidad de la Nación y un desafío a la autoridad de los líderes Garou.",
                     stargazers: "Los consideran dominados por el odio y alejados del equilibrio que debería guiar a los Garou.",
                     uktena: "Desconfían de su brutalidad y de su incapacidad para distinguir entre los humanos y las fuerzas que realmente amenazan a Gaia.",
                     wendigo: "Pueden comprender su defensa de la naturaleza, pero desaprueban su falta de moderación y su desprecio por las consecuencias."
                 }
             },
             {
-                id: "shadow_lords", name: "Señores de las Sombras", description: "Estrategas, políticos y manipuladores que creen que el poder debe estar en manos de quienes tienen la voluntad y la capacidad de ejercerlo. Buscan dirigir a la Nación Garou mediante la astucia y la autoridad.",
+                id: "shadowLords", name: "Señores de las Sombras", description: "Estrategas, políticos y manipuladores que creen que el poder debe estar en manos de quienes tienen la voluntad y la capacidad de ejercerlo. Buscan dirigir a la Nación Garou mediante la astucia y la autoridad.",
                 gifts: [ "gift_aura_of_confidence", "gift_fatal_flaw", "gift_seizing_the_edge", "gift_shadow_weaving", "gift_whisper_catching" ],
                 weakness: "Su ambición y desconfianza pueden llevarlos a conspirar incluso contra sus aliados. Su búsqueda de poder suele generar rivalidades y conflictos internos.",
                 howItsSeen: {
-                    black_furies: "Los consideran manipuladores y desconfiados, aunque reconocen que su inteligencia puede ser útil contra enemigos poderosos.",
-                    bone_gnawers: "Desconfían de sus intenciones y creen que los Señores de las Sombras suelen aprovecharse de quienes tienen menos poder.",
-                    children_of_gaia: "Los consideran peligrosos para la unidad de la Nación, aunque reconocen su capacidad para organizar y dirigir.",
+                    blackFuries: "Los consideran manipuladores y desconfiados, aunque reconocen que su inteligencia puede ser útil contra enemigos poderosos.",
+                    boneGnawers: "Desconfían de sus intenciones y creen que los Señores de las Sombras suelen aprovecharse de quienes tienen menos poder.",
+                    childrenOfGaia: "Los consideran peligrosos para la unidad de la Nación, aunque reconocen su capacidad para organizar y dirigir.",
                     fianna: "Los encuentran fríos, calculadores y poco sinceros, aunque respetan su inteligencia.",
-                    get_of_fenris: "Los consideran políticos y manipuladores, aunque reconocen que una buena estrategia puede ser tan importante como la fuerza.",
-                    glass_walkers: "Los ven como rivales en la lucha por la influencia y el poder, pero respetan su habilidad para manejar información.",
-                    red_talons: "Desconfían de sus intrigas y consideran que su preocupación por la política los aleja de la lucha directa.",
-                    silent_striders: "Los consideran aliados útiles pero peligrosos, y prefieren no involucrarse en sus disputas internas.",
-                    silver_fangs: "Los consideran rivales políticos que constantemente ponen a prueba la legitimidad de su liderazgo.",
+                    getOfFenris: "Los consideran políticos y manipuladores, aunque reconocen que una buena estrategia puede ser tan importante como la fuerza.",
+                    glassWalkers: "Los ven como rivales en la lucha por la influencia y el poder, pero respetan su habilidad para manejar información.",
+                    redTalons: "Desconfían de sus intrigas y consideran que su preocupación por la política los aleja de la lucha directa.",
+                    silentStriders: "Los consideran aliados útiles pero peligrosos, y prefieren no involucrarse en sus disputas internas.",
+                    silverFangs: "Los consideran rivales políticos que constantemente ponen a prueba la legitimidad de su liderazgo.",
                     stargazers: "Los ven como demasiado ambiciosos y apegados al poder, aunque reconocen su disciplina estratégica.",
                     uktena: "Desconfían de su secretismo y de su tendencia a utilizar información como herramienta de control.",
                     wendigo: "Los consideran manipuladores y desconfiados, especialmente cuando sus planes afectan a otras tribus."
                 }
             },
             {
-                id: "silent_striders", name: "Caminantes Silenciosos", description: "Viajeros, mensajeros y exploradores que recorren el mundo llevando noticias, conocimientos y advertencias. Su historia está marcada por una antigua maldición que los mantiene alejados de Egipto.",
+                id: "silentStriders", name: "Caminantes Silenciosos", description: "Viajeros, mensajeros y exploradores que recorren el mundo llevando noticias, conocimientos y advertencias. Su historia está marcada por una antigua maldición que los mantiene alejados de Egipto.",
                 gifts: [ "gift_heavens_guidance", "gift_sense_wyrm", "gift_silence", "gift_speed_of_thought", "gift_visions_of_duat" ],
                 weakness: "No pueden permanecer en Egipto debido a una antigua maldición. Su vida errante dificulta que mantengan territorios estables y relaciones duraderas.",
                 howItsSeen: {
-                    black_furies: "Los respetan por su independencia y por llevar noticias entre comunidades, aunque los consideran emocionalmente distantes.",
-                    bone_gnawers: "Aprecian sus historias y contactos, y suelen recibirlos con hospitalidad cuando llegan a sus territorios.",
-                    children_of_gaia: "Los valoran como mensajeros y mediadores capaces de conectar comunidades separadas.",
+                    blackFuries: "Los respetan por su independencia y por llevar noticias entre comunidades, aunque los consideran emocionalmente distantes.",
+                    boneGnawers: "Aprecian sus historias y contactos, y suelen recibirlos con hospitalidad cuando llegan a sus territorios.",
+                    childrenOfGaia: "Los valoran como mensajeros y mediadores capaces de conectar comunidades separadas.",
                     fianna: "Disfrutan de sus relatos y conocimientos de tierras lejanas, aunque lamentan que rara vez permanezcan mucho tiempo.",
-                    get_of_fenris: "Respetan su resistencia y capacidad de viajar, aunque pueden considerarlos poco interesados en la gloria del combate.",
-                    glass_walkers: "Valoran su conocimiento de distintos territorios y sus redes de información, aunque su estilo de vida les resulta poco práctico.",
-                    red_talons: "Los consideran demasiado acostumbrados a las ciudades y a relacionarse con otras tribus.",
-                    shadow_lords: "Los ven como fuentes de información valiosas, pero difíciles de controlar debido a su independencia.",
-                    silver_fangs: "Los consideran aliados importantes para mantener la comunicación entre las tribus, aunque su ausencia de territorios estables limita su influencia política.",
+                    getOfFenris: "Respetan su resistencia y capacidad de viajar, aunque pueden considerarlos poco interesados en la gloria del combate.",
+                    glassWalkers: "Valoran su conocimiento de distintos territorios y sus redes de información, aunque su estilo de vida les resulta poco práctico.",
+                    redTalons: "Los consideran demasiado acostumbrados a las ciudades y a relacionarse con otras tribus.",
+                    shadowLords: "Los ven como fuentes de información valiosas, pero difíciles de controlar debido a su independencia.",
+                    silverFangs: "Los consideran aliados importantes para mantener la comunicación entre las tribus, aunque su ausencia de territorios estables limita su influencia política.",
                     stargazers: "Respetan su desapego y su búsqueda de conocimiento a través del viaje.",
                     uktena: "Valoran sus conocimientos de tierras lejanas y sus relatos sobre amenazas espirituales.",
                     wendigo: "Los respetan como viajeros, aunque pueden desconfiar de sus vínculos con territorios y culturas ajenos."
                 }
             },
             {
-                id: "silver_fangs", name: "Colmillos Plateados", description: "Una de las tribus más antiguas y prestigiosas de los Garou. Se consideran los líderes naturales de la Nación y fundamentan su autoridad en el linaje, la tradición y el deber.",
+                id: "silverFangs", name: "Colmillos Plateados", description: "Una de las tribus más antiguas y prestigiosas de los Garou. Se consideran los líderes naturales de la Nación y fundamentan su autoridad en el linaje, la tradición y el deber.",
                 gifts: [ "gift_eye_of_the_falcon", "gift_falcons_grasp", "gift_inspiration", "gift_lambent_flame", "gift_sense_wyrm" ],
                 weakness: "Su linaje está afectado por generaciones de endogamia y algunos miembros sufren problemas mentales. La tribu exige una Pureza de Sangre elevada para acceder a posiciones importantes.",
                 howItsSeen: {
-                    black_furies: "Respetan su historia, pero cuestionan su autoridad hereditaria y su resistencia a cambiar ciertas tradiciones.",
-                    bone_gnawers: "Los consideran aristócratas arrogantes que rara vez comprenden las necesidades de las tribus menos privilegiadas.",
-                    children_of_gaia: "Reconocen la importancia histórica de su liderazgo, pero creen que deben escuchar más a las demás tribus.",
+                    blackFuries: "Respetan su historia, pero cuestionan su autoridad hereditaria y su resistencia a cambiar ciertas tradiciones.",
+                    boneGnawers: "Los consideran aristócratas arrogantes que rara vez comprenden las necesidades de las tribus menos privilegiadas.",
+                    childrenOfGaia: "Reconocen la importancia histórica de su liderazgo, pero creen que deben escuchar más a las demás tribus.",
                     fianna: "Respetan su nobleza y tradición, aunque pueden considerar que su orgullo y formalidad son excesivos.",
-                    get_of_fenris: "Los respetan cuando demuestran valor y liderazgo, pero desprecian a los que dependen únicamente de su linaje.",
-                    glass_walkers: "Los consideran representantes de una estructura política antigua, aunque reconocen su influencia dentro de la Nación.",
-                    red_talons: "Los consideran demasiado preocupados por la política y la autoridad, y poco conectados con la naturaleza salvaje.",
-                    shadow_lords: "Los ven como rivales políticos y consideran que su autoridad debe ser constantemente puesta a prueba.",
-                    silent_striders: "Respetan su historia, pero consideran que su aislamiento y sus preocupaciones dinásticas pueden limitar su perspectiva.",
+                    getOfFenris: "Los respetan cuando demuestran valor y liderazgo, pero desprecian a los que dependen únicamente de su linaje.",
+                    glassWalkers: "Los consideran representantes de una estructura política antigua, aunque reconocen su influencia dentro de la Nación.",
+                    redTalons: "Los consideran demasiado preocupados por la política y la autoridad, y poco conectados con la naturaleza salvaje.",
+                    shadowLords: "Los ven como rivales políticos y consideran que su autoridad debe ser constantemente puesta a prueba.",
+                    silentStriders: "Respetan su historia, pero consideran que su aislamiento y sus preocupaciones dinásticas pueden limitar su perspectiva.",
                     stargazers: "Los consideran demasiado apegados al orgullo, la jerarquía y las apariencias.",
                     uktena: "Respetan su tradición, pero desconfían de su autoridad y de su tendencia a imponer decisiones sobre otras tribus.",
                     wendigo: "Desconfían de su pretensión de liderazgo y de su historia de imponer su autoridad sobre otras comunidades."
@@ -5084,16 +5119,16 @@
                 gifts: [ "gift_balance", "gift_channeling", "gift_falling_touch", "gift_iron_resolve", "gift_sense_wyrm" ],
                 weakness: "Su introspección y desapego pueden alejarlos de los conflictos cotidianos de la Nación Garou. A veces dedican demasiado tiempo a la contemplación cuando se requiere actuar.",
                 howItsSeen: {
-                    black_furies: "Respetan su disciplina y sabiduría, aunque pueden considerarlos demasiado distantes de los problemas concretos.",
-                    bone_gnawers: "Los consideran sabios, pero a veces demasiado alejados de las dificultades de la vida diaria.",
-                    children_of_gaia: "Comparten su búsqueda de equilibrio, aunque creen que su desapego puede dificultar la acción colectiva.",
+                    blackFuries: "Respetan su disciplina y sabiduría, aunque pueden considerarlos demasiado distantes de los problemas concretos.",
+                    boneGnawers: "Los consideran sabios, pero a veces demasiado alejados de las dificultades de la vida diaria.",
+                    childrenOfGaia: "Comparten su búsqueda de equilibrio, aunque creen que su desapego puede dificultar la acción colectiva.",
                     fianna: "Los consideran reservados y difíciles de comprender, aunque respetan sus conocimientos.",
-                    get_of_fenris: "Los ven como demasiado contemplativos y poco interesados en demostrar su fuerza.",
-                    glass_walkers: "Respetan su disciplina mental, aunque consideran que sus métodos pueden ser poco prácticos para los problemas modernos.",
-                    red_talons: "Los consideran demasiado tolerantes y alejados de la lucha por la supervivencia.",
-                    shadow_lords: "Los consideran difíciles de manipular, pero también poco interesados en las disputas políticas.",
-                    silent_striders: "Comparten su aprecio por el conocimiento y el desapego, y suelen respetar sus enseñanzas.",
-                    silver_fangs: "Los consideran sabios, aunque su independencia y sus críticas a las jerarquías pueden resultar incómodas.",
+                    getOfFenris: "Los ven como demasiado contemplativos y poco interesados en demostrar su fuerza.",
+                    glassWalkers: "Respetan su disciplina mental, aunque consideran que sus métodos pueden ser poco prácticos para los problemas modernos.",
+                    redTalons: "Los consideran demasiado tolerantes y alejados de la lucha por la supervivencia.",
+                    shadowLords: "Los consideran difíciles de manipular, pero también poco interesados en las disputas políticas.",
+                    silentStriders: "Comparten su aprecio por el conocimiento y el desapego, y suelen respetar sus enseñanzas.",
+                    silverFangs: "Los consideran sabios, aunque su independencia y sus críticas a las jerarquías pueden resultar incómodas.",
                     uktena: "Respetan su búsqueda de conocimiento y su disciplina espiritual, aunque pueden considerar que les falta pragmatismo.",
                     wendigo: "Respetan su disciplina y sabiduría, pero pueden considerarlos demasiado distantes de las necesidades de su pueblo."
                 }
@@ -5103,16 +5138,16 @@
                 gifts: [ "gift_sense_magic", "gift_sense_wyrm", "gift_shroud", "gift_spirit_of_the_lizard", "gift_spirit_speech" ],
                 weakness: "Su búsqueda de conocimientos prohibidos y su proximidad a lugares espiritualmente corruptos pueden ponerlos en peligro. Su secretismo genera desconfianza entre otras tribus.",
                 howItsSeen: {
-                    black_furies: "Respetan su papel como guardianes de lugares sagrados, aunque desconfían de su tendencia a ocultar información.",
-                    bone_gnawers: "Los consideran misteriosos y reservados, pero respetan su conocimiento de amenazas sobrenaturales.",
-                    children_of_gaia: "Valoran su sabiduría y su protección de lugares espirituales, aunque desearían que compartieran más sus conocimientos.",
+                    blackFuries: "Respetan su papel como guardianes de lugares sagrados, aunque desconfían de su tendencia a ocultar información.",
+                    boneGnawers: "Los consideran misteriosos y reservados, pero respetan su conocimiento de amenazas sobrenaturales.",
+                    childrenOfGaia: "Valoran su sabiduría y su protección de lugares espirituales, aunque desearían que compartieran más sus conocimientos.",
                     fianna: "Los consideran guardianes de secretos antiguos y sienten curiosidad por sus historias, aunque pueden desconfiar de su hermetismo.",
-                    get_of_fenris: "Respetan su conocimiento de enemigos sobrenaturales, pero pueden considerarlos demasiado cautelosos.",
-                    glass_walkers: "Los consideran expertos en asuntos espirituales, aunque sus métodos y secretos pueden resultarles difíciles de comprender.",
-                    red_talons: "Respetan su conexión con la tierra, pero desconfían de su disposición a estudiar y tratar con fuerzas peligrosas.",
-                    shadow_lords: "Los consideran guardianes de información valiosa y procuran descubrir qué secretos mantienen ocultos.",
-                    silent_striders: "Valoran sus conocimientos de lugares espirituales y amenazas antiguas, y suelen intercambiar información con ellos.",
-                    silver_fangs: "Respetan su antigüedad y conocimientos, aunque desconfían de su secretismo y de su independencia.",
+                    getOfFenris: "Respetan su conocimiento de enemigos sobrenaturales, pero pueden considerarlos demasiado cautelosos.",
+                    glassWalkers: "Los consideran expertos en asuntos espirituales, aunque sus métodos y secretos pueden resultarles difíciles de comprender.",
+                    redTalons: "Respetan su conexión con la tierra, pero desconfían de su disposición a estudiar y tratar con fuerzas peligrosas.",
+                    shadowLords: "Los consideran guardianes de información valiosa y procuran descubrir qué secretos mantienen ocultos.",
+                    silentStriders: "Valoran sus conocimientos de lugares espirituales y amenazas antiguas, y suelen intercambiar información con ellos.",
+                    silverFangs: "Respetan su antigüedad y conocimientos, aunque desconfían de su secretismo y de su independencia.",
                     stargazers: "Comparten su interés por el conocimiento espiritual, aunque pueden cuestionar los riesgos que asumen para obtenerlo.",
                     wendigo: "Los consideran guardianes de conocimientos ancestrales y aliados importantes, aunque pueden desconfiar de sus secretos."
                 }
@@ -5122,37 +5157,23 @@
                 gifts: [ "gift_beat_of_the_heart_drum", "gift_call_the_breeze", "gift_camouflage", "gift_ice_echo", "gift_resist_pain" ],
                 weakness: "Su desconfianza hacia otras tribus y su aislamiento pueden dificultar la cooperación. Las heridas históricas y la defensa de sus territorios pueden llevarlos a rechazar incluso a aliados potenciales.",
                 howItsSeen: {
-                    black_furies: "Respetan su defensa de sus tierras y comunidades, aunque pueden considerar que su desconfianza dificulta las alianzas.",
-                    bone_gnawers: "Comprenden su rechazo a las estructuras de poder que los han perjudicado, pero pueden considerarlos demasiado cerrados.",
-                    children_of_gaia: "Respetan su lucha por la justicia, aunque desean que puedan superar las divisiones y colaborar con otras tribus.",
+                    blackFuries: "Respetan su defensa de sus tierras y comunidades, aunque pueden considerar que su desconfianza dificulta las alianzas.",
+                    boneGnawers: "Comprenden su rechazo a las estructuras de poder que los han perjudicado, pero pueden considerarlos demasiado cerrados.",
+                    childrenOfGaia: "Respetan su lucha por la justicia, aunque desean que puedan superar las divisiones y colaborar con otras tribus.",
                     fianna: "Reconocen su orgullo y sus tradiciones, aunque pueden tener dificultades para comprender su desconfianza hacia los forasteros.",
-                    get_of_fenris: "Respetan su espíritu combativo y su defensa territorial, aunque pueden considerar que su resentimiento limita su juicio.",
-                    glass_walkers: "Los consideran desconfiados de la modernidad y difíciles de tratar, aunque respetan su compromiso con sus territorios.",
-                    red_talons: "Comparten su defensa de la tierra, aunque pueden considerar que los Wendigo todavía toleran demasiada presencia humana.",
-                    shadow_lords: "Los consideran orgullosos y difíciles de influenciar, y procuran comprender sus motivaciones antes de negociar.",
-                    silent_striders: "Respetan su historia y su vínculo con la tierra, aunque reconocen que su desconfianza puede dificultar el intercambio.",
-                    silver_fangs: "Los consideran una tribu orgullosa e independiente, pero su rechazo a ciertas estructuras de liderazgo genera tensiones.",
+                    getOfFenris: "Respetan su espíritu combativo y su defensa territorial, aunque pueden considerar que su resentimiento limita su juicio.",
+                    glassWalkers: "Los consideran desconfiados de la modernidad y difíciles de tratar, aunque respetan su compromiso con sus territorios.",
+                    redTalons: "Comparten su defensa de la tierra, aunque pueden considerar que los Wendigo todavía toleran demasiada presencia humana.",
+                    shadowLords: "Los consideran orgullosos y difíciles de influenciar, y procuran comprender sus motivaciones antes de negociar.",
+                    silentStriders: "Respetan su historia y su vínculo con la tierra, aunque reconocen que su desconfianza puede dificultar el intercambio.",
+                    silverFangs: "Los consideran una tribu orgullosa e independiente, pero su rechazo a ciertas estructuras de liderazgo genera tensiones.",
                     stargazers: "Respetan su conexión con sus tradiciones, aunque consideran que su resentimiento puede impedirles alcanzar el equilibrio.",
                     uktena: "Comparten una historia y una conexión cultural profunda, y suelen reconocerse como aliados en la defensa de sus territorios y conocimientos."
                 }
             }
         ];
 
-        const tribesList = [
-            blackFuries,
-            boneGnawers,
-            childrenOfGaia,
-            fianna,
-            getOfFenris,
-            glassWalkers,
-            redTalons,
-            shadowLords,
-            silentStriders,
-            silverFangs,
-            stargazers,
-            uktena,
-            wendigo
-        ];
+        const tribesList = tribes;
 
         // --- MAGO ---
         // --- ESFERAS ---
@@ -7276,10 +7297,10 @@
             ],
             // Descripcion extensa del sistema, sus mecanicas, filosofia de juego
             // y particularidades, destinada a una lectura mas profunda.
-            description: "Descripcion del juego, que involucra y todo lo que se me ocurra",
+            description: "Vampiro: La Mascarada es un juego de horror personal e intriga política en el que los personajes interpretan a vampiros que luchan por conservar su humanidad mientras sobreviven en una sociedad secreta. La Bestia representa sus instintos depredadores, mientras que la Jyhad enfrenta a antiguos y jóvenes en una interminable lucha por el poder.",
             // Ambientacion, lore, contexto historico, sociedades,
             // conflictos, cosmologia y elementos propios del mundo.
-            setting: "Descripcion del setting core, mencion de otros continentes",
+            setting: "Los vampiros viven ocultos entre los mortales, manteniendo la Mascarada para proteger la existencia de los no muertos. La sociedad vampírica está dividida en clanes, sectas y linajes, cada uno con sus propias tradiciones, ambiciones y conflictos. La Camarilla intenta preservar el orden y el secreto, el Sabbat rechaza sus restricciones y los Independientes persiguen sus propios objetivos.",
             // Poderes y capacidades propias de la linea, como Disciplinas,
             // Sendas, rituales y otros elementos sobrenaturales.
             powers: [
@@ -7293,25 +7314,156 @@
             ]
         };
 
+        const shapechangerRule = (name, description, entries) => ({
+            name,
+            description,
+            system: entries.map(entry => entry.name).join(", ")
+        });
+
+        const shapechangerRules = [
+            {
+                id: "garou",
+                name: "Garou",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Garou obtienen Renombre mediante sus acciones y hazañas.", renownGarou),
+                    shapechangerRule("Auspicios", "El auspicio determina las inclinaciones y responsabilidades del Garou.", auspiciosGarou),
+                    shapechangerRule("Tribus", "Las tribus representan las distintas culturas y tradiciones de los Garou.", tribes),
+                    shapechangerRule("Formas", "Los Garou pueden adoptar cinco formas diferentes.", formsGarou)
+                ]
+            },
+            {
+                id: "ajaba",
+                name: "Ajaba",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Ajaba poseen sus propias categorías de Renombre.", renownAjaba)
+                ]
+            },
+            {
+                id: "ananasi",
+                name: "Ananasi",
+                data: [
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Ananasi poseen sus propias categorías de Renombre.", renownAnanasi),
+                    shapechangerRule("Aspectos Tenere", "Aspectos propios de los Ananasi Tenere.", aspectosAnanasiTenere),
+                    shapechangerRule("Aspectos Hatar", "Aspectos propios de los Ananasi Hatar.", aspectosAnanasiHatar),
+                    shapechangerRule("Aspectos Kumoti", "Aspectos propios de los Ananasi Kumoti.", aspectosAnanasiKumoti)
+                ]
+            },
+            {
+                id: "bastet",
+                name: "Bastet",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Bastet poseen sus propias categorías de Renombre.", renownBastet)
+                ]
+            },
+            {
+                id: "corax",
+                name: "Corax",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Corax poseen sus propias categorías de Renombre.", renownCorax),
+                    shapechangerRule("Formas", "Los Corax pueden adoptar distintas formas.", formsCorax)
+                ]
+            },
+            {
+                id: "gurahl",
+                name: "Gurahl",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Gurahl poseen sus propias categorías de Renombre.", renownGurahl),
+                    shapechangerRule("Auspicios", "Los Gurahl atraviesan distintas etapas representadas por sus auspicios.", auspiciosGurahl)
+                ]
+            },
+            {
+                id: "kitsune",
+                name: "Kitsune",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Kitsune poseen sus propias categorías de Renombre.", renownKitsune)
+                ]
+            },
+            {
+                id: "mokole",
+                name: "Mokole",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Mokole poseen sus propias categorías de Renombre.", renownMokole),
+                    shapechangerRule("Auspicios Solares", "Los auspicios solares representan las distintas inclinaciones de los Mokole.", auspiciosMokoleSolares),
+                    shapechangerRule("Auspicios Estacionales", "Los auspicios estacionales representan otro sistema de clasificación de los Mokole.", auspiciosMokoleEstacionales)
+                ]
+            },
+            {
+                id: "nagah",
+                name: "Nagah",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Nagah poseen sus propias categorías de Renombre.", renownNagah),
+                    shapechangerRule("Auspicios", "Los Nagah poseen cuatro auspicios.", auspiciosNagah)
+                ]
+            },
+            {
+                id: "nuwisha",
+                name: "Nuwisha",
+                data: [
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Nuwisha poseen sus propias categorías de Renombre.", renownNuwisha)
+                ]
+            },
+            {
+                id: "ratkin",
+                name: "Ratkin",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Ratkin poseen sus propias categorías de Renombre.", renownRatkin),
+                    shapechangerRule("Aspectos", "Los aspectos representan diferentes especializaciones de los Ratkin.", aspectosRatkin)
+                ]
+            },
+            {
+                id: "rokea",
+                name: "Rokea",
+                data: [
+                    rage,
+                    gnosis,
+                    shapechangerRule("Renombre", "Los Rokea poseen sus propias categorías de Renombre.", renownRokea),
+                    shapechangerRule("Auspicios", "Los Rokea poseen tres auspicios.", auspiciosRokea)
+                ]
+            }
+        ];
+
         // --- HOMBRE LOBO ---
         const logShapeshifter = {
             id: "werewolf",
             title: "Hombre Lobo: El Apocalipsis",
             // Descripcion breve de la linea de juego
-            overview: "Los Garou luchan una guerra desesperada por salvar un mundo condenado.",
+            overview: "Los cambiaformas luchan una guerra desesperada por proteger el mundo natural y espiritual de las fuerzas que amenazan con destruirlo.",
             // Conjunto de reglas y sistemas propios o vinculados.
             // Puede referenciar datos existentes como Rabia, Gnosis, Renombre,
             // Fuerza de Voluntad, etc., sin duplicarlos.
-            rules: [],
+            rules: [shapechangerRule ],
             // Descripcion extensa del sistema, sus mecanicas, filosofia de juego
             // y particularidades, destinada a una lectura mas profunda.
-            description: "",
+            description: "Hombre Lobo: El Apocalipsis presenta a los cambiaformas como guerreros de Gaia, atrapados en una guerra espiritual y física contra las fuerzas del Wyrm. Aunque los Garou son los protagonistas principales, existen numerosas razas cambiaformas, cada una con su propia cultura, historia, recursos sobrenaturales y relación con el mundo espiritual.",
             // Ambientacion, lore, contexto historico, sociedades,
             // conflictos, cosmologia y elementos propios del mundo.
-            setting: "",
+            setting: "El mundo está atravesado por una guerra entre la Tejedora, el Kaos y el Wyrm. Los cambiaformas actúan como guardianes de Gaia y protectores del equilibrio natural, aunque sus propias divisiones, conflictos culturales y errores históricos dificultan su lucha. La Umbra, los espíritus, los lugares sagrados y las fuerzas sobrenaturales forman parte esencial de su realidad.",
             // Poderes y capacidades propias de la linea, como Dones,
             // Ritos, Formas y otros elementos sobrenaturales.
-            powers: [],
+            powers: [
+                { name: "Dones", source: "garou", data: gifts },
+                { name: "Rituales", source: "garou", data: rituals }
+            ],
             // Contenido recomendado: peliculas, libros, series, comics,
             // videojuegos y otros medios relacionados con la ambientacion.
             recommended: []
@@ -7833,55 +7985,128 @@
                 selectedLinePower = 0;
             }
 
+            const powerGroup = powers[selectedLinePower];
+
             lineInfoContent.innerHTML = `
                 <div class="info-panel">
-
-                    <div style="margin-bottom:20px">
-                        <select id="linePowerSelector"
-                            style="width:100%;padding:12px;background:var(--panel-light);
-                            color:var(--text);border:1px solid var(--border);
-                            font:inherit;border-radius:4px;">
-                        </select>
-                    </div>
-
-                    <h3 id="linePowerTitle"></h3>
+                    <div class="tabs" id="linePowerSelectors"></div>
                     <div id="linePowerContent"></div>
-
                 </div>
             `;
 
-            const selector = document.getElementById("linePowerSelector");
+            const selectors = document.getElementById("linePowerSelectors");
 
             powers.forEach(function(power, index) {
-                const option = document.createElement("option");
+                const button = document.createElement("button");
 
-                option.value = index;
-                option.textContent =
-                    typeof power === "string"
-                        ? power
-                        : power.name || power.title || power.label || power.id || `Poder ${index + 1}`;
+                button.className = "tab-button";
+                button.textContent = power.name;
+                button.classList.toggle("active", index === selectedLinePower);
 
-                selector.appendChild(option);
+                button.addEventListener("click", function() {
+                    selectedLinePower = index;
+                    renderLinePowers(data);
+                });
+
+                selectors.appendChild(button);
             });
 
-            selector.value = selectedLinePower;
+            const content = document.getElementById("linePowerContent");
 
-            selector.addEventListener("change", function() {
-                selectedLinePower = Number(selector.value);
-                renderLinePowers(data);
+            // Filtrar por raza o cambiaformas
+            const entries = powerGroup.data.filter(function(item) {
+                return !powerGroup.source || item.source.includes(powerGroup.source);
             });
 
-            const power = powers[selectedLinePower];
+            // Agrupar por rango
+            const ranks = [...new Set(entries.map(item => item.rank))]
+                .sort((a, b) => a - b);
 
-            document.getElementById("linePowerTitle").textContent =
-                typeof power === "string"
-                    ? power
-                    : power.name || power.title || power.label || power.id || "Poder";
+            const rankSelectors = document.createElement("div");
+            rankSelectors.className = "tabs";
 
-            document.getElementById("linePowerContent").textContent =
-                typeof power === "string"
-                    ? "Este poder todavía no tiene una referencia de contenido asociada."
-                    : lineText(power.description || power.content || power.system);
+            content.appendChild(rankSelectors);
+
+            const rankContent = document.createElement("div");
+            content.appendChild(rankContent);
+
+            let selectedRank = ranks[0];
+
+            function renderRank() {
+                rankContent.innerHTML = "";
+
+                rankSelectors.querySelectorAll("button").forEach(function(button) {
+                    button.classList.toggle(
+                        "active",
+                        Number(button.dataset.rank) === selectedRank
+                    );
+                });
+
+                const rankEntries = entries.filter(
+                    item => item.rank === selectedRank
+                );
+
+                rankEntries.forEach(function(item) {
+                    const card = document.createElement("div");
+                    card.className = "rule-item";
+
+                    const title = document.createElement("strong");
+                    title.textContent = item.name;
+
+                    const description = document.createElement("p");
+                    description.textContent = item.description || "";
+
+                    const spirit = document.createElement("p");
+                    spirit.innerHTML = `<strong>Espíritu que lo enseña:</strong> `;
+                    spirit.appendChild(
+                        document.createTextNode(item.spirit || "Información pendiente")
+                    );
+
+                    const tribes = document.createElement("p");
+                    tribes.innerHTML = `<strong>Tribus que suelen aprenderlo:</strong> `;
+                    tribes.appendChild(
+                        document.createTextNode(
+                            Array.isArray(item.tribes)
+                                ? item.tribes.join(", ")
+                                : "Información pendiente"
+                        )
+                    );
+
+                    const systemTitle = document.createElement("h4");
+                    systemTitle.textContent = "Sistema";
+
+                    const system = document.createElement("p");
+                    system.textContent = lineText(item.system);
+
+                    card.append(
+                        title,
+                        description,
+                        spirit,
+                        tribes,
+                        systemTitle,
+                        system
+                    );
+
+                    rankContent.appendChild(card);
+                });
+            }
+
+            ranks.forEach(function(rank) {
+                const button = document.createElement("button");
+
+                button.className = "tab-button";
+                button.textContent = `Rango ${rank}`;
+                button.dataset.rank = rank;
+
+                button.addEventListener("click", function() {
+                    selectedRank = rank;
+                    renderRank();
+                });
+
+                rankSelectors.appendChild(button);
+            });
+
+            renderRank();
         }
 
         // --- RENDERIZAR RECOMENDADOS ---
