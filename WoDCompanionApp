@@ -7981,9 +7981,7 @@
                 return;
             }
 
-            if (selectedLinePower >= powers.length) {
-                selectedLinePower = 0;
-            }
+            if (selectedLinePower >= powers.length) selectedLinePower = 0;
 
             const powerGroup = powers[selectedLinePower];
 
@@ -7998,7 +7996,6 @@
 
             powers.forEach(function(power, index) {
                 const button = document.createElement("button");
-
                 button.className = "tab-button";
                 button.textContent = power.name;
                 button.classList.toggle("active", index === selectedLinePower);
@@ -8013,40 +8010,177 @@
 
             const content = document.getElementById("linePowerContent");
 
-            // Filtrar por raza o cambiaformas
             const entries = powerGroup.data.filter(function(item) {
                 return !powerGroup.source || item.source.includes(powerGroup.source);
             });
 
-            // Agrupar por rango
-            const ranks = [...new Set(entries.map(item => item.rank))]
-                .sort((a, b) => a - b);
+            // --- FILTROS ---
+            const filterContainer = document.createElement("div");
+            filterContainer.style.display = "flex";
+            filterContainer.style.flexWrap = "wrap";
+            filterContainer.style.gap = "10px";
+            filterContainer.style.marginBottom = "20px";
 
-            const rankSelectors = document.createElement("div");
-            rankSelectors.className = "tabs";
+            content.appendChild(filterContainer);
 
-            content.appendChild(rankSelectors);
+            function createFilter(label, options) {
+                const wrapper = document.createElement("div");
+                wrapper.style.flex = "1";
+                wrapper.style.minWidth = "150px";
 
-            const rankContent = document.createElement("div");
-            content.appendChild(rankContent);
+                const title = document.createElement("label");
+                title.textContent = label;
+                title.style.display = "block";
+                title.style.color = "var(--muted)";
+                title.style.fontSize = "12px";
+                title.style.marginBottom = "5px";
 
-            let selectedRank = ranks[0];
+                const select = document.createElement("select");
+                select.style.width = "100%";
+                select.style.padding = "10px";
+                select.style.background = "var(--panel-light)";
+                select.style.color = "var(--text)";
+                select.style.border = "1px solid var(--border)";
+                select.style.font = "inherit";
+                select.style.borderRadius = "4px";
 
-            function renderRank() {
-                rankContent.innerHTML = "";
+                const allOption = document.createElement("option");
+                allOption.value = "";
+                allOption.textContent = "Todos";
+                select.appendChild(allOption);
 
-                rankSelectors.querySelectorAll("button").forEach(function(button) {
-                    button.classList.toggle(
-                        "active",
-                        Number(button.dataset.rank) === selectedRank
-                    );
+                options.forEach(function(option) {
+                    const item = document.createElement("option");
+                    item.value = option.value;
+                    item.textContent = option.label;
+                    select.appendChild(item);
                 });
 
-                const rankEntries = entries.filter(
-                    item => item.rank === selectedRank
-                );
+                wrapper.append(title, select);
+                filterContainer.appendChild(wrapper);
 
-                rankEntries.forEach(function(item) {
+                return select;
+            }
+
+            // --- CAMBIAFORMAS ---
+            const sources = [...new Set(
+                entries.flatMap(item => item.source || [])
+            )];
+
+            const sourceFilter = createFilter(
+                "Cambiaformas",
+                sources.map(source => ({
+                    value: source,
+                    label: source.charAt(0).toUpperCase() + source.slice(1)
+                }))
+            );
+
+            // --- RANGO ---
+            const ranks = [...new Set(entries.map(item => item.rank))]
+                .filter(rank => rank !== undefined)
+                .sort((a, b) => a - b);
+
+            const rankFilter = createFilter(
+                "Rango",
+                ranks.map(rank => ({
+                    value: String(rank),
+                    label: "Rango " + rank
+                }))
+            );
+
+            // --- TRIBU ---
+            const tribeOptions = [...new Set(
+                entries.flatMap(item => item.tribes || [])
+            )];
+
+            const tribeFilter = createFilter(
+                "Tribu",
+                tribeOptions.map(tribeId => {
+                    const tribe = tribes.find(t => t.id === tribeId);
+
+                    return {
+                        value: tribeId,
+                        label: tribe ? tribe.name : tribeId
+                    };
+                })
+            );
+
+            // --- AUSPICIO ---
+            const auspiceOptions = [...new Set(
+                entries.flatMap(item => item.auspices || [])
+            )];
+
+            const auspiceFilter = createFilter(
+                "Auspicio",
+                auspiceOptions.map(auspice => ({
+                    value: auspice,
+                    label: auspice.charAt(0).toUpperCase() + auspice.slice(1)
+                }))
+            );
+
+            // --- BREED ---
+            const breedOptions = [...new Set(
+                entries.flatMap(item => item.breeds || [])
+            )];
+
+            const breedFilter = createFilter(
+                "Breed",
+                breedOptions.map(breed => ({
+                    value: breed,
+                    label: breed.charAt(0).toUpperCase() + breed.slice(1)
+                }))
+            );
+
+            // --- RESULTADOS ---
+            const resultContainer = document.createElement("div");
+            resultContainer.className = "rule-list";
+            content.appendChild(resultContainer);
+
+            function renderEntries() {
+                resultContainer.innerHTML = "";
+
+                const filtered = entries.filter(function(item) {
+                    // Cambiaformas
+                    if (sourceFilter.value &&
+                        !(item.source || []).includes(sourceFilter.value)) {
+                        return false;
+                    }
+
+                    // Rango
+                    if (rankFilter.value &&
+                        String(item.rank) !== rankFilter.value) {
+                        return false;
+                    }
+
+                    // Tribu
+                    if (tribeFilter.value &&
+                        !(item.tribes || []).includes(tribeFilter.value)) {
+                        return false;
+                    }
+
+                    // Auspicio
+                    if (auspiceFilter.value &&
+                        !(item.auspices || []).includes(auspiceFilter.value)) {
+                        return false;
+                    }
+
+                    // Breed
+                    if (breedFilter.value &&
+                        !(item.breeds || []).includes(breedFilter.value)) {
+                        return false;
+                    }
+
+                    return true;
+                });
+
+                if (!filtered.length) {
+                    resultContainer.innerHTML = `
+                        <p>No hay Dones que coincidan con estos filtros.</p>
+                    `;
+                    return;
+                }
+
+                filtered.forEach(function(item) {
                     const card = document.createElement("div");
                     card.className = "rule-item";
 
@@ -8057,18 +8191,14 @@
                     description.textContent = item.description || "";
 
                     const spirit = document.createElement("p");
-                    spirit.innerHTML = `<strong>Espíritu que lo enseña:</strong> `;
-                    spirit.appendChild(
-                        document.createTextNode(item.spirit || "Información pendiente")
-                    );
+                    spirit.style.fontSize = "12px";
+                    spirit.style.marginTop = "8px";
+                    spirit.innerHTML = "<strong>Un espíritu de ";
 
-                    const tribes = document.createElement("p");
-                    tribes.innerHTML = `<strong>Tribus que suelen aprenderlo:</strong> `;
-                    tribes.appendChild(
+                    spirit.appendChild(
                         document.createTextNode(
-                            Array.isArray(item.tribes)
-                                ? item.tribes.join(", ")
-                                : "Información pendiente"
+                            (item.spirit || "tipo desconocido") +
+                            " enseña este Don."
                         )
                     );
 
@@ -8082,31 +8212,25 @@
                         title,
                         description,
                         spirit,
-                        tribes,
                         systemTitle,
                         system
                     );
 
-                    rankContent.appendChild(card);
+                    resultContainer.appendChild(card);
                 });
             }
 
-            ranks.forEach(function(rank) {
-                const button = document.createElement("button");
-
-                button.className = "tab-button";
-                button.textContent = `Rango ${rank}`;
-                button.dataset.rank = rank;
-
-                button.addEventListener("click", function() {
-                    selectedRank = rank;
-                    renderRank();
-                });
-
-                rankSelectors.appendChild(button);
+            [
+                sourceFilter,
+                rankFilter,
+                tribeFilter,
+                auspiceFilter,
+                breedFilter
+            ].forEach(function(filter) {
+                filter.addEventListener("change", renderEntries);
             });
 
-            renderRank();
+            renderEntries();
         }
 
         // --- RENDERIZAR RECOMENDADOS ---
