@@ -1167,9 +1167,8 @@
 
             <div class="nav-label">Principal</div>
             <nav>
-                <button class="nav-button active" data-page="home">⌂ &nbsp; Inicio</button>
+                <button class="nav-button active" data-page="lines">✦ &nbsp; Líneas de juego</button>
                 <button class="nav-button" data-page="system">▤ &nbsp; Sistema</button>
-                <button class="nav-button" data-page="lines">✦ &nbsp; Líneas de juego</button>
                 <button class="nav-button" data-page="creator">♙ &nbsp; Creador de personajes</button>
                 <button class="nav-button" data-page="npcs">♟ &nbsp; Generador de NPCs</button>
             </nav>
@@ -1213,7 +1212,7 @@
                         <button class="tab-button" data-line="ghoul">Ghoul</button>
                         <button class="tab-button" data-line="kinfolk">Kinfolk</button>
                         <button class="tab-button" data-line="revenant">Revenant</button>
-                        <button class="tab-button" data-line="mortal">Mortals</button>
+                        <button class="tab-button" data-line="mortals">Mortals</button>
                     </div>
 
                     <div class="info-panel" id="homeLineContent">
@@ -1241,7 +1240,30 @@
                     <div class="tab-panel active" data-panel="dice" id="systemDice"></div>
                     <div class="tab-panel" data-panel="attributes" id="systemAttributes"></div>
                     <div class="tab-panel" data-panel="abilities" id="systemAbilities"></div>
-                    <div class="tab-panel" data-panel="combat" id="systemCombat"></div>
+
+                    <div class="tab-panel" data-panel="combat" id="systemCombat">
+                        <div class="tabs" id="combatSelectors">
+                            <button class="tab-button active" data-combat-tab="initiative">Iniciativa</button>
+                        </div>
+
+                        <div class="tab-panel active" data-combat-panel="initiative" id="combatInitiative">
+                            <div class="info-panel" id="combatInitiativeDescription"></div>
+                            <div class="section-heading"> <h2>Secuencia de combate</h2> </div>
+                            <div id="combatSequence"></div> 
+                            <div class="section-heading"> <h2>Conceptos de combate</h2> </div>
+                            <div id="combatConcepts"></div>
+                            <div class="section-heading"> <h2>Tipos de acciones</h2> </div>
+                            <div id="combatActionTypes"></div>
+                            <div class="section-heading"> <h2>Tipos de ataque</h2> </div>
+                            <div id="combatAttackTypes"></div>
+                            <div class="section-heading"> <h2>Acciones defensivas</h2> </div>
+                            <div id="combatDefensiveActions"></div>
+                            <div class="section-heading"> <h2>Tiempo y duración</h2> </div>
+                            <div id="combatTiming"></div>
+
+                        </div>
+                    </div>
+
                     <div class="tab-panel" data-panel="health" id="systemHealth"></div>
 
                     <div class="tab-panel" data-panel="experience">
@@ -1261,7 +1283,7 @@
                                 <button class="tab-button" data-experience-line="ghoul">Ghoul</button>
                                 <button class="tab-button" data-experience-line="kinfolk">Kinfolk</button>
                                 <button class="tab-button" data-experience-line="revenant">Revenant</button>
-                                <button class="tab-button" data-experience-line="mortal">Mortales</button>
+                                <button class="tab-button" data-experience-line="mortals">Mortales</button>
                             </div>
 
                             <div id="experienceLineContent"></div>
@@ -1342,7 +1364,7 @@
                             <p>Familias nacidas con sangre vampírica y poderes heredados.</p>
                         </button>
 
-                        <button class="line-card" style="--line-color:#777d91" data-line="mortal">
+                        <button class="line-card" style="--line-color:#777d91" data-line="mortals">
                             <span class="edition">Línea relacionada</span>
                             <h3>Mortales</h3>
                             <p>Personas comunes que viven en un mundo lleno de peligros sobrenaturales.</p>
@@ -1359,11 +1381,30 @@
                             <button class="tab-button active" data-info="description">Descripción</button>
                             <button class="tab-button" data-info="setting">Ambientación</button>
                             <button class="tab-button" data-info="rules">Reglas</button>
-                            <button class="tab-button" data-info="powers">Disciplinas</button>
+                            <button class="tab-button" data-info="powers">Poderes</button>
                             <button class="tab-button" data-info="recommended">Recomendados</button>
                         </div>
 
-                        <div id="lineInfoContent"></div>
+                        <div id="lineInfoContent">
+
+                            <div id="lineDescriptionContent"></div>
+
+                            <div id="lineSettingContent"></div>
+
+                            <div id="lineRulesContent">
+                                <div class="tabs" id="lineRulesSelectors"></div>
+                                <div id="lineRulesDetails"></div>
+                            </div>
+
+                            <div id="linePowersContent">
+                                <div id="linePowersTitle"></div>
+                                <div id="linePowersFilters"></div>
+                                <div id="linePowersResults"></div>
+                            </div>
+
+                            <div id="lineRecommendedContent"></div>
+
+                        </div>
 
                     </div>
                 </section>
@@ -2784,67 +2825,67 @@
             { id: "bg_umbral_maps_5", name: "Mapa Umbral", level: 5, source: [ "core" ], description: "Posees una colección extraordinaria de mapas umbrales, con rutas y lugares de difícil acceso.", system: [ "Trasfondo compartido de cambiaformas. Tu colección es excepcional y puede incluir rutas secretas y regiones remotas." ] },
 
             // --- ANCESTROS ---
-            { id: "bg_ancestors_1", name: "Ancestros", level: 1, source: [ "garou", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea" ], description: "Mantienes una conexión limitada con tus antepasados y puedes recurrir ocasionalmente a sus recuerdos y conocimientos.", system: [ "Puedes gastar un punto de Fuerza de Voluntad y tirar tu puntuación de Ancestros para obtener dados adicionales en una tirada de una Habilidad. Cada éxito proporciona un dado adicional." ] },
-            { id: "bg_ancestors_2", name: "Ancestros", level: 2, source: [ "garou", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea" ], description: "Tu conexión ancestral es más fuerte y puedes recurrir a una mayor cantidad de conocimientos heredados.", system: [ "Puedes gastar un punto de Fuerza de Voluntad y tirar Ancestros para obtener dados adicionales en una tirada de una Habilidad. Cada éxito proporciona un dado adicional." ] },
-            { id: "bg_ancestors_3", name: "Ancestros", level: 3, source: [ "garou", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea" ], description: "Posees una conexión importante con tus antepasados y puedes recurrir a sus experiencias.", system: [ "Puedes gastar un punto de Fuerza de Voluntad y tirar Ancestros para obtener dados adicionales en una tirada de una Habilidad. Cada éxito proporciona un dado adicional." ] },
-            { id: "bg_ancestors_4", name: "Ancestros", level: 4, source: [ "garou", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea" ], description: "Tu vínculo con tus antepasados es extraordinariamente fuerte.", system: [ "Puedes recurrir a una extensa memoria ancestral mediante las reglas de Ancestros." ] },
-            { id: "bg_ancestors_5", name: "Ancestros", level: 5, source: [ "garou", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea" ], description: "Tu conexión ancestral alcanza un nivel excepcional y representa una extensa herencia espiritual.", system: [ "Tu conexión con la memoria ancestral es extraordinaria. Puedes recurrir a ella mediante las reglas de Ancestros." ] },
+            { id: "bg_ancestors_1", name: "Ancestros", level: 1, source: [ "werewolf", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea" ], description: "Mantienes una conexión limitada con tus antepasados y puedes recurrir ocasionalmente a sus recuerdos y conocimientos.", system: [ "Puedes gastar un punto de Fuerza de Voluntad y tirar tu puntuación de Ancestros para obtener dados adicionales en una tirada de una Habilidad. Cada éxito proporciona un dado adicional." ] },
+            { id: "bg_ancestors_2", name: "Ancestros", level: 2, source: [ "werewolf", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea" ], description: "Tu conexión ancestral es más fuerte y puedes recurrir a una mayor cantidad de conocimientos heredados.", system: [ "Puedes gastar un punto de Fuerza de Voluntad y tirar Ancestros para obtener dados adicionales en una tirada de una Habilidad. Cada éxito proporciona un dado adicional." ] },
+            { id: "bg_ancestors_3", name: "Ancestros", level: 3, source: [ "werewolf", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea" ], description: "Posees una conexión importante con tus antepasados y puedes recurrir a sus experiencias.", system: [ "Puedes gastar un punto de Fuerza de Voluntad y tirar Ancestros para obtener dados adicionales en una tirada de una Habilidad. Cada éxito proporciona un dado adicional." ] },
+            { id: "bg_ancestors_4", name: "Ancestros", level: 4, source: [ "werewolf", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea" ], description: "Tu vínculo con tus antepasados es extraordinariamente fuerte.", system: [ "Puedes recurrir a una extensa memoria ancestral mediante las reglas de Ancestros." ] },
+            { id: "bg_ancestors_5", name: "Ancestros", level: 5, source: [ "werewolf", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea" ], description: "Tu conexión ancestral alcanza un nivel excepcional y representa una extensa herencia espiritual.", system: [ "Tu conexión con la memoria ancestral es extraordinaria. Puedes recurrir a ella mediante las reglas de Ancestros." ] },
 
             // --- PURA RAZA ---
-            { id: "bg_pure_breed_1", name: "Pura Raza", level: 1, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "kitsune", "nagah" ], description: "Tu linaje es reconocible y posee ciertas características tradicionales de tu raza.", system: [ "Representa la pureza y reputación de tu linaje Garou. Puede influir en las interacciones sociales con otros Garou." ] },
-            { id: "bg_pure_breed_2", name: "Pura Raza", level: 2, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "kitsune", "nagah" ], description: "Tu linaje es conocido y respetado por sus características y tradiciones.", system: [ "Tu linaje es reconocible entre los Garou y puede proporcionar ventajas sociales en determinadas interacciones." ] },
-            { id: "bg_pure_breed_3", name: "Pura Raza", level: 3, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "kitsune", "nagah" ], description: "Procedas de un linaje importante, reconocido por sus hazañas y tradiciones.", system: [ "Tu linaje posee una reputación considerable. Pura Raza puede contribuir a las tiradas sociales y al reconocimiento entre los Garou." ] },
-            { id: "bg_pure_breed_4", name: "Pura Raza", level: 4, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "kitsune", "nagah" ], description: "Tu linaje es excepcional y está asociado con figuras importantes de tu raza.", system: [ "Tu linaje es muy respetado y puede influir considerablemente en las interacciones sociales con otros Garou." ] },
-            { id: "bg_pure_breed_5", name: "Pura Raza", level: 5, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "kitsune", "nagah" ], description: "Tu linaje es legendario y representa una de las herencias más prestigiosas de tu raza.", system: [ "Tu linaje es extraordinariamente puro y respetado. Puede tener una influencia muy importante en las relaciones sociales entre Garou." ] },
+            { id: "bg_pure_breed_1", name: "Pura Raza", level: 1, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "kitsune", "nagah" ], description: "Tu linaje es reconocible y posee ciertas características tradicionales de tu raza.", system: [ "Representa la pureza y reputación de tu linaje Garou. Puede influir en las interacciones sociales con otros Garou." ] },
+            { id: "bg_pure_breed_2", name: "Pura Raza", level: 2, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "kitsune", "nagah" ], description: "Tu linaje es conocido y respetado por sus características y tradiciones.", system: [ "Tu linaje es reconocible entre los Garou y puede proporcionar ventajas sociales en determinadas interacciones." ] },
+            { id: "bg_pure_breed_3", name: "Pura Raza", level: 3, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "kitsune", "nagah" ], description: "Procedas de un linaje importante, reconocido por sus hazañas y tradiciones.", system: [ "Tu linaje posee una reputación considerable. Pura Raza puede contribuir a las tiradas sociales y al reconocimiento entre los Garou." ] },
+            { id: "bg_pure_breed_4", name: "Pura Raza", level: 4, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "kitsune", "nagah" ], description: "Tu linaje es excepcional y está asociado con figuras importantes de tu raza.", system: [ "Tu linaje es muy respetado y puede influir considerablemente en las interacciones sociales con otros Garou." ] },
+            { id: "bg_pure_breed_5", name: "Pura Raza", level: 5, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "kitsune", "nagah" ], description: "Tu linaje es legendario y representa una de las herencias más prestigiosas de tu raza.", system: [ "Tu linaje es extraordinariamente puro y respetado. Puede tener una influencia muy importante en las relaciones sociales entre Garou." ] },
 
             // --- PARENTELA ---
-            { id: "bg_kinfolk_1", name: "Parentela", level: 1, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Mantienes contacto con unos pocos miembros de tu familia o comunidad que conocen tu verdadera naturaleza.", system: [ "Representa una pequeña red de familiares y aliados Parentela. Pueden reconocer a los Garou y, generalmente, no sufren el Delirio.", ] },
-            { id: "bg_kinfolk_2", name: "Parentela", level: 2, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees una pequeña red de familiares y aliados que pueden proporcionarte ayuda ocasional.", system: [ "Tienes una red de Parentela que pueden ofrecer refugio, información y asistencia." ] },
-            { id: "bg_kinfolk_3", name: "Parentela", level: 3, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees una red considerable de familiares y aliados, repartidos en una comunidad.", system: [ "Tu red de Parentela puede proporcionar información, refugio y asistencia en distintas circunstancias." ] },
-            { id: "bg_kinfolk_4", name: "Parentela", level: 4, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu red de familiares y aliados es extensa y cuenta con miembros influyentes.", system: [ "Tu red de Parentela es extensa y puede ofrecer asistencia, refugio e información en una región amplia." ] },
-            { id: "bg_kinfolk_5", name: "Parentela", level: 5, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees una red extraordinaria de familiares y aliados, con presencia en numerosas comunidades.", system: [ "Tu red de Parentela es extraordinariamente extensa y puede ofrecer apoyo en una gran cantidad de lugares." ] },
+            { id: "bg_kinfolk_1", name: "Parentela", level: 1, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Mantienes contacto con unos pocos miembros de tu familia o comunidad que conocen tu verdadera naturaleza.", system: [ "Representa una pequeña red de familiares y aliados Parentela. Pueden reconocer a los Garou y, generalmente, no sufren el Delirio.", ] },
+            { id: "bg_kinfolk_2", name: "Parentela", level: 2, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees una pequeña red de familiares y aliados que pueden proporcionarte ayuda ocasional.", system: [ "Tienes una red de Parentela que pueden ofrecer refugio, información y asistencia." ] },
+            { id: "bg_kinfolk_3", name: "Parentela", level: 3, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees una red considerable de familiares y aliados, repartidos en una comunidad.", system: [ "Tu red de Parentela puede proporcionar información, refugio y asistencia en distintas circunstancias." ] },
+            { id: "bg_kinfolk_4", name: "Parentela", level: 4, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu red de familiares y aliados es extensa y cuenta con miembros influyentes.", system: [ "Tu red de Parentela es extensa y puede ofrecer asistencia, refugio e información en una región amplia." ] },
+            { id: "bg_kinfolk_5", name: "Parentela", level: 5, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees una red extraordinaria de familiares y aliados, con presencia en numerosas comunidades.", system: [ "Tu red de Parentela es extraordinariamente extensa y puede ofrecer apoyo en una gran cantidad de lugares." ] },
 
             // --- FETICHE ---
-            { id: "bg_fetish_1", name: "Fetiche", level: 1, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche sencillo, un objeto que contiene un espíritu vinculado y un poder sobrenatural.", system: [ "Representa un objeto que contiene un espíritu vinculado. El nivel del fetiche determina su poder y sus capacidades." ] },
-            { id: "bg_fetish_2", name: "Fetiche", level: 2, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche de poder moderado, con un espíritu capaz de proporcionar una utilidad considerable.", system: [ "Representa un fetiche de nivel 2. Sus capacidades dependen del espíritu vinculado y de su descripción." ] },
-            { id: "bg_fetish_3", name: "Fetiche", level: 3, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche poderoso, con capacidades sobrenaturales importantes.", system: [ "Representa un fetiche de nivel 3. Sus capacidades dependen del espíritu vinculado y de su descripción." ] },
-            { id: "bg_fetish_4", name: "Fetiche", level: 4, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche excepcional, con un espíritu poderoso y capacidades extraordinarias.", system: [ "Representa un fetiche de nivel 4. Sus capacidades dependen del espíritu vinculado y de su descripción." ] },
-            { id: "bg_fetish_5", name: "Fetiche", level: 5, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche legendario, vinculado a un espíritu de enorme poder.", system: [ "Representa un fetiche de nivel 5. Sus capacidades dependen del espíritu vinculado y de su descripción." ] },
+            { id: "bg_fetish_1", name: "Fetiche", level: 1, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche sencillo, un objeto que contiene un espíritu vinculado y un poder sobrenatural.", system: [ "Representa un objeto que contiene un espíritu vinculado. El nivel del fetiche determina su poder y sus capacidades." ] },
+            { id: "bg_fetish_2", name: "Fetiche", level: 2, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche de poder moderado, con un espíritu capaz de proporcionar una utilidad considerable.", system: [ "Representa un fetiche de nivel 2. Sus capacidades dependen del espíritu vinculado y de su descripción." ] },
+            { id: "bg_fetish_3", name: "Fetiche", level: 3, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche poderoso, con capacidades sobrenaturales importantes.", system: [ "Representa un fetiche de nivel 3. Sus capacidades dependen del espíritu vinculado y de su descripción." ] },
+            { id: "bg_fetish_4", name: "Fetiche", level: 4, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche excepcional, con un espíritu poderoso y capacidades extraordinarias.", system: [ "Representa un fetiche de nivel 4. Sus capacidades dependen del espíritu vinculado y de su descripción." ] },
+            { id: "bg_fetish_5", name: "Fetiche", level: 5, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees un fetiche legendario, vinculado a un espíritu de enorme poder.", system: [ "Representa un fetiche de nivel 5. Sus capacidades dependen del espíritu vinculado y de su descripción." ] },
 
             // --- RITOS ---
-            { id: "bg_rites_1", name: "Rituales", level: 1, source: [ "garou" ], description: "Conoces algunos ritos Garou de nivel uno.", system: [ "Permite conocer ritos Garou. La puntuación determina el nivel máximo de los ritos que puedes aprender: 1 punto permite ritos de nivel uno." ] },
-            { id: "bg_rites_2", name: "Rituales", level: 2, source: [ "garou" ], description: "Conoces ritos Garou de nivel uno y dos.", system: [ "Puedes aprender ritos Garou de hasta nivel dos." ] },
-            { id: "bg_rites_3", name: "Rituales", level: 3, source: [ "garou" ], description: "Conoces ritos Garou de hasta nivel tres.", system: [ "Puedes aprender ritos Garou de hasta nivel tres." ] },
-            { id: "bg_rites_4", name: "Rituales", level: 4, source: [ "garou" ], description: "Conoces ritos Garou de hasta nivel cuatro.", system: [ "Puedes aprender ritos Garou de hasta nivel cuatro." ] },
-            { id: "bg_rites_5", name: "Rituales", level: 5, source: [ "garou" ], description: "Conoces ritos Garou de hasta nivel cinco.", system: [ "Puedes aprender ritos Garou de hasta nivel cinco." ] },
+            { id: "bg_rites_1", name: "Rituales", level: 1, source: [ "werewolf" ], description: "Conoces algunos ritos Garou de nivel uno.", system: [ "Permite conocer ritos Garou. La puntuación determina el nivel máximo de los ritos que puedes aprender: 1 punto permite ritos de nivel uno." ] },
+            { id: "bg_rites_2", name: "Rituales", level: 2, source: [ "werewolf" ], description: "Conoces ritos Garou de nivel uno y dos.", system: [ "Puedes aprender ritos Garou de hasta nivel dos." ] },
+            { id: "bg_rites_3", name: "Rituales", level: 3, source: [ "werewolf" ], description: "Conoces ritos Garou de hasta nivel tres.", system: [ "Puedes aprender ritos Garou de hasta nivel tres." ] },
+            { id: "bg_rites_4", name: "Rituales", level: 4, source: [ "werewolf" ], description: "Conoces ritos Garou de hasta nivel cuatro.", system: [ "Puedes aprender ritos Garou de hasta nivel cuatro." ] },
+            { id: "bg_rites_5", name: "Rituales", level: 5, source: [ "werewolf" ], description: "Conoces ritos Garou de hasta nivel cinco.", system: [ "Puedes aprender ritos Garou de hasta nivel cinco." ] },
 
             // --- SPIRIT HERITAGE ---
-            { id: "bg_spirit_heritage_1", name: "Spirit Heritage", level: 1, source: [ "garou" ], description: "Posees una conexión espiritual con una familia o clase específica de espíritus.", system: [ "Representa la afinidad con una categoría de espíritus. Puede influir en las interacciones con ellos y en determinadas circunstancias espirituales." ] },
-            { id: "bg_spirit_heritage_2", name: "Spirit Heritage", level: 2, source: [ "garou" ], description: "Tu conexión con una clase de espíritus es reconocible y puede facilitar tus relaciones con ellos.", system: [ "Tu afinidad espiritual es mayor y puede facilitar las interacciones con la categoría de espíritus elegida." ] },
-            { id: "bg_spirit_heritage_3", name: "Spirit Heritage", level: 3, source: [ "garou" ], description: "Posees una conexión importante con una familia de espíritus y eres reconocido por ellos.", system: [ "Tu conexión espiritual es considerable y puede proporcionar ventajas en las interacciones con los espíritus correspondientes." ] },
-            { id: "bg_spirit_heritage_4", name: "Spirit Heritage", level: 4, source: [ "garou" ], description: "Tu conexión espiritual es excepcional y tienes una relación estrecha con los espíritus de tu herencia.", system: [ "Tu afinidad con la categoría de espíritus elegida es excepcional." ] },
-            { id: "bg_spirit_heritage_5", name: "Spirit Heritage", level: 5, source: [ "garou" ], description: "Tu herencia espiritual es extraordinaria y tu conexión con esos espíritus es profunda.", system: [ "Tu conexión con la categoría de espíritus elegida es extraordinaria y puede influir profundamente en tus interacciones con ellos." ] },
+            { id: "bg_spirit_heritage_1", name: "Spirit Heritage", level: 1, source: [ "werewolf" ], description: "Posees una conexión espiritual con una familia o clase específica de espíritus.", system: [ "Representa la afinidad con una categoría de espíritus. Puede influir en las interacciones con ellos y en determinadas circunstancias espirituales." ] },
+            { id: "bg_spirit_heritage_2", name: "Spirit Heritage", level: 2, source: [ "werewolf" ], description: "Tu conexión con una clase de espíritus es reconocible y puede facilitar tus relaciones con ellos.", system: [ "Tu afinidad espiritual es mayor y puede facilitar las interacciones con la categoría de espíritus elegida." ] },
+            { id: "bg_spirit_heritage_3", name: "Spirit Heritage", level: 3, source: [ "werewolf" ], description: "Posees una conexión importante con una familia de espíritus y eres reconocido por ellos.", system: [ "Tu conexión espiritual es considerable y puede proporcionar ventajas en las interacciones con los espíritus correspondientes." ] },
+            { id: "bg_spirit_heritage_4", name: "Spirit Heritage", level: 4, source: [ "werewolf" ], description: "Tu conexión espiritual es excepcional y tienes una relación estrecha con los espíritus de tu herencia.", system: [ "Tu afinidad con la categoría de espíritus elegida es excepcional." ] },
+            { id: "bg_spirit_heritage_5", name: "Spirit Heritage", level: 5, source: [ "werewolf" ], description: "Tu herencia espiritual es extraordinaria y tu conexión con esos espíritus es profunda.", system: [ "Tu conexión con la categoría de espíritus elegida es extraordinaria y puede influir profundamente en tus interacciones con ellos." ] },
 
             // --- TOTEM ---
-            { id: "bg_totem_1", name: "Totem", level: 1, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Mantienes un vínculo con un espíritu tótem que puede ofrecerte orientación y ayuda limitada.", system: [ "Representa el vínculo espiritual de una manada con su tótem. Los puntos invertidos determinan el poder y los beneficios disponibles para la manada." ] },
-            { id: "bg_totem_2", name: "Totem", level: 2, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu vínculo con el tótem es más fuerte y permite recibir mayores beneficios espirituales.", system: [ "La inversión de puntos en el tótem determina sus poderes y beneficios para la manada." ] },
-            { id: "bg_totem_3", name: "Totem", level: 3, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu vínculo espiritual es considerable y el tótem puede ofrecer poderes importantes.", system: [ "El tótem dispone de una cantidad considerable de puntos para adquirir poderes y beneficios para la manada." ] },
-            { id: "bg_totem_4", name: "Totem", level: 4, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees una relación excepcional con un espíritu tótem poderoso.", system: [ "El tótem posee numerosos puntos para adquirir poderes y beneficios para la manada." ] },
-            { id: "bg_totem_5", name: "Totem", level: 5, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu vínculo con un espíritu tótem es extraordinario y representa una relación espiritual de enorme importancia.", system: [ "El tótem dispone de una gran cantidad de puntos para adquirir poderes y beneficios para la manada." ] },
+            { id: "bg_totem_1", name: "Totem", level: 1, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Mantienes un vínculo con un espíritu tótem que puede ofrecerte orientación y ayuda limitada.", system: [ "Representa el vínculo espiritual de una manada con su tótem. Los puntos invertidos determinan el poder y los beneficios disponibles para la manada." ] },
+            { id: "bg_totem_2", name: "Totem", level: 2, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu vínculo con el tótem es más fuerte y permite recibir mayores beneficios espirituales.", system: [ "La inversión de puntos en el tótem determina sus poderes y beneficios para la manada." ] },
+            { id: "bg_totem_3", name: "Totem", level: 3, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu vínculo espiritual es considerable y el tótem puede ofrecer poderes importantes.", system: [ "El tótem dispone de una cantidad considerable de puntos para adquirir poderes y beneficios para la manada." ] },
+            { id: "bg_totem_4", name: "Totem", level: 4, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Posees una relación excepcional con un espíritu tótem poderoso.", system: [ "El tótem posee numerosos puntos para adquirir poderes y beneficios para la manada." ] },
+            { id: "bg_totem_5", name: "Totem", level: 5, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu vínculo con un espíritu tótem es extraordinario y representa una relación espiritual de enorme importancia.", system: [ "El tótem dispone de una gran cantidad de puntos para adquirir poderes y beneficios para la manada." ] },
 
             // --- FATE ---
-            { id: "bg_fate_1", name: "Destino", level: 1, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Existe una profecía o destino relacionado contigo, aunque sus consecuencias todavía son inciertas.", system: [ "Representa una profecía o destino importante. Puede proporcionar protección o ayuda en momentos relacionados con tu destino, según las reglas de Destino." ] },
-            { id: "bg_fate_2", name: "Destino", level: 2, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu destino está ligado a acontecimientos importantes que comienzan a manifestarse.", system: [ "Tu destino puede intervenir en situaciones importantes y proporcionar protección de acuerdo con las reglas de Destino." ] },
-            { id: "bg_fate_3", name: "Destino", level: 3, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu destino está claramente marcado y puede influir en acontecimientos importantes.", system: [ "Tu destino tiene una importancia considerable y puede proporcionar ayuda cuando se manifiesta." ] },
-            { id: "bg_fate_4", name: "Destino", level: 4, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu destino parece estar vinculado a acontecimientos de gran importancia para tu raza.", system: [ "Tu destino es excepcionalmente importante y puede intervenir en acontecimientos trascendentales." ] },
-            { id: "bg_fate_5", name: "Destino", level: 5, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu destino es extraordinario y puede estar ligado al futuro de tu raza o del mundo.", system: [ "Tu destino tiene una importancia extraordinaria. Sus consecuencias y la protección que proporciona quedan sujetas a las reglas de Destino y al Narrador." ] },
+            { id: "bg_fate_1", name: "Destino", level: 1, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Existe una profecía o destino relacionado contigo, aunque sus consecuencias todavía son inciertas.", system: [ "Representa una profecía o destino importante. Puede proporcionar protección o ayuda en momentos relacionados con tu destino, según las reglas de Destino." ] },
+            { id: "bg_fate_2", name: "Destino", level: 2, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu destino está ligado a acontecimientos importantes que comienzan a manifestarse.", system: [ "Tu destino puede intervenir en situaciones importantes y proporcionar protección de acuerdo con las reglas de Destino." ] },
+            { id: "bg_fate_3", name: "Destino", level: 3, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu destino está claramente marcado y puede influir en acontecimientos importantes.", system: [ "Tu destino tiene una importancia considerable y puede proporcionar ayuda cuando se manifiesta." ] },
+            { id: "bg_fate_4", name: "Destino", level: 4, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu destino parece estar vinculado a acontecimientos de gran importancia para tu raza.", system: [ "Tu destino es excepcionalmente importante y puede intervenir en acontecimientos trascendentales." ] },
+            { id: "bg_fate_5", name: "Destino", level: 5, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu destino es extraordinario y puede estar ligado al futuro de tu raza o del mundo.", system: [ "Tu destino tiene una importancia extraordinaria. Sus consecuencias y la protección que proporciona quedan sujetas a las reglas de Destino y al Narrador." ] },
 
             // --- NUMEN ---
-            { id: "bg_numen_1", name: "Numen", level: 1, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tienes un espíritu familiar o compañero que te ofrece ayuda limitada.", system: [ "Representa un espíritu compañero o familiar. Sus capacidades y servicios dependen de su naturaleza y de la puntuación del Trasfondo." ] },
-            { id: "bg_numen_2", name: "Numen", level: 2, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu espíritu familiar posee algunas capacidades útiles y puede ayudarte con regularidad.", system: [ "Tu espíritu compañero puede ofrecer asistencia más significativa y dispone de mayores capacidades." ] },
-            { id: "bg_numen_3", name: "Numen", level: 3, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu espíritu familiar es un aliado competente y puede realizar tareas complejas.", system: [ "Tu espíritu compañero posee capacidades considerables y puede ayudarte en diversas situaciones." ] },
-            { id: "bg_numen_4", name: "Numen", level: 4, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu espíritu familiar es poderoso y puede ofrecer asistencia sobrenatural importante.", system: [ "Tu espíritu compañero posee capacidades excepcionales." ] },
-            { id: "bg_numen_5", name: "Numen", level: 5, source: [ "garou", "bastet", "gurahl", "ajaba", "corax", "mokolé", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu espíritu familiar es extraordinariamente poderoso y constituye un aliado sobrenatural excepcional.", system: [ "Tu espíritu compañero posee capacidades extraordinarias. Sus poderes específicos deben establecerse junto al Narrador." ] },
+            { id: "bg_numen_1", name: "Numen", level: 1, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tienes un espíritu familiar o compañero que te ofrece ayuda limitada.", system: [ "Representa un espíritu compañero o familiar. Sus capacidades y servicios dependen de su naturaleza y de la puntuación del Trasfondo." ] },
+            { id: "bg_numen_2", name: "Numen", level: 2, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu espíritu familiar posee algunas capacidades útiles y puede ayudarte con regularidad.", system: [ "Tu espíritu compañero puede ofrecer asistencia más significativa y dispone de mayores capacidades." ] },
+            { id: "bg_numen_3", name: "Numen", level: 3, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu espíritu familiar es un aliado competente y puede realizar tareas complejas.", system: [ "Tu espíritu compañero posee capacidades considerables y puede ayudarte en diversas situaciones." ] },
+            { id: "bg_numen_4", name: "Numen", level: 4, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu espíritu familiar es poderoso y puede ofrecer asistencia sobrenatural importante.", system: [ "Tu espíritu compañero posee capacidades excepcionales." ] },
+            { id: "bg_numen_5", name: "Numen", level: 5, source: [ "werewolf", "bastet", "gurahl", "ajaba", "corax", "mokole", "ratkin", "rokea", "ananasi", "kitsune", "nagah" ], description: "Tu espíritu familiar es extraordinariamente poderoso y constituye un aliado sobrenatural excepcional.", system: [ "Tu espíritu compañero posee capacidades extraordinarias. Sus poderes específicos deben establecerse junto al Narrador." ] },
 
             // --- ARCANE ---
             { id: "bg_arcane_1", name: "Arcano", level: 1, source: [ "mage" ], description: "Tu presencia es difícil de recordar y pasas relativamente desapercibido.", system: [ "Cada punto de Arcano dificulta que otras personas te presten atención, recuerden tu presencia o encuentren información sobre ti." ] },
@@ -3031,42 +3072,42 @@
 
         // --- GAROU RENOWN ---
         const glory = [
-            { id: "renown_garou_glory_1", name: "Gloria", level: 1, source: [ "garou" ], description: "Has realizado una hazaña menor que demuestra valor o habilidad." },
-            { id: "renown_garou_glory_2", name: "Gloria", level: 2, source: [ "garou" ], description: "Has demostrado valor en situaciones de peligro y ganado cierto reconocimiento." },
-            { id: "renown_garou_glory_3", name: "Gloria", level: 3, source: [ "garou" ], description: "Tus hazañas heroicas son conocidas entre tus compañeros." },
-            { id: "renown_garou_glory_4", name: "Gloria", level: 4, source: [ "garou" ], description: "Eres reconocido por tus actos de valentía y tus victorias." },
-            { id: "renown_garou_glory_5", name: "Gloria", level: 5, source: [ "garou" ], description: "Tus hazañas son dignas de ser recordadas y celebradas." },
-            { id: "renown_garou_glory_6", name: "Gloria", level: 6, source: [ "garou" ], description: "Tu nombre inspira respeto por tus grandes gestas." },
-            { id: "renown_garou_glory_7", name: "Gloria", level: 7, source: [ "garou" ], description: "Eres una figura heroica de gran prestigio entre los Garou." },
-            { id: "renown_garou_glory_8", name: "Gloria", level: 8, source: [ "garou" ], description: "Tus proezas son conocidas mucho más allá de tu propia manada." },
-            { id: "renown_garou_glory_9", name: "Gloria", level: 9, source: [ "garou" ], description: "Tu legado heroico es extraordinario y casi legendario." },
-            { id: "renown_garou_glory_10", name: "Gloria", level: 10, source: [ "garou" ], description: "Eres una leyenda viviente cuyas hazañas forman parte de la historia Garou." }
+            { id: "renown_werewolf_glory_1", name: "Gloria", level: 1, source: [ "werewolf" ], description: "Has realizado una hazaña menor que demuestra valor o habilidad." },
+            { id: "renown_werewolf_glory_2", name: "Gloria", level: 2, source: [ "werewolf" ], description: "Has demostrado valor en situaciones de peligro y ganado cierto reconocimiento." },
+            { id: "renown_werewolf_glory_3", name: "Gloria", level: 3, source: [ "werewolf" ], description: "Tus hazañas heroicas son conocidas entre tus compañeros." },
+            { id: "renown_werewolf_glory_4", name: "Gloria", level: 4, source: [ "werewolf" ], description: "Eres reconocido por tus actos de valentía y tus victorias." },
+            { id: "renown_werewolf_glory_5", name: "Gloria", level: 5, source: [ "werewolf" ], description: "Tus hazañas son dignas de ser recordadas y celebradas." },
+            { id: "renown_werewolf_glory_6", name: "Gloria", level: 6, source: [ "werewolf" ], description: "Tu nombre inspira respeto por tus grandes gestas." },
+            { id: "renown_werewolf_glory_7", name: "Gloria", level: 7, source: [ "werewolf" ], description: "Eres una figura heroica de gran prestigio entre los Garou." },
+            { id: "renown_werewolf_glory_8", name: "Gloria", level: 8, source: [ "werewolf" ], description: "Tus proezas son conocidas mucho más allá de tu propia manada." },
+            { id: "renown_werewolf_glory_9", name: "Gloria", level: 9, source: [ "werewolf" ], description: "Tu legado heroico es extraordinario y casi legendario." },
+            { id: "renown_werewolf_glory_10", name: "Gloria", level: 10, source: [ "werewolf" ], description: "Eres una leyenda viviente cuyas hazañas forman parte de la historia Garou." }
         ];
 
         const honor = [
-            { id: "renown_garou_honor_1", name: "Honor", level: 1, source: [ "garou" ], description: "Has demostrado respeto básico por las tradiciones y los códigos Garou." },
-            { id: "renown_garou_honor_2", name: "Honor", level: 2, source: [ "garou" ], description: "Eres reconocido por respetar tus compromisos y obligaciones." },
-            { id: "renown_garou_honor_3", name: "Honor", level: 3, source: [ "garou" ], description: "Tu conducta demuestra lealtad y respeto por las tradiciones." },
-            { id: "renown_garou_honor_4", name: "Honor", level: 4, source: [ "garou" ], description: "Eres considerado un Garou honorable y digno de confianza." },
-            { id: "renown_garou_honor_5", name: "Honor", level: 5, source: [ "garou" ], description: "Tu integridad es reconocida y respetada por tus iguales." },
-            { id: "renown_garou_honor_6", name: "Honor", level: 6, source: [ "garou" ], description: "Eres un ejemplo de lealtad y cumplimiento de las tradiciones." },
-            { id: "renown_garou_honor_7", name: "Honor", level: 7, source: [ "garou" ], description: "Tu palabra tiene un peso considerable entre los Garou." },
-            { id: "renown_garou_honor_8", name: "Honor", level: 8, source: [ "garou" ], description: "Tu reputación representa un modelo de integridad y rectitud." },
-            { id: "renown_garou_honor_9", name: "Honor", level: 9, source: [ "garou" ], description: "Eres una autoridad moral reconocida por numerosas manadas." },
-            { id: "renown_garou_honor_10", name: "Honor", level: 10, source: [ "garou" ], description: "Tu honor es legendario y tu nombre representa los ideales Garou." }
+            { id: "renown_werewolf_honor_1", name: "Honor", level: 1, source: [ "werewolf" ], description: "Has demostrado respeto básico por las tradiciones y los códigos Garou." },
+            { id: "renown_werewolf_honor_2", name: "Honor", level: 2, source: [ "werewolf" ], description: "Eres reconocido por respetar tus compromisos y obligaciones." },
+            { id: "renown_werewolf_honor_3", name: "Honor", level: 3, source: [ "werewolf" ], description: "Tu conducta demuestra lealtad y respeto por las tradiciones." },
+            { id: "renown_werewolf_honor_4", name: "Honor", level: 4, source: [ "werewolf" ], description: "Eres considerado un Garou honorable y digno de confianza." },
+            { id: "renown_werewolf_honor_5", name: "Honor", level: 5, source: [ "werewolf" ], description: "Tu integridad es reconocida y respetada por tus iguales." },
+            { id: "renown_werewolf_honor_6", name: "Honor", level: 6, source: [ "werewolf" ], description: "Eres un ejemplo de lealtad y cumplimiento de las tradiciones." },
+            { id: "renown_werewolf_honor_7", name: "Honor", level: 7, source: [ "werewolf" ], description: "Tu palabra tiene un peso considerable entre los Garou." },
+            { id: "renown_werewolf_honor_8", name: "Honor", level: 8, source: [ "werewolf" ], description: "Tu reputación representa un modelo de integridad y rectitud." },
+            { id: "renown_werewolf_honor_9", name: "Honor", level: 9, source: [ "werewolf" ], description: "Eres una autoridad moral reconocida por numerosas manadas." },
+            { id: "renown_werewolf_honor_10", name: "Honor", level: 10, source: [ "werewolf" ], description: "Tu honor es legendario y tu nombre representa los ideales Garou." }
         ];
 
         const wisdom = [
-            { id: "renown_garou_wisdom_1", name: "Sabiduria", level: 1, source: [ "garou" ], description: "Has demostrado cierta prudencia y disposición para aprender." },
-            { id: "renown_garou_wisdom_2", name: "Sabiduria", level: 2, source: [ "garou" ], description: "Has mostrado buen juicio en algunas situaciones." },
-            { id: "renown_garou_wisdom_3", name: "Sabiduria", level: 3, source: [ "garou" ], description: "Eres reconocido por tu criterio y tus conocimientos." },
-            { id: "renown_garou_wisdom_4", name: "Sabiduria", level: 4, source: [ "garou" ], description: "Tus consejos y decisiones suelen ser considerados valiosos." },
-            { id: "renown_garou_wisdom_5", name: "Sabiduria", level: 5, source: [ "garou" ], description: "Posees una reputación sólida como consejero y conocedor de las tradiciones." },
-            { id: "renown_garou_wisdom_6", name: "Sabiduria", level: 6, source: [ "garou" ], description: "Tu juicio es respetado incluso por Garou de mayor experiencia." },
-            { id: "renown_garou_wisdom_7", name: "Sabiduria", level: 7, source: [ "garou" ], description: "Eres reconocido por tu profunda comprensión de los misterios y las tradiciones." },
-            { id: "renown_garou_wisdom_8", name: "Sabiduria", level: 8, source: [ "garou" ], description: "Tus conocimientos y consejos tienen gran influencia entre los Garou." },
-            { id: "renown_garou_wisdom_9", name: "Sabiduria", level: 9, source: [ "garou" ], description: "Tu sabiduría es extraordinaria y reconocida por numerosas tribus." },
-            { id: "renown_garou_wisdom_10", name: "Sabiduria", level: 10, source: [ "garou" ], description: "Eres una autoridad legendaria en conocimiento, juicio y comprensión espiritual." }
+            { id: "renown_werewolf_wisdom_1", name: "Sabiduria", level: 1, source: [ "werewolf" ], description: "Has demostrado cierta prudencia y disposición para aprender." },
+            { id: "renown_werewolf_wisdom_2", name: "Sabiduria", level: 2, source: [ "werewolf" ], description: "Has mostrado buen juicio en algunas situaciones." },
+            { id: "renown_werewolf_wisdom_3", name: "Sabiduria", level: 3, source: [ "werewolf" ], description: "Eres reconocido por tu criterio y tus conocimientos." },
+            { id: "renown_werewolf_wisdom_4", name: "Sabiduria", level: 4, source: [ "werewolf" ], description: "Tus consejos y decisiones suelen ser considerados valiosos." },
+            { id: "renown_werewolf_wisdom_5", name: "Sabiduria", level: 5, source: [ "werewolf" ], description: "Posees una reputación sólida como consejero y conocedor de las tradiciones." },
+            { id: "renown_werewolf_wisdom_6", name: "Sabiduria", level: 6, source: [ "werewolf" ], description: "Tu juicio es respetado incluso por Garou de mayor experiencia." },
+            { id: "renown_werewolf_wisdom_7", name: "Sabiduria", level: 7, source: [ "werewolf" ], description: "Eres reconocido por tu profunda comprensión de los misterios y las tradiciones." },
+            { id: "renown_werewolf_wisdom_8", name: "Sabiduria", level: 8, source: [ "werewolf" ], description: "Tus conocimientos y consejos tienen gran influencia entre los Garou." },
+            { id: "renown_werewolf_wisdom_9", name: "Sabiduria", level: 9, source: [ "werewolf" ], description: "Tu sabiduría es extraordinaria y reconocida por numerosas tribus." },
+            { id: "renown_werewolf_wisdom_10", name: "Sabiduria", level: 10, source: [ "werewolf" ], description: "Eres una autoridad legendaria en conocimiento, juicio y comprensión espiritual." }
         ];
 
         // --- CHANGELING ---
@@ -3486,7 +3527,7 @@
                 }
             },
             {
-                id: "experienceRevenant", source: ["Revenant"], name: "Revenant",
+                id: "experienceRevenant", source: ["revenant"], name: "Revenant",
                 system: {
                     attributes: null,
                     abilities:  null,
@@ -4298,7 +4339,7 @@
         // --- CAMBIAFORMAS ---
         // --- AUSPICIOS ---
         const auspicioRagabash = {
-            id: "auspice_ragabash", name: "Ragabash", source: [ "garou" ],
+            id: "auspice_ragabash", name: "Ragabash", source: [ "werewolf" ],
             system: [
                 "Rage inicial: 1",
                 "Renombre inicial: 3 puntos, distribuidos libremente entre Gloria, Honor y Sabiduría"
@@ -4307,7 +4348,7 @@
         };
 
         const auspicioTheurge = {
-            id: "auspice_theurge", name: "Theurge", source: [ "garou" ],
+            id: "auspice_theurge", name: "Theurge", source: [ "werewolf" ],
             system: [
                 "Rage inicial: 2",
                 "Renombre inicial: 3 puntos de Sabiduría"
@@ -4316,7 +4357,7 @@
         };
 
         const auspicioPhilodox = {
-            id: "auspice_philodox", name: "Philodox", source: [ "garou" ],
+            id: "auspice_philodox", name: "Philodox", source: [ "werewolf" ],
             system: [
                 "Rage inicial: 3",
                 "Renombre inicial: 3 puntos de Honor"
@@ -4325,7 +4366,7 @@
         };
 
         const auspicioGalliard = {
-            id: "auspice_galliard", name: "Galliard", source: [ "garou" ],
+            id: "auspice_galliard", name: "Galliard", source: [ "werewolf" ],
             system: [
                 "Rage inicial: 4",
                 "Renombre inicial: 2 puntos de Gloria y 1 de Sabiduría"
@@ -4334,7 +4375,7 @@
         };
 
         const auspicioAhroun = {
-            id: "auspice_ahroun", name: "Ahroun", source: [ "garou" ],
+            id: "auspice_ahroun", name: "Ahroun", source: [ "werewolf" ],
             system: [
                 "Rage inicial: 5",
                 "Renombre inicial: 2 puntos de Gloria y 1 de Honor"
@@ -4917,7 +4958,7 @@
         };
 
         const renownGlory = {
-            id: "renown_glory", name: "Gloria", source: [ "garou", "corax", "kitsune", "mokole", "nuwisha" ],
+            id: "renown_glory", name: "Gloria", source: [ "werewolf", "corax", "kitsune", "mokole", "nuwisha" ],
             system: {
                 core: "Valentía, hazañas heroicas, victorias y actos extraordinarios realizados ante grandes desafíos.",
                 garou: "Se obtiene mediante hazañas heroicas, victorias importantes, combate contra enemigos poderosos y actos de valor reconocidos por la sociedad Garou. Se pierde por cobardía, derrotas vergonzosas o comportamientos indignos.",
@@ -4929,7 +4970,7 @@
         };
 
         const renownHonor = {
-            id: "renown_honor", name: "Honor", source: [ "garou", "kitsune", "bastet", "corax", "gurahl", "mokole" ],
+            id: "renown_honor", name: "Honor", source: [ "werewolf", "kitsune", "bastet", "corax", "gurahl", "mokole" ],
             system: {
                 core: "Ingenio cómico, bromas, sátira, capacidad para hacer reír y utilizar el humor como enseñanza.",
                 nuwisha: "Es una de las categorías más importantes para los Nuwisha. Se obtiene mediante bromas ingeniosas, engaños divertidos y lecciones transmitidas a través de la risa. Se pierde cuando las bromas son torpes, crueles sin propósito o incapaces de enseñar algo."
@@ -5004,7 +5045,7 @@
         };
 
         const renownWisdom = {
-            id: "renown_wisdom", name: "Sabiduria", source: [ "garou", "ananasi", "corax", "gurahl", "mokole", "nagah" ],
+            id: "renown_wisdom", name: "Sabiduria", source: [ "werewolf", "ananasi", "corax", "gurahl", "mokole", "nagah" ],
             system: {
                 core: "Sabiduría, conocimiento, discernimiento y capacidad para tomar decisiones acertadas y comprender las consecuencias de las propias acciones.",
                 garou: "Se obtiene mediante decisiones prudentes, conocimiento espiritual, enseñanza y acciones que protegen a la comunidad. Se pierde por actuar imprudentemente, abusar de objetos sagrados o cometer errores evitables.",
@@ -5091,7 +5132,7 @@
 
         // --- RABIA ---
         const rage = {
-            id: "trait_rage", name: "Rabia", source: ["ajaba", "bastet", "corax", "garou", "gurahl", "kitsune", "mokole", "nagah", "ratkin", "rokea"],
+            id: "trait_rage", name: "Rabia", source: ["ajaba", "bastet", "corax", "werewolf", "gurahl", "kitsune", "mokole", "nagah", "ratkin", "rokea"],
             system: [
                 "Puntuación permanente: determina la reserva máxima habitual de Rage y representa la furia sobrenatural del personaje.",
                 "Puntuación temporal: puntos disponibles para gastar. Normalmente comienza cada historia igual a la puntuación permanente.",
@@ -5120,7 +5161,7 @@
 
         // --- GNOSIS ---
         const gnosis = {
-            id: "trait_gnosis", name: "Gnosis", source: ["ajaba", "ananasi", "bastet", "corax", "garou", "gurahl", "kitsune", "mokole", "nagah", "nuwisha", "ratkin", "rokea"],
+            id: "trait_gnosis", name: "Gnosis", source: ["ajaba", "ananasi", "bastet", "corax", "werewolf", "gurahl", "kitsune", "mokole", "nagah", "nuwisha", "ratkin", "rokea"],
             system: [
                 "Puntuación permanente: representa la conexión espiritual del personaje y determina su reserva habitual de Gnosis.",
                 "Puntuación temporal: puntos disponibles para gastar. No puede superar la puntuación permanente, salvo efectos sobrenaturales específicos.",
@@ -5148,12 +5189,12 @@
         // --- FORMAS FERA ---
         const formsGarou = [
             {
-                id: "garou_homid", name: "Hominido", source: ["garou"],
+                id: "garou_homid", name: "Hominido", source: ["werewolf"],
                 descripcion: "Forma humana. Permite mezclarse entre los humanos y utilizar herramientas y objetos diseñados para ellos.",
                 system: []
             },
             {
-                id: "garou_glabro", name: "Glabro", source: ["garou"],
+                id: "garou_glabro", name: "Glabro", source: ["werewolf"],
                 descripcion: "Forma casi humana, de mayor tamaño y musculatura. Conserva una apariencia parcialmente humana.",
                 system: [
                     { attribute: "strength", value: +2 },
@@ -5163,7 +5204,7 @@
                 ]
             },
             {
-                id: "garou_crinos", name: "Crinos", source: ["garou"],
+                id: "garou_crinos", name: "Crinos", source: ["werewolf"],
                 descripcion: "Forma de guerra, una enorme criatura mitad humano y mitad lobo. Es la forma más temible del Garou y provoca el Delirio en los humanos.",
                 system: [
                     { attribute: "strength", value: +4 },
@@ -5174,7 +5215,7 @@
                 ]
             },
             {
-                id: "garou_hispo", name: "Hispo", source: ["garou"],
+                id: "garou_hispo", name: "Hispo", source: ["werewolf"],
                 descripcion: "Forma de lobo prehistórico, enorme y poderoso. Es especialmente adecuada para el combate y la persecución.",
                 system: [
                     { attribute: "strength", value: +3 },
@@ -5184,7 +5225,7 @@
                 ]
             },
             {
-                id: "garou_lupus", name: "Lupus", source: ["garou"],
+                id: "garou_lupus", name: "Lupus", source: ["werewolf"],
                 descripcion: "Forma de lobo natural. Favorece el desplazamiento, la percepción y la interacción con otros animales.",
                 system: [
                     { attribute: "strength", value: +1 },
@@ -5229,35 +5270,35 @@
         const gifts = [
             // GAROU
             {
-                id: "gift_apecrafts_blessings", rank: 1, name: "Apecraft's Blessings", source: ["garou"], spirit: "Espíritu de la herramienta", tribes: [ "Caminantes de Cristal" ], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_apecrafts_blessings", rank: 1, name: "Apecraft's Blessings", source: ["werewolf"], spirit: "Espíritu de la herramienta", tribes: [ "Caminantes de Cristal" ], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite despertar temporalmente los espíritus de herramientas y objetos creados por humanos para que ayuden al Garou en su utilización.",
                 system: [
                     "El Garou concentra su atención en una herramienta u objeto que esté utilizando y solicita la ayuda de su espíritu."
                 ]
             },
             {
-                id: "gift_beast_speech", rank: 1, name: "Beast Speech", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_beast_speech", rank: 1, name: "Beast Speech", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite comunicarse con animales de distintas especies, desde peces hasta mamíferos.",
                 system: [
                     "El Garou puede comprender y comunicarse con animales, aunque no altera sus instintos ni su comportamiento natural."
                 ]
             },
             {
-                id: "gift_call_of_the_wyld", rank: 1, name: "Call of the Wyld", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_call_of_the_wyld", rank: 1, name: "Call of the Wyld", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite emitir un aullido sobrenatural que transmite emociones intensas a quienes lo escuchan.",
                 system: [
                     "El aullido puede inspirar a otros Garou y provocar temor o inquietud en quienes no comparten su naturaleza."
                 ]
             },
             {
-                id: "gift_heightened_senses", rank: 1, name: "Heightened Senses", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_heightened_senses", rank: 1, name: "Heightened Senses", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Agudiza los sentidos del Garou, permitiéndole percibir detalles que normalmente pasarían inadvertidos.",
                 system: [
                     "Mejora temporalmente la vista, el oído, el olfato, el gusto y el tacto."
                 ]
             },
             {
-                id: "gift_mothers_touch", rank: 1, name: "Mother's Touch", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_mothers_touch", rank: 1, name: "Mother's Touch", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite sanar las heridas de una criatura viva mediante el contacto de las manos.",
                 system: [
                     "Puede curar daño contundente, letal o agravado según las reglas del Don.",
@@ -5265,56 +5306,56 @@
                 ]
             },
             {
-                id: "gift_persuasion", rank: 1, name: "Persuasion", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_persuasion", rank: 1, name: "Persuasion", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Refuerza la capacidad del Garou para convencer a otras personas, haciendo que sus argumentos resulten más creíbles.",
                 system: [
                     "Mejora las interacciones sociales basadas en convencer, negociar o influir mediante argumentos."
                 ]
             },
             {
-                id: "gift_resist_toxin", rank: 1, name: "Resist Toxin", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_resist_toxin", rank: 1, name: "Resist Toxin", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Otorga resistencia sobrenatural frente a venenos y toxinas.",
                 system: [
                     "Permite resistir los efectos de venenos y sustancias tóxicas con mayor facilidad."
                 ]
             },
             {
-                id: "gift_hare_leap", rank: 1, name: "Hare's Leap", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_hare_leap", rank: 1, name: "Hare's Leap", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite realizar saltos extraordinarios, superando las distancias que un cuerpo normal podría alcanzar.",
                 system: [
                     "Aumenta considerablemente la capacidad de salto del Garou."
                 ]
             },
             {
-                id: "gift_faerie_light", rank: 1, name: "Faerie Light", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_faerie_light", rank: 1, name: "Faerie Light", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite crear una pequeña esfera luminosa que puede flotar y desplazarse.",
                 system: [
                     "La esfera ilumina un área pequeña y puede utilizarse para señalar lugares o distraer."
                 ]
             },
             {
-                id: "gift_jam_weapon", rank: 1, name: "Jam Weapon", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_jam_weapon", rank: 1, name: "Jam Weapon", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite interferir sobrenaturalmente con un arma, provocando que deje de funcionar correctamente.",
                 system: [
                     "El Garou utiliza Gnosis para afectar el funcionamiento de un arma, especialmente armas mecánicas o tecnológicas."
                 ]
             },
             {
-                id: "gift_sense_wyrm", rank: 1, name: "Sense Wyrm", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_sense_wyrm", rank: 1, name: "Sense Wyrm", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite detectar la presencia de corrupción del Wyrm en criaturas, objetos o lugares.",
                 system: [
                     "El Don revela indicios de corrupción, aunque no identifica automáticamente su origen ni su naturaleza exacta."
                 ]
             },
             {
-                id: "gift_spirit_speech", rank: 1, name: "Spirit Speech", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_spirit_speech", rank: 1, name: "Spirit Speech", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Permite comunicarse con espíritus y comprender su lenguaje.",
                 system: [
                     "El Garou puede hablar con espíritus sin necesitar un idioma común."
                 ]
             },
             {
-                id: "gift_blur_of_the_milky_eye", rank: 1, name: "Desvanecerse ante la Mirada", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_blur_of_the_milky_eye", rank: 1, name: "Desvanecerse ante la Mirada", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou distorsiona su apariencia y sus movimientos para pasar inadvertido, incluso cuando se encuentra a plena vista.",
                 system: [
                     "El Garou se vuelve difícil de percibir mientras no atraiga directamente la atención.",
@@ -5322,7 +5363,7 @@
                 ]
             },
             {
-                id: "gift_resist_pain", rank: 1, name: "Resistir el Dolor", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_resist_pain", rank: 1, name: "Resistir el Dolor", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou utiliza su fuerza de voluntad para ignorar el dolor de sus heridas y continuar actuando.",
                 system: [
                     "Permite ignorar temporalmente los penalizadores por heridas.",
@@ -5330,14 +5371,14 @@
                 ]
             },
             {
-                id: "gift_scent_of_the_true_form", rank: 1, name: "Olfato de la Verdadera Forma", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_scent_of_the_true_form", rank: 1, name: "Olfato de la Verdadera Forma", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou puede reconocer la verdadera naturaleza de una criatura mediante su olor sobrenatural.",
                 system: [
                     "Permite identificar la verdadera forma de una criatura, incluso si está disfrazada o transformada."
                 ]
             },
             {
-                id: "gift_truth_of_gaia", rank: 1, name: "Verdad de Gaia", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_truth_of_gaia", rank: 1, name: "Verdad de Gaia", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou puede percibir si alguien está diciendo la verdad o mintiendo.",
                 system: [
                     "Permite determinar si las palabras de una persona son verdaderas o falsas.",
@@ -5345,7 +5386,7 @@
                 ]
             },
             {
-                id: "gift_mind_whisper", rank: 1, name: "Susurro Mental", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_mind_whisper", rank: 1, name: "Susurro Mental", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou establece una comunicación mental silenciosa con otras personas, transmitiendo pensamientos sin necesidad de hablar.",
                 system: [
                     "Permite transmitir pensamientos a los individuos seleccionados.",
@@ -5353,7 +5394,7 @@
                 ]
             },
             {
-                id: "gift_trip", rank: 1, name: "Toque Derribador", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_trip", rank: 1, name: "Toque Derribador", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Mediante un contacto preciso, el Garou puede derribar a un adversario con una fuerza sobrenatural.",
                 system: [
                     "Requiere un ataque de contacto exitoso.",
@@ -5361,7 +5402,7 @@
                 ]
             },
             {
-                id: "gift_razor_claws", rank: 1, name: "Garras de Navaja", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_razor_claws", rank: 1, name: "Garras de Navaja", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou afila sobrenaturalmente sus garras hasta convertirlas en armas mucho más peligrosas.",
                 system: [
                     "El Garou utiliza Gnosis para potenciar sus garras.",
@@ -5369,7 +5410,7 @@
                 ]
             },
             {
-                id: "gift_spirit_of_the_fish", rank: 1, name: "Garras Espontáneas", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_spirit_of_the_fish", rank: 1, name: "Garras Espontáneas", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou hace crecer sus garras de manera sobrenatural, incluso en formas en las que normalmente no las tendría.",
                 system: [
                     "Permite manifestar garras utilizables como armas naturales.",
@@ -5377,7 +5418,7 @@
                 ]
             },
             {
-                id: "gift_inspiration", rank: 1, name: "Inspiración", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_inspiration", rank: 1, name: "Inspiración", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou inspira a sus compañeros y refuerza su determinación para afrontar el peligro.",
                 system: [
                     "Gasta 1 punto de Gnosis.",
@@ -5385,7 +5426,7 @@
                 ]
             },
             {
-                id: "gift_balance", rank: 1, name: "Equilibrio", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_balance", rank: 1, name: "Equilibrio", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "El Garou obtiene un equilibrio sobrenatural que le permite mantenerse estable en superficies difíciles.",
                 system: [
                     "Mejora extraordinariamente su equilibrio.",
@@ -5395,7 +5436,7 @@
 
             // RANGO 2
             {
-                id: "gift_alter_scent", rank: 2, name: "Alterar el Aroma", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_alter_scent", rank: 2, name: "Alterar el Aroma", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Ragabash. Permite modificar el rastro olfativo del Garou para ocultar su paso o crear rastros falsos.",
                 system: [
                     "Tirada de Wits + Primal-Urge, dificultad 6.",
@@ -5404,7 +5445,7 @@
                 ]
             },
             {
-                id: "gift_blissful_ignorance", rank: 2, name: "Bendita Ignorancia", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_blissful_ignorance", rank: 2, name: "Bendita Ignorancia", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Disponible para Ragabash, Moradores del Cristal y Caminantes Silenciosos. Permite volverse imperceptible para los sentidos, espíritus y dispositivos de vigilancia mientras permanece inmóvil.",
                 system: [
                     "Tirada de Dexterity + Stealth, dificultad 7.",
@@ -5414,7 +5455,7 @@
                 ]
             },
             {
-                id: "gift_command_spirit", rank: 2, name: "Comandar Espíritu", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_command_spirit", rank: 2, name: "Comandar Espíritu", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Theurge. Permite impartir órdenes sencillas a los espíritus que encuentra y obligarlos sobrenaturalmente a obedecer.",
                 system: [
                     "Gasta 1 punto de Fuerza de Voluntad.",
@@ -5424,7 +5465,7 @@
                 ]
             },
             {
-                id: "gift_battle_cry", rank: 2, name: "Grito de Batalla", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_battle_cry", rank: 2, name: "Grito de Batalla", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Galliard. Mediante un aullido o grito sobrenatural, prepara a sus compañeros para el combate y los alerta del peligro.",
                 system: [
                     "Tirada de Charisma + Expression, dificultad 6.",
@@ -5436,7 +5477,7 @@
 
             // RANGO 3
             {
-                id: "gift_adaptation", rank: 3, name: "Adaptación", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_adaptation", rank: 3, name: "Adaptación", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Caminantes Silenciosos. Permite sobrevivir en entornos extremos y resistir enfermedades y venenos.",
                 system: [
                     "Gasta 1 punto de Gnosis.",
@@ -5447,7 +5488,7 @@
                 ]
             },
             {
-                id: "gift_calm_the_savage_beast", rank: 3, name: "Calmar a la Bestia Salvaje", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_calm_the_savage_beast", rank: 3, name: "Calmar a la Bestia Salvaje", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Disponible para Garou Homínidos e Hijos de Gaia. Permite liberar a otro Garou del frenesí, calmando la Rabia que lo domina.",
                 system: [
                     "Gasta 1 punto de Fuerza de Voluntad.",
@@ -5458,7 +5499,7 @@
                 ]
             },
             {
-                id: "gift_chameleon", rank: 3, name: "Camaleón", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_chameleon", rank: 3, name: "Camaleón", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Metis. Permite camuflarse sobrenaturalmente con el entorno, incluso mientras se desplaza o ataca.",
                 system: [
                     "Gasta 1 punto de Gnosis.",
@@ -5469,7 +5510,7 @@
                 ]
             },
             {
-                id: "gift_combat_healing", rank: 3, name: "Curación en Combate", source: ["garou"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
+                id: "gift_combat_healing", rank: 3, name: "Curación en Combate", source: ["werewolf"], spirit: "", tribes: [""], auspices: [""], breeds: ["homid", "lupus", "metis"],
                 description: "Exclusivo de los Ahroun. Permite sanar heridas durante el combate sin interrumpir sus acciones.",
                 system: [
                     "Gasta 2 puntos de Rabia para activar el Don.",
@@ -5546,7 +5587,7 @@
         ];
 
         // --- DONES GAROU ---
-        const giftsGarou = gifts.filter(gift => gift.source.includes("garou"));
+        const giftsGarou = gifts.filter(gift => gift.source.includes("werewolf"));
 
         // --- DONES AJABA ---
         const giftsAjaba = gifts.filter(gift => gift.source.includes("ajaba"));
@@ -5566,7 +5607,7 @@
         // --- RITUALES ---
         const rituals = [
             {
-                id: "rite_of_cleansing", name: "Ritual de Purificación", rank: 1, source: ["garou"],
+                id: "rite_of_cleansing", name: "Ritual de Purificación", rank: 1, source: ["werewolf"],
                 description: "Purifica a una persona, un objeto o un lugar de la corrupción del Wyrm.",
                 system: [
                     "Tirada de Charisma + Rituals, dificultad variable según el grado de corrupción.",
@@ -5576,7 +5617,7 @@
                 ]
             },
             {
-                id: "rite_of_contrition", name: "Ritual de Contrición", rank: 1, source: ["garou"],
+                id: "rite_of_contrition", name: "Ritual de Contrición", rank: 1, source: ["werewolf"],
                 description: "Permite a un Garou disculparse formalmente ante otro Garou o espíritu al que haya ofendido, buscando recuperar su favor.",
                 system: [
                     "Tirada de Charisma + Rituals.",
@@ -5587,7 +5628,7 @@
                 ]
             },
             {
-                id: "rite_of_talisman_dedication", name: "Ritual de Dedicación de Talismán", rank: 1, source: ["garou"],
+                id: "rite_of_talisman_dedication", name: "Ritual de Dedicación de Talismán", rank: 1, source: ["werewolf"],
                 description: "Vincula objetos al cuerpo del Garou para que se adapten a sus transformaciones y puedan acompañarlo al Umbra.",
                 system: [
                     "Tirada de Wits + Rituals, dificultad 7.",
@@ -5598,7 +5639,7 @@
                 ]
             },
             {
-                id: "rite_of_the_questing_stone", name: "Ritual de la Piedra de Búsqueda", rank: 1, source: ["garou"],
+                id: "rite_of_the_questing_stone", name: "Ritual de la Piedra de Búsqueda", rank: 1, source: ["werewolf"],
                 description: "Permite localizar a una persona u objeto conocido por el Garou mediante una piedra o aguja suspendida de un hilo.",
                 system: [
                     "Tirada de Wits + Rituals, dificultad 7.",
@@ -5608,7 +5649,7 @@
                 ]
             },
             {
-                id: "rite_of_binding", name: "Ritual de Vinculación", rank: 1, source: ["garou"],
+                id: "rite_of_binding", name: "Ritual de Vinculación", rank: 1, source: ["werewolf"],
                 description: "Permite vincular un espíritu al servicio del Garou, ya sea temporalmente o dentro de un objeto para crear un Talén.",
                 system: [
                     "Tirada de Wits + Rituals, dificultad 7.",
@@ -5618,7 +5659,7 @@
                 ]
             },
             {
-                id: "rite_of_spirit_awakening", name: "Ritual del Despertar Espiritual", rank: 2, source: ["garou"],
+                id: "rite_of_spirit_awakening", name: "Ritual del Despertar Espiritual", rank: 2, source: ["werewolf"],
                 description: "Despierta el espíritu que habita en un objeto o elemento natural, permitiendo que el Garou pueda comunicarse con él.",
                 system: [
                     "Tirada de Charisma + Rituals, dificultad 7.",
@@ -5627,7 +5668,7 @@
                 ]
             },
             {
-                id: "rite_of_renunciation", name: "Ritual de Renuncia", rank: 2, source: ["garou"],
+                id: "rite_of_renunciation", name: "Ritual de Renuncia", rank: 2, source: ["werewolf"],
                 description: "Permite a un Garou renunciar a su auspicio de nacimiento y adoptar uno nuevo, aceptando las consecuencias espirituales y sociales de esa decisión.",
                 system: [
                     "El Garou debe realizar una ceremonia pública ante los miembros de su comunidad.",
@@ -5637,7 +5678,7 @@
                 ]
             },
             {
-                id: "rite_of_becoming", name: "Ritual de Trascendencia", rank: 2, source: ["garou"],
+                id: "rite_of_becoming", name: "Ritual de Trascendencia", rank: 2, source: ["werewolf"],
                 description: "Permite al Garou atravesar la Umbra Profunda, superando las barreras que separan los distintos dominios espirituales.",
                 system: [
                     "Tirada de Wits + Rituals, dificultad 7.",
@@ -5646,7 +5687,7 @@
                 ]
             },
             {
-                id: "gathering_for_the_departed", name: "Ceremonia por los Difuntos", rank: 1, source: ["garou"],
+                id: "gathering_for_the_departed", name: "Ceremonia por los Difuntos", rank: 1, source: ["werewolf"],
                 description: "Honra a un Garou fallecido y reconoce su vida, sus hazañas y su lugar dentro de la comunidad.",
                 system: [
                     "Tirada de Charisma + Rituals, dificultad 8 menos el Rango del Garou fallecido.",
@@ -5658,7 +5699,7 @@
         ];
 
         // --- RITUALES GAROU ---
-        const ritualsGarou = rituals.filter(ritual => ritual.source.includes("garou")); 
+        const ritualsGarou = rituals.filter(ritual => ritual.source.includes("werewolf")); 
 
         // --- FETICHES ---
         // --- TÓTEMS ---
@@ -8062,7 +8103,7 @@
 
         const shapechangerRules = [
             {
-                id: "garou",
+                id: "werewolf",
                 name: "Garou",
                 data: [
                     rage,
@@ -8201,8 +8242,8 @@
             // Poderes y capacidades propias de la linea, como Dones,
             // Ritos, Formas y otros elementos sobrenaturales.
             powers: [
-                { name: "Dones", source: "garou", data: gifts },
-                { name: "Rituales", source: "garou", data: rituals }
+                { name: "Dones", source: "werewolf", data: gifts },
+                { name: "Rituales", source: "werewolf", data: rituals }
             ],
             // Contenido recomendado: peliculas, libros, series, comics,
             // videojuegos y otros medios relacionados con la ambientacion.
@@ -8451,7 +8492,7 @@
 
         // --- MORTALES ---
         const logMortal = {
-            id: "mortal",
+            id: "mortals",
             title: "Mortales",
             // Descripcion breve de la linea de juego
             overview: "Personas comunes que viven en un mundo lleno de peligros sobrenaturales.",
