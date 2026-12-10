@@ -3560,7 +3560,7 @@
             description: "Tenés una buena dosis de sentido común. Cuando estás a punto de tomar una decisión que contradice el sentido común, el Narrador puede advertirte que tu elección podría ser peligrosa.",
             system: {}, price: 1
             },
-            { id: "merit_berserker", name: "Berserker", source: [ "werewolf", "shapechanger" ],
+            { id: "merit_berserker", name: "Berserker", source: [ "core" ],
             description: "Podés entrar en frenesí con mayor facilidad, pero también canalizar tu furia para resistir el dolor y seguir luchando.",
             system: {}, price: 2
             },
@@ -4347,15 +4347,15 @@
             { id: "auspice_ragabash", name: "Ragabash", system: { startingRage: 1, startingRenown: {glory: 0, honor: 0, wisdom: 0} /* una combinacion que sume 3*/ }, description: "Nacidos bajo la Luna Nueva, son los embaucadores, cuestionadores y bromistas de los Garou. Desafían las tradiciones, ponen a prueba los límites de la Letanía y combaten al Wyrm mediante el engaño, la astucia y la sutileza. Comienzan con Rabia 1, y tres puntos a repartir entre Gloria, Honor y Sabiduría." },
             { id: "auspice_theurge", name: "Theurge", system: { startingRage: 2, startingRenown: {glory: 0, honor: 0, wisdom: 3} }, description: "Nacidos bajo la Luna Creciente, son los videntes, chamanes y místicos de los Garou. Poseen una conexión especial con el mundo espiritual, interpretan los deseos de los espíritus y actúan como intermediarios entre ambos mundos." },
             { id: "auspice_philodox", name: "Philodox", system: { startingRage: 3, startingRenown: {glory: 0, honor: 3, wisdom: 0} }, description: "Nacidos bajo la Media Luna, son los jueces, mediadores y guardianes de la tradición Garou. Comprenden la dualidad de su naturaleza y buscan mantener el equilibrio, resolver disputas y hacer cumplir la Letanía." },
-            { id: "auspice_galliard", name: "Galliard", source: [ "werewolf" ], system: { startingRage: 4, startingRenown: {glory: 2, honor: 0, wisdom: 1} }, description: "Nacidos bajo la Luna Gibosa, son los bardos, narradores y guardianes de la historia Garou. Conservan las leyendas de sus ancestros, inspiran a sus compañeros y transmiten las hazañas y enseñanzas de su pueblo." },
-            { id: "auspice_ahroun", name: "Ahroun", source: [ "werewolf" ], system: { startingRage: 5, startingRenown: {glory: 2, honor: 1, wisdom: 0} }, description: "Nacidos bajo la Luna Llena, son los guerreros y campeones de Gaia. Representan la fuerza y la ferocidad de los Garou, lideran el combate contra el Wyrm y protegen a su manada y a los indefensos." }
+            { id: "auspice_galliard", name: "Galliard", system: { startingRage: 4, startingRenown: {glory: 2, honor: 0, wisdom: 1} }, description: "Nacidos bajo la Luna Gibosa, son los bardos, narradores y guardianes de la historia Garou. Conservan las leyendas de sus ancestros, inspiran a sus compañeros y transmiten las hazañas y enseñanzas de su pueblo." },
+            { id: "auspice_ahroun", name: "Ahroun", system: { startingRage: 5, startingRenown: {glory: 2, honor: 1, wisdom: 0} }, description: "Nacidos bajo la Luna Llena, son los guerreros y campeones de Gaia. Representan la fuerza y la ferocidad de los Garou, lideran el combate contra el Wyrm y protegen a su manada y a los indefensos." }
         ];
 
         // --- GURAHL ---
         const auspiceGurahl = [
             { id: "shapechanger_auspice_arcas", name: "Arcas", system: { name: "Auspicio de Luna Nueva", description: "Etapa inicial de aprendizaje y exploración" }, description: "Representa el comienzo del camino de un Gurahl. Es una etapa de aprendizaje, curiosidad y descubrimiento, durante la cual el joven oso conoce sus responsabilidades y recibe la enseñanza de sus mayores." },
             { id: "shapechanger_auspice_uzmati", name: "Uzmati", system: { name: "Auspicio de Luna Llena", description: "Afinidad con el combate y la protección" }, description: "Los Uzmati son los guerreros de Gaia. Durante esta etapa, el Gurahl aprende a defender su territorio y a combatir las amenazas que ponen en peligro a sus protegidos." },
-            { id: "shapechanger_auspice_ko jubat", name: "Kojubat", system: { name: "Auspicio de Luna Gibosa", description: "Afinidad con la memoria y el aprendizaje" }, description: "Los Kojubat atraviesan una etapa de recuerdo y conocimiento. Estudian las tradiciones, las historias y las enseñanzas de los Gurahl." },
+            { id: "shapechanger_auspice_kojubat", name: "Kojubat", system: { name: "Auspicio de Luna Gibosa", description: "Afinidad con la memoria y el aprendizaje" }, description: "Los Kojubat atraviesan una etapa de recuerdo y conocimiento. Estudian las tradiciones, las historias y las enseñanzas de los Gurahl." },
             { id: "shapechanger_auspice_kieh", name: "Kieh", system: { name: "Auspicio de Luna Menguante", description: "Afinidad con la enseñanza y la espiritualidad" }, description: "Los Kieh se convierten en maestros y guías espirituales. Comparten sus conocimientos, ayudan a otros Gurahl a encontrar su camino y transmiten las tradiciones de su raza." },
             { id: "shapechanger_auspice_rishi", name: "Rishi", system: { name: "Auspicio de Luna Creciente", description: "Afinidad con la sabiduría y la comprensión espiritual" }, description: "Los Rishi representan la culminación del aprendizaje de un Gurahl. Son sabios y consejeros que han adquirido una profunda comprensión de Gaia, los espíritus y el lugar de los Gurahl en el mundo." },
         ];
@@ -4389,9 +4389,9 @@
 
         // --- ROKEA ---
         const auspiceRokea = [
-            { id: "shapechanger_auspice_brightwater", name: "Brightwater", system: { description: "Nacidos durante un día soleado o bajo la Luna Llena", startingRage: 5 }, description: "Los Brightwater son los guerreros más feroces de los Rokea. Tienen una fuerte conexión con la superficie del océano y suelen ser los más propensos a convertirse en Betweeners." },
-            { id: "shapechanger_auspice_dimwater", name: "Dimwater", system: { description: "Nacidos durante días muy nublados o durante la noche, excepto bajo Luna Nueva o Luna Llena", startingRage: SAMBUCA }, description: "Los Dimwater son los más numerosos entre los Rokea. Actúan como mediadores, jueces y responsables de mantener el equilibrio dentro de su sociedad." },
-            { id: "shapechanger_auspice_darkwater", name: "Darkwater", system: { description: "Nacidos durante eclipses o bajo la Luna Nueva", startingRage: SAMBUCA }, description: "Los Darkwater son místicos, chamanes y exploradores. Buscan comprender los misterios del océano y del mundo espiritual." },
+            { id: "shapechanger_auspice_brightwater", name: "Brightwater", system: { description: "Nacidos durante un día soleado o bajo la Luna Llena", startingRage: 5, startingRenown: {valor: 2, armony: 1, innovation: 0} }, description: "Los Brightwater son los guerreros más feroces de los Rokea. Tienen una fuerte conexión con la superficie del océano y suelen ser los más propensos a convertirse en Betweeners." },
+            { id: "shapechanger_auspice_dimwater", name: "Dimwater", system: { description: "Nacidos durante días muy nublados o durante la noche, excepto bajo Luna Nueva o Luna Llena", startingRage: 4, startingRenown: {valor: 1, armony: 2, innovation: 0} }, description: "Los Dimwater son los más numerosos entre los Rokea. Actúan como mediadores, jueces y responsables de mantener el equilibrio dentro de su sociedad." },
+            { id: "shapechanger_auspice_darkwater", name: "Darkwater", system: { description: "Nacidos durante eclipses o bajo la Luna Nueva", startingRage: 3, startingRenown: {valor: 1, armony: 0, innovation: 2} }, description: "Los Darkwater son místicos, chamanes y exploradores. Buscan comprender los misterios del océano y del mundo espiritual." },
         ];
 
         // --- HENGEYOKAI: AUSPICIOS DE LAS CORTES ---
@@ -4405,21 +4405,21 @@
         ];
 
         // --- ANANASI: TENERE ---
-        const aspectoTenereAnanasi = [
+        const aspectosAnanasiTenere = [
             { id: "aspect_tenere_myrmidon", name: "Tenere - Myrmidon", source: ["ananasi"], system: { aspect: "Weaver", faction: "Guerrero", startingRenown: { obedience: 3 } }, description: "Guerreros dedicados al orden y la estructura. Protegen la Gran Telaraña y actúan para preservar la estabilidad del tejido de la realidad." },
             { id: "aspect_tenere_viskr", name: "Tenere - Viskr", source: ["ananasi"], system: { aspect: "Weaver", faction: "Equilibrador", startingRenown: { obedience: 3 } }, description: "Jueces y buscadores de equilibrio. Estudian las conexiones de la Gran Telaraña y buscan corregir aquello que amenaza su estructura." },
             { id: "aspect_tenere_wyrsta", name: "Tenere - Wyrsta", source: ["ananasi"], system: { aspect: "Weaver", faction: "Cuestionador", startingRenown: { obedience: 3 } }, description: "Cuestionan las estructuras establecidas y estudian cómo podrían modificarse para servir mejor a los objetivos de la Reina Ananasa." }
         ];
 
         // --- ANANASI: HATAR ---
-        const aspectoHatarAnanasi = [
+        const aspectosAnanasiHatar = [
             { id: "aspect_hatar_myrmidon", name: "Hatar - Myrmidon", source: ["ananasi"], system: { aspect: "Wyrm", faction: "Guerrero", startingRenown: { cunning: 3 } }, description: "Guerreros dedicados a la destrucción controlada. Desmantelan aquello que consideran necesario eliminar para restaurar el equilibrio original del Wyrm." },
             { id: "aspect_hatar_viskr", name: "Hatar - Viskr", source: ["ananasi"], system: { aspect: "Wyrm", faction: "Equilibrador", startingRenown: { cunning: 3 } }, description: "Estudian la destrucción y buscan comprender qué debe ser deshecho para restaurar el propósito original del Wyrm." },
             { id: "aspect_hatar_wyrsta", name: "Hatar - Wyrsta", source: ["ananasi"], system: { aspect: "Wyrm", faction: "Cuestionador", startingRenown: { cunning: 3 } }, description: "Cuestionan la corrupción del Wyrm y buscan comprender la destrucción en su forma más pura, sin la influencia corruptora que lo domina." }
         ];
 
         // --- ANANASI: KUMOTI ---
-        const aspectoKumotiAnanasi = [
+        const aspectosAnanasiKumoti = [
             { id: "aspect_kumoti_myrmidon", name: "Kumoti - Myrmidon", source: ["ananasi"], system: { aspect: "Wyld", faction: "Guerrero", startingRenown: { wisdom: 3 } }, description: "Agentes del cambio que manipulan su entorno para combatir el estancamiento. Promueven la transformación y el crecimiento mediante acciones directas." },
             { id: "aspect_kumoti_viskr", name: "Kumoti - Viskr", source: ["ananasi"], system: { aspect: "Wyld", faction: "Equilibrador", startingRenown: { wisdom: 3 } }, description: "Buscan comprender las fuerzas del cambio y determinar cómo deben evolucionar las cosas para evitar el estancamiento y la entropía." },
             { id: "aspect_kumoti_wyrsta", name: "Kumoti - Wyrsta", source: ["ananasi"], system: { aspect: "Wyld", faction: "Cuestionador", startingRenown: { wisdom: 3 } }, description: "Cuestionan las estructuras existentes y buscan formas inesperadas de provocar cambios. Combaten las fuerzas que intentan imponer un orden permanente." }
@@ -7701,9 +7701,10 @@
                     rage,
                     gnosis,
                     shapechangerRule("Renombre", "Los Garou obtienen Renombre mediante sus acciones y hazañas.", renownGarou),
-                    shapechangerRule("Auspicios", "El auspicio determina las inclinaciones y responsabilidades del Garou.", auspiciosGarou),
+                    shapechangerRule("Auspicios", "El auspicio determina las inclinaciones y responsabilidades del Garou.", auspiceGarou),
                     shapechangerRule("Tribus", "Las tribus representan las distintas culturas y tradiciones de los Garou.", tribes),
-                    shapechangerRule("Formas", "Los Garou pueden adoptar cinco formas diferentes.", formsGarou)
+                    shapechangerRule("Formas", "Los Garou pueden adoptar cinco formas diferentes.", formsGarou),
+                    shapechangerRule("Forma original", "La forma en la que nacio el Garou.", breedGarou)
                 ]
             },
             {
@@ -7732,7 +7733,8 @@
                 data: [
                     rage,
                     gnosis,
-                    shapechangerRule("Renombre", "Los Bastet poseen sus propias categorías de Renombre.", renownBastet)
+                    shapechangerRule("Renombre", "Los Bastet poseen sus propias categorías de Renombre.", renownBastet),
+                    shapechangerRule("Auspicio", "Los Bastet poseen sus propias categorías de Auspicios.", pryiosBastet)
                 ]
             },
             {
@@ -7752,7 +7754,7 @@
                     rage,
                     gnosis,
                     shapechangerRule("Renombre", "Los Gurahl poseen sus propias categorías de Renombre.", renownGurahl),
-                    shapechangerRule("Auspicios", "Los Gurahl atraviesan distintas etapas representadas por sus auspicios.", auspiciosGurahl)
+                    shapechangerRule("Auspicios", "Los Gurahl atraviesan distintas etapas representadas por sus auspicios.", auspiceGurahl)
                 ]
             },
             {
@@ -7762,8 +7764,8 @@
                     rage,
                     gnosis,
                     shapechangerRule("Renombre", "Los Mokole poseen sus propias categorías de Renombre.", renownMokole),
-                    shapechangerRule("Auspicios Solares", "Los auspicios solares representan las distintas inclinaciones de los Mokole.", auspiciosMokoleSolares),
-                    shapechangerRule("Auspicios Estacionales", "Los auspicios estacionales representan otro sistema de clasificación de los Mokole.", auspiciosMokoleEstacionales)
+                    shapechangerRule("Auspicios Solares", "Los auspicios solares representan las distintas inclinaciones de los Mokole.", auspiceSunGurahl),
+                    shapechangerRule("Auspicios Estacionales", "Los auspicios estacionales representan otro sistema de clasificación de los Mokole.", auspiceSeasonMokole)
                 ]
             },
             {
@@ -7773,7 +7775,7 @@
                     rage,
                     gnosis,
                     shapechangerRule("Renombre", "Los Nagah poseen sus propias categorías de Renombre.", renownNagah),
-                    shapechangerRule("Auspicios", "Los Nagah poseen cuatro auspicios.", auspiciosNagah)
+                    shapechangerRule("Auspicios", "Los Nagah poseen cuatro auspicios.", auspiceNagah)
                 ]
             },
             {
@@ -7801,7 +7803,7 @@
                     rage,
                     gnosis,
                     shapechangerRule("Renombre", "Los Rokea poseen sus propias categorías de Renombre.", renownRokea),
-                    shapechangerRule("Auspicios", "Los Rokea poseen tres auspicios.", auspiciosRokea)
+                    shapechangerRule("Auspicios", "Los Rokea poseen tres auspicios.", auspiceRokea)
                 ]
             }
         ];
@@ -8014,7 +8016,8 @@
                 data: [
                     rage,
                     gnosis,
-                    hengeyokaiRules("Renombre", "Los Kitsune poseen sus propias categorías de Renombre.", renownKitsune)
+                    hengeyokaiRule("Renombre", "Los Kitsune poseen sus propias categorías de Renombre.", renownKitsune),
+                    hengeyokaiRule("Auspicios", "Los Kitsune poseen sus propias categorías de Auspicios.", caminosKitsune),
                 ]
             },
         ]
@@ -8028,7 +8031,7 @@
             // Conjunto de reglas y sistemas propios o vinculados.
             // Puede referenciar elementos como Fuerza de Voluntad,
             // habilidades y otros sistemas aplicables.
-            rules: [hengeyokaiRules],
+            rules: hengeyokaiRules,
             // Descripcion extensa del sistema, sus mecanicas, filosofia de juego
             // y particularidades, destinada a una lectura mas profunda.
             description: "",
