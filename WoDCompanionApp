@@ -4659,6 +4659,14 @@
         // --- RITUALES TAUMATÚRGICOS ---
         // --- RITUALES DE SANGRE ---
         
+        // --- SECTAS ---
+        const sects = [
+            { id: "camarilla", name: "Camarilla", source: ["vampire"] },
+            { id: "sabbat", name: "Sabbat", source: ["vampire"] },
+            { id: "anarch", name: "Anarquista", source: ["vampire"] },
+            { id: "independent", name: "Independiente", source: ["vampire"] }
+        ];
+        
         // --- CLANES ---
         // --- ASSAMITE ---
         const clanAssamite = {
@@ -9597,7 +9605,7 @@
             container.dataset.value = value;
         }
 
-        function updateSpecializations(stat, rank) {function updateSpecializations(stat, rank) {
+        function updateSpecializations(stat, rank) {
             const group = stat.closest("[data-stat-group]");
             const groupType = group?.dataset.statGroup || "";
 
