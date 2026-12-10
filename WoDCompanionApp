@@ -1692,7 +1692,7 @@
 
         // --- DB ATRIBUTES ---
         const strength = {
-            id: "attribute_strength", category: "physical", name: "Fueza", description: "La Fuerza representa el poder físico bruto de un personaje. Determina cuánto peso puede levantar, cuánto puede empujar y con qué fuerza puede golpear a otro personaje u objeto. Se suma a la reserva de dados de daño cuando golpea a un oponente en combate cuerpo a cuerpo. También se utiliza para romper, levantar o cargar objetos, así como para determinar la distancia que puede saltar.",
+            id: "attribute_strength", category: "physical", name: "Fuerza", description: "La Fuerza representa el poder físico bruto de un personaje. Determina cuánto peso puede levantar, cuánto puede empujar y con qué fuerza puede golpear a otro personaje u objeto. Se suma a la reserva de dados de daño cuando golpea a un oponente en combate cuerpo a cuerpo. También se utiliza para romper, levantar o cargar objetos, así como para determinar la distancia que puede saltar.",
             first: "Malo: Podés levantar unos 20 kg.",
             second: "Promedio: Podés levantar cerca de 50 kg.",
             third: "Bueno: Podés levantar algo más de 100 kg.",
@@ -7802,7 +7802,7 @@
         tabGroups.forEach(function(group) {
             const tabButtons = group.querySelectorAll(":scope > .tab-button");
             const pageSection = group.closest(".page");
-            const panels = pageSection.querySelectorAll(".tab-panel");
+            const panels = pageSection.querySelectorAll(":scope > .tab-panel");
 
             tabButtons.forEach(function(button) {
                 button.addEventListener("click", function() {
@@ -7904,86 +7904,211 @@
         );
 
         // --- ATRIBUTOS ---
-        const attributeRecords = [
-            strength, dexterity, stamina,
-            charisma, manipulation, appearance,
-            perception, intelligence, wits
-        ];
+        const attributeRecords = [ strength, dexterity, stamina, charisma, manipulation, appearance, perception, intelligence, wits ];
 
         renderInfoCards(
-            "systemAttributes",
-            "Atributos",
-            "Los atributos representan las capacidades innatas del personaje.",
+            "systemAttributes", "Atributos", "Los atributos representan las capacidades innatas del personaje.",
             attributeRecords.map(item => ({
-                title: item.id,
+                title: item.name,
                 description: item.description
             }))
         );
 
         // --- HABILIDADES ---
         const abilityRecords = [
-            alert, athletics, streetwise, empathy, dodge,
-            expression, intimidation, leadership, brawl, subterfuge,
-            agenciar, goodFortune, search, diplomacy, style,
-            grace, imitation, instruction, interrogation, intrigue,
-            intuition, throwing, masquerade, begging, haggling,
-            ventriloquism, hobby, melee, firearms, drive,
-            etiquette, performance, crafts, security, stealth,
-            survival, animalKen, acrobatics, camouflage, hunting,
-            fireDance, demolitions, disguise, riding, flirting,
-            herbalism, lipReading, meditation, piloting, archery,
-            sleightOfHand, professional, academicism, science, finance,
-            computer, investigation, law, linguistics, medicine,
-            occultism, politics, bureaucracy, blackHandKnowledge,
-            clanKnowledge, underworldKnowledge, cryptography,
-            camarillaCulture, sewerCulture, sabbatCulture,
-            localCulture, research, economics, enigmas, history,
-            computerHacking, psychology, citySecrets, expertKnowledge
+            alert, athletics, streetwise, empathy, dodge, expression, intimidation, leadership, brawl, subterfuge, agenciar, goodFortune, search, diplomacy, style, grace, imitation, instruction, interrogation, intrigue,
+            intuition, throwing, masquerade, begging, haggling, ventriloquism, hobby, melee, firearms, drive, etiquette, performance, crafts, security, stealth, survival, animalKen, acrobatics, camouflage, hunting,
+            fireDance, demolitions, disguise, riding, flirting, herbalism, lipReading, meditation, piloting, archery, sleightOfHand, professional, academicism, science, finance, computer, investigation, law, linguistics,
+            medicine, occultism, politics, bureaucracy, blackHandKnowledge, clanKnowledge, underworldKnowledge, cryptography, camarillaCulture, sewerCulture, sabbatCulture, localCulture, research, economics, enigmas,
+            history, computerHacking, psychology, citySecrets, expertKnowledge
         ];
 
-        renderInfoCards(
-            "systemAbilities",
-            "Habilidades",
-            "Las habilidades representan los conocimientos, talentos y técnicas aprendidos por el personaje.",
-            abilityRecords.map(item => ({
-                title: `${item.category} · ${item.id}`,
-                description: item.description
-            }))
+        const abilityContainer = document.getElementById("systemAbilities");
+
+        abilityContainer.innerHTML = `
+            <div class="info-panel">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                    <h2 style="margin:0;">Habilidades</h2>
+                    <button class="tab-button" id="abilityPriorityToggle" type="button">
+                        Principales
+                    </button>
+                </div>
+                <p>Las habilidades representan los conocimientos, talentos y técnicas aprendidos por el personaje.</p>
+
+                <div class="tabs" id="abilityCategorySelector">
+                    <button class="tab-button active" data-category="all">Todas</button>
+                    <button class="tab-button" data-category="Talento">Talentos</button>
+                    <button class="tab-button" data-category="Tecnica">Técnicas</button>
+                    <button class="tab-button" data-category="Conocimiento">Conocimientos</button>
+                </div>
+
+                <div class="rule-list" id="abilityResults"></div>
+            </div>
+        `;
+
+        let selectedAbilityCategory = "all";
+        let selectedAbilityPriority = "primary";
+
+        function renderAbilityResults() {
+            const results = document.getElementById("abilityResults");
+
+            const filteredAbilities = abilityRecords.filter(item => {
+                const categoryMatch =
+                    selectedAbilityCategory === "all" ||
+                    item.category === selectedAbilityCategory;
+
+                const priorityMatch =
+                    selectedAbilityPriority === "all" ||
+                    item.type === selectedAbilityPriority;
+
+                return categoryMatch && priorityMatch;
+            });
+
+            results.innerHTML = filteredAbilities.map(item => `
+                <div class="rule-item">
+                    <strong>${item.name}</strong>
+                    <span style="display:block;">${item.description || ""}</span>
+
+                    <div style="margin-top:10px;">
+                        <span style="display:block;">● Nivel 1: ${item.first || ""}</span>
+                        <span style="display:block;">●● Nivel 2: ${item.second || ""}</span>
+                        <span style="display:block;">●●● Nivel 3: ${item.third || ""}</span>
+                        <span style="display:block;">●●●● Nivel 4: ${item.fourth || ""}</span>
+                        <span style="display:block;">●●●●● Nivel 5: ${item.fifth || ""}</span>
+                    </div>
+
+                    <div style="margin-top:10px;">
+                        <strong>Comúnmente poseído por</strong>
+                        <span style="display:block;">${(item.commonlyPossessedBy || []).join(", ")}</span>
+                    </div>
+
+                    <div style="margin-top:10px;">
+                        <strong>Especializaciones</strong>
+                        <span style="display:block;">${(item.specialties || []).join(", ")}</span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        const abilityPriorityToggle = document.getElementById("abilityPriorityToggle");
+
+        abilityPriorityToggle.addEventListener("click", function() {
+            selectedAbilityPriority =
+                selectedAbilityPriority === "primary" ? "secondary" : "primary";
+
+            abilityPriorityToggle.textContent =
+                selectedAbilityPriority === "primary" ? "Principales" : "Secundarias";
+
+            renderAbilityResults();
+        });
+
+        document.querySelectorAll("#abilityCategorySelector .tab-button")
+            .forEach(button => {
+                button.addEventListener("click", function() {
+                    selectedAbilityCategory = button.dataset.category;
+
+                    document.querySelectorAll("#abilityCategorySelector .tab-button")
+                        .forEach(item => item.classList.remove("active"));
+
+                    button.classList.add("active");
+                    renderAbilityResults();
+                });
+            });
+
+        document.querySelectorAll("#abilityPrioritySelector .tab-button")
+            .forEach(button => {
+                button.addEventListener("click", function() {
+                    selectedAbilityPriority = button.dataset.priority;
+
+                    document.querySelectorAll("#abilityPrioritySelector .tab-button")
+                        .forEach(item => item.classList.remove("active"));
+
+                    button.classList.add("active");
+                    renderAbilityResults();
+                });
+            });
+
+        renderAbilityResults();
+
+        // --- COMBATE: INICIATIVA ---
+        function renderCombatList(containerId, items, showSystem = false) {
+            const container = document.getElementById(containerId);
+
+            container.innerHTML = `
+                <div class="rule-list">
+                    ${items.map(item => `
+                        <div class="rule-item">
+                            <strong>${item.order ? item.order + ". " : ""}${item.name}</strong>
+                            <span>
+                                ${item.description || ""}
+                                ${showSystem && item.system
+                                    ? " " + item.system.join(" ")
+                                    : ""}
+                            </span>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+        }
+
+        // --- EXPLICACIÓN DE INICIATIVA ---
+        const initiativeRule = combatSystem.concepts.find(
+            item => item.id === "initiative"
         );
 
-        // --- COMBATE ---
-        const combatItems = [
-            ...combatSystem.concepts.map(item => ({
-                title: item.name,
-                description: `${item.description} ${(item.system || []).join(" ")}`
-            })),
-            ...combatSystem.sequence.map(item => ({
-                title: `${item.order}. ${item.name}`,
-                description: item.description
-            })),
-            ...combatSystem.actionTypes.map(item => ({
-                title: item.name,
-                description: item.description
-            })),
-            ...combatSystem.attackTypes.map(item => ({
-                title: item.name,
-                description: item.description
-            })),
-            ...combatSystem.defensiveActions.map(item => ({
-                title: item.name,
-                description: item.description
-            })),
-            ...Object.entries(combatSystem.timing).map(([key, value]) => ({
-                title: key,
-                description: value
-            }))
-        ];
+        document.getElementById("combatInitiativeDescription").innerHTML = `
+            <div class="eyebrow">Sistema de combate</div>
+            <h2>${initiativeRule.name}</h2>
+            <p>${initiativeRule.description}</p>
+            ${(initiativeRule.system || []).map(item => `<p>${item}</p>`).join("")}
+        `;
 
-        renderInfoCards(
-            "systemCombat",
-            combatSystem.name,
-            combatSystem.description,
-            combatItems
+        // --- SECUENCIA ---
+        renderCombatList(
+            "combatSequence",
+            combatSystem.sequence
+        );
+
+        // --- TIEMPO Y DURACIÓN ---
+        const timingLabels = {
+            turn: "Turno", round: "Ronda", initiative: "Iniciativa", duration: "Duración", effects: "Efectos", reactions: "Reacciones", declarations: "Declaraciones"
+        };
+
+        const timingItems = Object.entries(combatSystem.timing).map(
+            ([key, value]) => ({
+                name: timingLabels[key] || key,
+                description: value
+            })
+        );
+
+        renderCombatList(
+            "combatTiming",
+            timingItems
+        );
+
+        // --- CONCEPTOS ---
+        renderCombatList(
+            "combatConcepts",
+            combatSystem.concepts,
+            true
+        );
+
+        // --- TIPOS DE ACCIONES ---
+        renderCombatList(
+            "combatActionTypes",
+            combatSystem.actionTypes
+        );
+
+        // --- TIPOS DE ATAQUE ---
+        renderCombatList(
+            "combatAttackTypes",
+            combatSystem.attackTypes
+        );
+
+        // --- ACCIONES DEFENSIVAS ---
+        renderCombatList(
+            "combatDefensiveActions",
+            combatSystem.defensiveActions
         );
 
         // --- SALUD ---
