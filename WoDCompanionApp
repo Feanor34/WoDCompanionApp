@@ -1155,6 +1155,447 @@
                 gap: 6px;
             }
         }
+
+        /* FICHA DE PERSONAJE */
+        #characterSheet {
+            gap: 25px;
+        }
+
+        .sheet-page {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 28px;
+            color: #242424;
+            background: #f8f7f1;
+            border: 1px solid #b8b8b0;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .sheet-header {
+            margin-bottom: 20px;
+        }
+
+        .sheet-logo {
+            text-align: center;
+            font-size: 31px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .sheet-line {
+            margin-top: 3px;
+            padding-bottom: 12px;
+            text-align: center;
+            border-bottom: 3px double #222;
+            font-size: 13px;
+            letter-spacing: 4px;
+        }
+
+        .sheet-identity {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .sheet-page label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+            margin: 5px 0;
+            font-size: 12px;
+        }
+
+        .sheet-page input:not([type="checkbox"]):not([type="number"]),
+        .sheet-page textarea {
+            width: 100%;
+            min-width: 0;
+            padding: 3px 4px;
+            color: #222;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid #777;
+            border-radius: 0;
+            font: 12px Georgia, "Times New Roman", serif;
+        }
+
+        .sheet-page input:focus,
+        .sheet-page textarea:focus {
+            outline: 1px solid #888;
+        }
+
+        .sheet-section {
+            margin-top: 18px;
+            padding-top: 9px;
+            border-top: 2px solid #222;
+        }
+
+        .sheet-section > h2 {
+            margin: -20px auto 14px;
+            width: fit-content;
+            padding: 0 12px;
+            color: #222;
+            background: #f8f7f1;
+            text-align: center;
+            font-size: 23px;
+            font-variant: small-caps;
+        }
+
+        .sheet-section h3 {
+            margin: 8px 0;
+            color: #222;
+            text-align: center;
+            font-size: 15px;
+            font-variant: small-caps;
+        }
+
+        .sheet-columns {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .sheet-columns > div {
+            min-width: 0;
+        }
+
+        .sheet-stat-row {
+            display: grid;
+            grid-template-columns: minmax(75px, 1fr) auto;
+            align-items: center;
+            gap: 5px;
+            min-height: 23px;
+            font-size: 11px;
+        }
+
+        .sheet-stat-name {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .sheet-dots {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+        }
+
+        .sheet-dot {
+            width: 11px;
+            height: 11px;
+            padding: 0;
+            border: 1px solid #222;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .sheet-dot.active {
+            background: #222;
+        }
+
+        .sheet-advantages {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .sheet-advantages > div {
+            min-width: 0;
+        }
+
+        .sheet-list-row {
+            display: flex;
+            align-items: center;
+            min-height: 23px;
+            gap: 5px;
+        }
+
+        .sheet-list-row input {
+            flex: 1;
+            width: 100%;
+        }
+
+        .sheet-list-row .sheet-dots {
+            flex-shrink: 0;
+        }
+
+        .sheet-dot-track {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 0;
+        }
+
+        .sheet-extra {
+            justify-content: space-between;
+        }
+
+        .sheet-extra input[type="number"] {
+            width: 45px;
+            border: 0;
+            border-bottom: 1px solid #777;
+            background: transparent;
+            color: #222;
+        }
+
+        .sheet-bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .sheet-bottom-grid input[type="number"] {
+            width: 100%;
+            padding: 6px;
+            color: #222;
+            background: transparent;
+            border: 0;
+            border-bottom: 1px solid #777;
+        }
+
+        .health-track {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2px;
+        }
+
+        .health-track label {
+            display: grid;
+            grid-template-columns: 1fr 25px 18px;
+            align-items: center;
+            margin: 0;
+        }
+
+        .health-track input {
+            width: 14px;
+            height: 14px;
+            justify-self: center;
+        }
+
+        .health-track span {
+            text-align: center;
+        }
+
+        .sheet-description-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 20px;
+        }
+
+        .sheet-description-grid textarea {
+            min-height: 250px;
+            resize: vertical;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0,
+                transparent 22px,
+                #aaa 23px
+            );
+            border: 0;
+        }
+
+        .sheet-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .sheet-table {
+            margin: 8px 0 16px;
+            border: 1px solid #333;
+        }
+
+        .sheet-table-head,
+        .sheet-table-row {
+            display: grid;
+            grid-template-columns: 2fr .6fr .8fr .9fr 1.5fr;
+            gap: 4px;
+            align-items: center;
+            padding: 5px;
+            border-bottom: 1px solid #aaa;
+            font-size: 10px;
+        }
+
+        [data-table="rangedWeapons"] .sheet-table-head,
+        [data-table="rangedWeapons"] .sheet-table-row {
+            grid-template-columns: 2fr .6fr .8fr .7fr .7fr 1fr;
+        }
+
+        [data-table="armor"] .sheet-table-head,
+        [data-table="armor"] .sheet-table-row {
+            grid-template-columns: 1.5fr .7fr .7fr .8fr 1.5fr .7fr;
+        }
+
+        .sheet-table-head {
+            color: #fff;
+            background: #222;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .sheet-table-row input {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .sheet-notes {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .sheet-actions {
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .sheet-page {
+                padding: 14px;
+            }
+
+            .sheet-columns,
+            .sheet-advantages {
+                grid-template-columns: 1fr;
+            }
+
+            .sheet-identity,
+            .sheet-description-grid,
+            .sheet-bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sheet-table {
+                overflow-x: auto;
+            }
+
+            .sheet-table-head,
+            .sheet-table-row {
+                min-width: 540px;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+
+            body {
+                background: #fff !important;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            #characterSheet,
+            #characterSheet * {
+                visibility: visible;
+            }
+
+            #characterSheet {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                gap: 0;
+            }
+
+            .sheet-page {
+                width: 100%;
+                max-width: none;
+                min-height: 280mm;
+                margin: 0;
+                padding: 5mm;
+                border: 0;
+                background: #fff;
+                break-after: page;
+                page-break-after: always;
+            }
+
+            .sheet-page:last-child {
+                break-after: auto;
+                page-break-after: auto;
+            }
+
+            .sheet-actions,
+            .sidebar,
+            .topbar {
+                display: none !important;
+            }
+
+            .sheet-page input,
+            .sheet-page textarea {
+                color: #000 !important;
+                print-color-adjust: exact;
+            }
+
+            .sheet-dot.active {
+                background: #000 !important;
+                print-color-adjust: exact;
+            }
+
+            .sheet-section {
+                break-inside: avoid;
+            }
+        }
+        /* ESPECIALIZACIONES */
+        .sheet-specializations {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 2px 0 5px 8px;
+        }
+
+        .sheet-specializations input {
+            width: 110px;
+            font-size: 10px !important;
+        }
+
+        /* FUERZA DE VOLUNTAD */
+        .willpower-sheet {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .willpower-sheet .sheet-dot-track {
+            justify-content: center;
+        }
+
+        .willpower-temporary {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            padding: 5px 0;
+        }
+
+        .willpower-square {
+            width: 11px;
+            height: 11px;
+            border: 1px solid #222;
+        }
+
+        .willpower-labels {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            font-size: 10px;
+        }
+
+        /* IDIOMAS SIN PUNTUACIÓN */
+        [data-list="languages"] .sheet-list-row {
+            min-height: 25px;
+        }
+
+        [data-list="languages"] .sheet-list-row input {
+            width: 100%;
+        }
         </style>
     </head>
     <body>
@@ -1391,12 +1832,268 @@
                 <section class="page" id="page-creator">
                     <div class="eyebrow">Herramienta de creación</div>
                     <h1>Creador de personajes</h1>
-                    <p class="subtitle">Construí personajes para las distintas líneas de juego mediante un proceso guiado y adaptado a sus reglas.</p>
-                    <div class="placeholder">
-                        <div class="symbol">♙</div>
-                        <h2>Tu próxima historia comienza acá</h2>
-                        <p>En esta sección estará el creador de personajes. Cada línea tendrá sus propios pasos, opciones, validaciones y hoja final.</p>
+                    <div class="character-sheet" id="characterSheet">
+
+                        <!-- PÁGINA 1 -->
+                        <article class="sheet-page">
+                            <header class="sheet-header">
+                                <div class="sheet-logo">Mundo de Tinieblas</div>
+                                <div class="sheet-line">HOJA DE PERSONAJE</div>
+                                <div class="sheet-identity">
+                                    <div>
+                                        <label>Nombre <input data-field="identity.name"></label>
+                                        <label>Jugador <input data-field="identity.player"></label>
+                                        <label>Crónica <input data-field="identity.chronicle"></label>
+                                    </div>
+                                    <div>
+                                        <label>Naturaleza
+                                            <select data-field="identity.nature">
+                                                <option value="">Seleccionar...</option>
+                                            </select>
+                                        </label>
+                                        <label>Conducta
+                                            <select data-field="identity.demeanor">
+                                                <option value="">Seleccionar...</option>
+                                            </select>
+                                        </label>
+                                        <label>Concepto <input data-field="identity.concept"></label>
+                                    </div>
+                                </div>
+                            </header>
+                            <section class="sheet-section">
+                                <h2>Atributos</h2>
+                                <div class="sheet-columns" id="sheetAttributes">
+                                    <div>
+                                        <h3>Físicos</h3>
+                                        <div data-stat-group="attributes.physical">
+                                            <div data-stat="strength" data-label="Fuerza"></div>
+                                            <div data-stat="dexterity" data-label="Destreza"></div>
+                                            <div data-stat="stamina" data-label="Resistencia"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h3>Sociales</h3>
+                                        <div data-stat-group="attributes.social">
+                                            <div data-stat="charisma" data-label="Carisma"></div>
+                                            <div data-stat="manipulation" data-label="Manipulación"></div>
+                                            <div data-stat="appearance" data-label="Apariencia"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h3>Mentales</h3>
+                                        <div data-stat-group="attributes.mental">
+                                            <div data-stat="perception" data-label="Percepción"></div>
+                                            <div data-stat="intelligence" data-label="Inteligencia"></div>
+                                            <div data-stat="wits" data-label="Astucia"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="sheet-section">
+                                <h2>Habilidades</h2>
+                                <div class="sheet-columns">
+                                    <div>
+                                        <h3>Talentos</h3>
+                                        <div data-stat-group="abilities.talents">
+                                            <div data-stat="alert" data-label="Alerta"></div>
+                                            <div data-stat="athletics" data-label="Atletismo"></div>
+                                            <div data-stat="streetwise" data-label="Callejeo"></div>
+                                            <div data-stat="awareness" data-label="Consciencia"></div>
+                                            <div data-stat="empathy" data-label="Empatía"></div>
+                                            <div data-stat="expression" data-label="Expresión"></div>
+                                            <div data-stat="intimidation" data-label="Intimidación"></div>
+                                            <div data-stat="intuition" data-label="Intuición"></div>
+                                            <div data-stat="leadership" data-label="Liderazgo"></div>
+                                            <div data-stat="brawl" data-label="Pelea"></div>
+                                            <div data-stat="subterfuge" data-label="Subterfugio"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <h3>Técnicas</h3>
+                                        <div data-stat-group="abilities.skills">
+                                            <div data-stat="melee" data-label="Armas C.C."></div>
+                                            <div data-stat="firearms" data-label="Armas de Fuego"></div>
+                                            <div data-stat="drive" data-label="Conducir"></div>
+                                            <div data-stat="etiquette" data-label="Etiqueta"></div>
+                                            <div data-stat="larceny" data-label="Hurto"></div>
+                                            <div data-stat="performance" data-label="Interpretación"></div>
+                                            <div data-stat="crafts" data-label="Pericias"></div>
+                                            <div data-stat="security" data-label="Seguridad"></div>
+                                            <div data-stat="stealth" data-label="Sigilo"></div>
+                                            <div data-stat="survival" data-label="Supervivencia"></div>
+                                            <div data-stat="animalKen" data-label="Trato con Animales"></div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <h3>Conocimientos</h3>
+                                        <div data-stat-group="abilities.knowledge">
+                                            <div data-stat="academics" data-label="Academicismo"></div>
+                                            <div data-stat="science" data-label="Ciencias"></div>
+                                            <div data-stat="finance" data-label="Finanzas"></div>
+                                            <div data-stat="technology" data-label="Informática"></div>
+                                            <div data-stat="investigation" data-label="Investigación"></div>
+                                            <div data-stat="law" data-label="Leyes"></div>
+                                            <div data-stat="medicine" data-label="Medicina"></div>
+                                            <div data-stat="occult" data-label="Ocultismo"></div>
+                                            <div data-stat="politics" data-label="Política"></div>
+                                            <div data-stat="technology2" data-label="Tecnología"></div>
+                                            <div data-stat="religion" data-label="Religión"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="sheet-section">
+                                <h2>Ventajas</h2>
+                                <div class="sheet-advantages">
+                                    <div>
+                                        <h3>Trasfondos</h3>
+                                        <div data-list="backgrounds" data-limit="10"></div>
+                                    </div>
+
+                                    <div>
+                                        <h3>Fuerza de Voluntad</h3>
+                                        <div class="willpower-sheet">
+                                            <div class="sheet-dot-track" data-track="willpower" data-max="10"></div>
+                                            <div class="willpower-temporary" data-temporary="willpower"></div>
+                                            <div class="willpower-labels">
+                                                <span>Permanente</span>
+                                                <span>Temporal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <h3>Virtudes</h3>
+                                        <div data-stat-group="virtues">
+                                            <div data-stat="conscience" data-label="Conciencia"></div>
+                                            <div data-stat="selfControl" data-label="Autocontrol"></div>
+                                            <div data-stat="courage" data-label="Coraje"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="sheet-bottom-grid">
+                                    <div>
+                                        <h3>Experiencia</h3>
+                                        <input type="number" min="0" data-field="resources.experience">
+                                    </div>
+                                    <div>
+                                        <h3>Salud</h3>
+                                        <div class="health-track">
+                                            <label>Corpulento <input type="checkbox" data-health="0"></label>
+                                            <label>Magullado <input type="checkbox" data-health="1"></label>
+                                            <label>Lastimado <span>-1</span><input type="checkbox" data-health="2"></label>
+                                            <label>Lesionado <span>-1</span><input type="checkbox" data-health="3"></label>
+                                            <label>Herido <span>-2</span><input type="checkbox" data-health="4"></label>
+                                            <label>Malherido <span>-2</span><input type="checkbox" data-health="5"></label>
+                                            <label>Tullido <span>-5</span><input type="checkbox" data-health="6"></label>
+                                            <label>Incapacitado <input type="checkbox" data-health="7"></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </article>
+
+                        <!-- PÁGINA 2 -->
+                        <article class="sheet-page">
+
+                            <header class="sheet-header">
+                                <div class="sheet-logo">Mundo de Tinieblas</div>
+                                <div class="sheet-line">HOJA DE PERSONAJE</div>
+                            </header>
+
+                            <section class="sheet-section">
+                                <div class="sheet-columns">
+                                    <div>
+                                        <h2>Idiomas</h2>
+                                        <div data-list="languages" data-limit="11"></div>
+                                    </div>
+                                    <div>
+                                        <h2>Méritos</h2>
+                                        <div data-list="merits" data-limit="11"></div>
+                                    </div>
+                                    <div>
+                                        <h2>Defectos</h2>
+                                        <div data-list="flaws" data-limit="11"></div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="sheet-section">
+                                <h2>Descripción</h2>
+                                <div class="sheet-description-grid">
+                                    <div>
+                                        <label>Fecha de nacimiento <input data-field="description.birthDate"></label>
+                                        <label>Edad <input data-field="description.age"></label>
+                                        <label>Pelo <input data-field="description.hair"></label>
+                                        <label>Ojos <input data-field="description.eyes"></label>
+                                        <label>Raza <input data-field="description.race"></label>
+                                        <label>Nacionalidad <input data-field="description.nationality"></label>
+                                        <label>Estatura <input data-field="description.height"></label>
+                                        <label>Peso <input data-field="description.weight"></label>
+                                        <label>Sexo <input data-field="description.sex"></label>
+                                        <label>Lugar de trabajo <input data-field="description.workplace"></label>
+                                        <label>Horario <input data-field="description.schedule"></label>
+                                    </div>
+                                    <textarea data-field="description.notes"></textarea>
+                                </div>
+                            </section>
+
+                            <section class="sheet-section">
+                                <h2>Pertenencias</h2>
+                                <h3>Propiedades</h3>
+                                <div data-list="possessions.properties" data-limit="12"></div>
+
+                                <h3>Equipo transportado</h3>
+                                <div data-list="possessions.equipment" data-limit="8"></div>
+                            </section>
+
+                            <section class="sheet-section">
+                                <h2>Armas y protección</h2>
+
+                                <h3>Armas cuerpo a cuerpo</h3>
+                                <div class="sheet-table" data-table="meleeWeapons">
+                                    <div class="sheet-table-head">
+                                        <span>Arma</span><span>Dif.</span><span>Daño</span>
+                                        <span>Fue. mín.</span><span>Notas</span>
+                                    </div>
+                                </div>
+
+                                <h3>Armas a distancia</h3>
+                                <div class="sheet-table" data-table="rangedWeapons">
+                                    <div class="sheet-table-head">
+                                        <span>Arma</span><span>Dif.</span><span>Daño</span>
+                                        <span>Cad.</span><span>Car.</span><span>Alcance</span>
+                                    </div>
+                                </div>
+
+                                <h3>Armadura y escudo</h3>
+                                <div class="sheet-table" data-table="armor">
+                                    <div class="sheet-table-head">
+                                        <span>Protección</span><span>Prot.</span>
+                                        <span>Mov.</span><span>Fue. mín.</span>
+                                        <span>Escudo</span><span>Prot.</span>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section class="sheet-section">
+                                <h2>Notas</h2>
+                                <textarea class="sheet-notes" data-field="notes"></textarea>
+                            </section>
+                        </article>
                     </div>
+
+                    <div class="action-buttons sheet-actions">
+                        <button class="action-button primary" id="saveCharacterSheet">Guardar objeto</button>
+                        <button class="action-button" id="printCharacterSheet">Imprimir ficha</button>
+                    </div>
+
+                    <pre id="characterObjectPreview" class="hidden"></pre>
                 </section>
 
                 <!-- SIDE PANEL: NPC -->
@@ -8794,6 +9491,370 @@
             hengeyokai: { attributes: [7, 5, 3], abilities: [13, 9, 5], backgrounds: 5, willpower: { type: "system" }, virtues: null, freebies: 15 },
             ghoul: { attributes: [6, 4, 3], abilities: [11, 7, 4], backgrounds: 5, willpower: { type: "virtue", value: "courage" }, virtues: { base: 1, points: 7, max: 5 }, freebies: 21 }
         };
+
+        // --- FICHA DE PERSONAJE ---
+        (function () {
+            const sheet = document.getElementById("characterSheet");
+            if (!sheet) return;
+            const statNames = { strength: "Fuerza", dexterity: "Destreza", stamina: "Resistencia", charisma: "Carisma", manipulation: "Manipulación", appearance: "Apariencia", perception: "Percepción", intelligence: "Inteligencia", wits: "Astucia" };
+
+            // --- GENERAR PUNTUACIONES ---
+            function createDots(container, max = 5, value = 0) {
+            container.innerHTML = "";
+            const dots = document.createElement("div");
+            dots.className = "sheet-dots";
+            for (let i = 1; i <= max; i++) {
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "sheet-dot";
+                dot.classList.toggle("active", i <= value);
+                dot.dataset.value = i;
+                dot.setAttribute("aria-label", `Puntuación ${i}`);
+                dot.addEventListener("click", function () {
+                    const current = Number(container.dataset.value || 0);
+                    const next = current === i ? i - 1 : i;
+                    container.dataset.value = next;
+                    dots.querySelectorAll(".sheet-dot").forEach(function (item) {
+                        item.classList.toggle(
+                            "active",
+                            Number(item.dataset.value) <= next
+                        );
+                    });
+
+                    if (container.closest("[data-stat]")) {
+                        updateSpecializations(container.closest("[data-stat]"), next);
+                    }
+                    updateCharacterObject();
+                });
+                dots.appendChild(dot);
+            }
+            container.appendChild(dots);
+            container.dataset.value = value;
+        }
+        function updateSpecializations(stat, rank) {
+            let container = stat.querySelector(".sheet-specializations");
+            if (rank < 4) {
+                if (container) container.remove();
+                return;
+            }
+            if (!container) {
+                container = document.createElement("div");
+                container.className = "sheet-specializations";
+                stat.appendChild(container);
+            }
+            const count = rank >= 5 ? 2 : 1;
+            const existing = Array.from(container.querySelectorAll("input"))
+                .map(input => input.value);
+            container.innerHTML = "";
+
+            for (let i = 0; i < count; i++) {
+                const input = document.createElement("input");
+                input.type = "text";
+                input.placeholder = `Especialización ${i + 1}`;
+                input.setAttribute("list", "specializationOptions");
+                input.value = existing[i] || "";
+                input.dataset.specialization = i;
+
+                input.addEventListener("input", updateCharacterObject);
+                container.appendChild(input);
+            }
+        }
+            
+            const specializationList = document.createElement("datalist");
+            specializationList.id = "specializationOptions";
+            document.body.appendChild(specializationList);
+
+            // --- ATRIBUTOS, HABILIDADES Y VIRTUDES ---
+            sheet.querySelectorAll("[data-stat]").forEach(function (element) {
+                const id = element.dataset.stat;
+                const label = element.dataset.label || statNames[id] || id;
+
+                element.className = "sheet-stat-row";
+
+                const name = document.createElement("span");
+                name.className = "sheet-stat-name";
+                name.textContent = label;
+
+                const dots = document.createElement("div");
+                createDots(dots);
+
+                element.append(name, dots);
+                element.dataset.value = "0";
+            });
+
+            // --- FUERZA DE VOLUNTAD ---
+            sheet.querySelectorAll("[data-track]").forEach(function (element) {
+                createDots(
+                    element,
+                    Number(element.dataset.max || 10)
+                );
+            });
+
+            // --- LISTAS ---
+            function createList(element) {
+                const limit = Number(element.dataset.limit || 10);
+                const type = element.dataset.list;
+
+                element.className = "sheet-list";
+
+                for (let i = 0; i < limit; i++) {
+                    const row = document.createElement("div");
+                    row.className = "sheet-list-row";
+
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.dataset.listItem = type;
+                    input.dataset.index = i;
+
+                    row.appendChild(input);
+
+                    if (type === "backgrounds") {
+                        const dots = document.createElement("div");
+                        createDots(dots);
+                        dots.dataset.listDots = type;
+                        dots.dataset.index = i;
+                        row.appendChild(dots);
+                    }
+
+                    element.appendChild(row);
+                }
+            }
+
+            const temporaryWillpower = sheet.querySelector(
+                '[data-temporary="willpower"]'
+            );
+
+            if (temporaryWillpower) {
+                for (let i = 0; i < 10; i++) {
+                    const square = document.createElement("span");
+                    square.className = "willpower-square";
+                    temporaryWillpower.appendChild(square);
+                }
+            }
+
+            sheet.querySelectorAll("[data-list]").forEach(createList);
+
+            // --- TABLAS DE ARMAS Y PROTECCIÓN ---
+            function createTable(element) {
+                const type = element.dataset.table;
+                const columns = element.querySelector(".sheet-table-head")
+                    .children.length;
+
+                for (let i = 0; i < 5; i++) {
+                    const row = document.createElement("div");
+                    row.className = "sheet-table-row";
+
+                    for (let j = 0; j < columns; j++) {
+                        const input = document.createElement("input");
+                        input.type = "text";
+                        input.dataset.table = type;
+                        input.dataset.row = i;
+                        input.dataset.column = j;
+
+                        row.appendChild(input);
+                    }
+
+                    element.appendChild(row);
+                }
+            }
+
+            sheet.querySelectorAll("[data-table]").forEach(createTable);
+
+            // --- OBJETO FINAL ---
+            function setPath(object, path, value) {
+                const parts = path.split(".");
+                let current = object;
+
+                parts.forEach(function (part, index) {
+                    if (index === parts.length - 1) {
+                        current[part] = value;
+                    } else {
+                        current[part] = current[part] || {};
+                        current = current[part];
+                    }
+                });
+            }
+
+            function getStatGroups() {
+                const result = {};
+
+                sheet.querySelectorAll("[data-stat-group]").forEach(function (group) {
+                    const path = group.dataset.statGroup;
+                    const values = {};
+
+                    group.querySelectorAll("[data-stat]").forEach(function (stat) {
+                        const dots = stat.querySelector(".sheet-dots");
+                        const rank = Number(dots.dataset.value || 0);
+
+                        values[stat.dataset.stat] = {
+                            name: stat.dataset.label,
+                            value: rank,
+                            specializations: Array.from(
+                                stat.querySelectorAll("[data-specialization]")
+                            ).map(input => input.value.trim()).filter(Boolean)
+                        };
+                    });
+
+                    setPath(result, path, values);
+                });
+
+                return result;
+            }
+
+            function getLists() {
+                const result = {};
+
+                sheet.querySelectorAll("[data-list]").forEach(function (list) {
+                    const path = list.dataset.list;
+                    const values = [];
+
+                    list.querySelectorAll(".sheet-list-row").forEach(function (row) {
+                        const input = row.querySelector("[data-list-item]");
+                        const dots = row.querySelector("[data-list-dots]");
+                        const name = input.value.trim();
+
+                        if (name) {
+                            values.push(
+                                dots
+                                    ? { name: name, value: Number(dots.dataset.value || 0) }
+                                    : name
+                            );
+                        }
+                    });
+
+                    setPath(result, path, values);
+                });
+
+                return result;
+            }
+
+            function getTables() {
+                const result = {};
+
+                sheet.querySelectorAll("[data-table]").forEach(function (table) {
+                    const type = table.dataset.table;
+
+                    if (!result[type]) result[type] = [];
+
+                    table.querySelectorAll(".sheet-table-row").forEach(function (row) {
+                        const values = Array.from(row.querySelectorAll("input"))
+                            .map(input => input.value.trim());
+
+                        if (values.some(Boolean)) {
+                            result[type].push(values);
+                        }
+                    });
+                });
+
+                return result;
+            }
+
+            function updateCharacterObject() {
+                const character = {
+                    id: crypto.randomUUID(),
+                    gameLine: "",
+                    identity: {},
+                    attributes: {},
+                    abilities: {},
+                    backgrounds: [],
+                    virtues: {},
+                    resources: {},
+                    health: [],
+                    languages: [],
+                    merits: [],
+                    flaws: [],
+                    description: {},
+                    possessions: {},
+                    equipment: {},
+                    notes: ""
+                };
+
+                // Identidad y descripción
+                sheet.querySelectorAll("[data-field]").forEach(function (input) {
+                    setPath(character, input.dataset.field, input.value);
+                });
+
+                // Atributos, habilidades y virtudes
+                const stats = getStatGroups();
+
+                character.attributes = stats.attributes || {};
+                character.abilities = stats.abilities || {};
+                character.virtues = stats.virtues || {};
+
+                // Trasfondos, idiomas, méritos, defectos y pertenencias
+                const lists = getLists();
+
+                character.backgrounds = lists.backgrounds || [];
+                character.languages = lists.languages || [];
+                character.merits = lists.merits || [];
+                character.flaws = lists.flaws || [];
+
+                character.possessions = {
+                    properties: lists["possessions.properties"] || [],
+                    equipment: lists["possessions.equipment"] || []
+                };
+
+                // Puntuaciones temporales y permanentes
+                sheet.querySelectorAll("[data-track]").forEach(function (track) {
+                    character.resources[track.dataset.track] =
+                        Number(track.dataset.value || 0);
+                });
+
+                // Salud
+                character.health = Array.from(
+                    sheet.querySelectorAll("[data-health]")
+                ).map(function (input) {
+                    return {
+                        level: Number(input.dataset.health),
+                        marked: input.checked
+                    };
+                });
+
+                // Armas y armaduras
+                const tables = getTables();
+
+                character.equipment = {
+                    ...character.equipment,
+                    ...tables
+                };
+
+                // Objeto disponible para impresión, exportación o almacenamiento.
+                window.characterSheetData = character;
+
+                const preview = document.getElementById("characterObjectPreview");
+
+                if (preview) {
+                    preview.textContent = JSON.stringify(character, null, 4);
+                }
+
+                return character;
+            }
+
+            // --- ACTUALIZACIÓN AUTOMÁTICA ---
+            sheet.addEventListener("input", updateCharacterObject);
+            sheet.addEventListener("change", updateCharacterObject);
+
+            // --- GUARDAR OBJETO ---
+            document.getElementById("saveCharacterSheet")
+                .addEventListener("click", function () {
+                    const character = updateCharacterObject();
+
+                    console.log("Personaje creado:", character);
+
+                    const preview = document.getElementById("characterObjectPreview");
+                    preview.classList.remove("hidden");
+                });
+
+            // --- IMPRIMIR ---
+            document.getElementById("printCharacterSheet")
+                .addEventListener("click", function () {
+                    updateCharacterObject();
+                    window.print();
+                });
+
+            updateCharacterObject();
+
+        })();
 
     </script>
     </body>
