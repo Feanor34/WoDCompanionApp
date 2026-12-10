@@ -1192,6 +1192,56 @@
             letter-spacing: 4px;
         }
 
+        .sheet-line-selector {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #b8b8b0;
+            background: #f8f7f1;
+            color: #242424;
+        }
+
+        .sheet-line-selector h2 {
+            margin: 0 0 12px;
+        }
+
+        #characterGameLines {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 7px;
+        }
+
+        .sheet-line-option {
+            padding: 8px;
+            border: 1px solid #777;
+            background: transparent;
+            color: #242424;
+            cursor: pointer;
+        }
+
+        .sheet-line-option.active {
+            background: #d8ddcf;
+            border-color: #333;
+            font-weight: bold;
+        }
+
+        .sheet-specializations {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 3px 0 5px 8px;
+        }
+
+        .sheet-specializations input {
+            width: 110px;
+            font-size: 10px;
+        }
+
+        @media (max-width: 650px) {
+            #characterGameLines {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
         .sheet-identity {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -1832,6 +1882,10 @@
                 <section class="page" id="page-creator">
                     <div class="eyebrow">Herramienta de creación</div>
                     <h1>Creador de personajes</h1>
+                    <div class="sheet-line-selector">
+                        <h2>Línea de juego</h2>
+                        <div id="characterGameLines"></div>
+                    </div>
                     <div class="character-sheet" id="characterSheet">
 
                         <!-- PÁGINA 1 -->
@@ -3896,65 +3950,14 @@
 
         // --- SALUD ---
         const health = [
-        {
-            id: "health_0", name: "Salud", rank: 0, source: [ "core" ],
-            description: "El sistema de Salud representa la capacidad del personaje para soportar heridas físicas. Cada nivel de daño ocupa una casilla de la reserva de Salud. A medida que se acumulan heridas, el personaje sufre penalizadores que reducen su capacidad para realizar acciones.",
-            system: [
-            "Los penalizadores por heridas reducen directamente la pileta de dados del personaje en las acciones afectadas. Si una acción tiene una penalización de -2, se tiran dos dados menos.",
-            "Bashing: daño contundente, normalmente causado por golpes, caídas y traumatismos. Se marca con /.",
-            "Lethal: daño letal, causado por armas y heridas capaces de provocar lesiones graves. Se marca con X.",
-            "Aggravated: daño agravado, causado por fuentes especialmente destructivas, como fuego, luz solar y determinados efectos sobrenaturales. Se marca con *."
-            ]
-        },
-        {
-            id: "health_1", name: "Magullado", rank: 1, source: [ "core" ], penalty: 0,
-            description: "El personaje está magullado, pero no sufre impedimentos importantes.",
-            system: [
-            "Penalizador: 0 dados. Puede realizar acciones normalmente."
-            ]
-        },
-        {
-            id: "health_2", name: "Lastimado", rank: 2, source: [ "core" ], penalty: -1,
-            description: "El personaje presenta heridas leves que comienzan a afectar su rendimiento.",
-            system: [
-            "Penalizador: -1 dado. Puede realizar todas las acciones, pero sus esfuerzos físicos comienzan a verse afectados."
-            ]
-        },
-        {
-            id: "health_3", name: "Lesionado", rank: 3, source: [ "core" ], penalty: -1,
-            description: "El personaje tiene heridas moderadas que dificultan sus movimientos.",
-            system: [
-            "Penalizador: -1 dado. Puede realizar todas las acciones, aunque los movimientos exigentes y las actividades físicas resultan más difíciles."
-            ]
-        },
-        {
-            id: "health_4", name: "Herido", rank: 4, source: [ "core" ], penalty: -2,
-            description: "El personaje está considerablemente herido y sus capacidades físicas se ven afectadas.",
-            system: [
-            "Penalizador: -2 dados. Puede actuar, pero tiene dificultades para correr, luchar y realizar esfuerzos físicos intensos."
-            ]
-        },
-        {
-            id: "health_5", name: "Malherido", rank: 5, source: [ "core" ], penalty: -2,
-            description: "El personaje ha sufrido heridas graves que dificultan notablemente cualquier esfuerzo físico.",
-            system: [
-            "Penalizador: -2 dados. Puede realizar acciones, pero tiene dificultades importantes para desplazarse y combatir."
-            ]
-        },
-        {
-            id: "health_6", name: "Tullido", rank: 6, source: [ "core" ], penalty: -5,
-            description: "El personaje está gravemente incapacitado por sus heridas y apenas puede actuar con normalidad.",
-            system: [
-            "Penalizador: -5 dados. Solo puede realizar acciones que no requieran esfuerzo físico significativo. El movimiento está severamente limitado."
-            ]
-        },
-        {
-            id: "health_7", name: "Incapacitado", rank: 7, source: [ "core" ], penalty: null,
-            description: "El personaje ha quedado incapacitado y no puede realizar acciones físicas. En el caso de un vampiro, esto no significa necesariamente que esté muerto.",
-            system: [
-            "Penalizador: no puede realizar acciones físicas ni desplazarse por sus propios medios. Permanece inmóvil e indefenso."
-            ]
-        }
+            { id: "health_0", name: "Salud", rank: 0, source: [ "core" ], description: "El sistema de Salud representa la capacidad del personaje para soportar heridas físicas. Cada nivel de daño ocupa una casilla de la reserva de Salud. A medida que se acumulan heridas, el personaje sufre penalizadores que reducen su capacidad para realizar acciones.", system: [ "Los penalizadores por heridas reducen directamente la pileta de dados del personaje en las acciones afectadas. Si una acción tiene una penalización de -2, se tiran dos dados menos.", "Bashing: daño contundente, normalmente causado por golpes, caídas y traumatismos. Se marca con /.", "Lethal: daño letal, causado por armas y heridas capaces de provocar lesiones graves. Se marca con X.", "Aggravated: daño agravado, causado por fuentes especialmente destructivas, como fuego, luz solar y determinados efectos sobrenaturales. Se marca con *." ] },
+            { id: "health_1", name: "Magullado", rank: 1, source: [ "core" ], penalty: 0, description: "El personaje está magullado, pero no sufre impedimentos importantes.", system: [ "Penalizador: 0 dados. Puede realizar acciones normalmente." ] },
+            { id: "health_2", name: "Lastimado", rank: 2, source: [ "core" ], penalty: -1, description: "El personaje presenta heridas leves que comienzan a afectar su rendimiento.", system: [ "Penalizador: -1 dado. Puede realizar todas las acciones, pero sus esfuerzos físicos comienzan a verse afectados." ] },
+            { id: "health_3", name: "Lesionado", rank: 3, source: [ "core" ], penalty: -1, description: "El personaje tiene heridas moderadas que dificultan sus movimientos.", system: [ "Penalizador: -1 dado. Puede realizar todas las acciones, aunque los movimientos exigentes y las actividades físicas resultan más difíciles." ] },
+            { id: "health_4", name: "Herido", rank: 4, source: [ "core" ], penalty: -2, description: "El personaje está considerablemente herido y sus capacidades físicas se ven afectadas.", system: [ "Penalizador: -2 dados. Puede actuar, pero tiene dificultades para correr, luchar y realizar esfuerzos físicos intensos." ] },
+            { id: "health_5", name: "Malherido", rank: 5, source: [ "core" ], penalty: -2, description: "El personaje ha sufrido heridas graves que dificultan notablemente cualquier esfuerzo físico.", system: [ "Penalizador: -2 dados. Puede realizar acciones, pero tiene dificultades importantes para desplazarse y combatir." ] },
+            { id: "health_6", name: "Tullido", rank: 6, source: [ "core" ], penalty: -5, description: "El personaje está gravemente incapacitado por sus heridas y apenas puede actuar con normalidad.", system: [ "Penalizador: -5 dados. Solo puede realizar acciones que no requieran esfuerzo físico significativo. El movimiento está severamente limitado." ] },
+            { id: "health_7", name: "Incapacitado", rank: 7, source: [ "core" ], penalty: null, description: "El personaje ha quedado incapacitado y no puede realizar acciones físicas. En el caso de un vampiro, esto no significa necesariamente que esté muerto.", system: [ "Penalizador: no puede realizar acciones físicas ni desplazarse por sus propios medios. Permanece inmóvil e indefenso." ] }
         ];
 
         // --- EXPERIENCIA --- una entrada debe tener id, source[linea a la que aplica en estos momentos son: "core", "demon", "ghoul", "gurahl", "hengeyokai", "hunter", "kinfolk", "kitsune", "mage", "mokole", "mortals", "mummy", "nagah", "nuwisha", "ratkin", "revenant", "rokea", "vampire", "werewolf", "wraith" ], name, description y system{objeto de coste: coste}
@@ -4286,94 +4289,94 @@
         // --- VAMPIRO ---
         // --- PUNTOS DE SANGRE ---
         const bloodPool = [
-        {
-            id: "blood_pool_0", name: "Pileta de Sangre", rank: 0, source: [ "vampire" ], description: "La Reserva de Sangre representa la cantidad de vitae que un vampiro conserva en su organismo. Cada punto de sangre representa aproximadamente una décima parte de la sangre de un humano adulto. La generación determina la cantidad máxima de puntos que puede almacenar y cuántos puede gastar durante un turno.",             system: [             "La reserva actual de sangre nunca puede superar el máximo permitido por la generación.",
-            "Blood Pool Max: cantidad máxima de puntos de sangre que puede almacenar el personaje.",
-            "Blood Points/Turn: cantidad máxima de puntos de sangre que puede gastar durante un turno.",
-            "Un vampiro pierde 1 punto de sangre cada noche al despertar.",
-            "Cuando la reserva llega a 0, el vampiro siente un hambre extrema y puede entrar en frenesí."
-            ]
-        },
-        {
-            id: "blood_pool_1", name: "Treceava Generación", rank: 1, source: [ "vampire" ], generation: 13, maxBloodPoints: 10, bloodPointsPerTurn: 1,
-            description: "Los vampiros de decimotercera generación poseen una reserva de sangre relativamente limitada.",
-            system: [
-            "Reserva máxima: 10 puntos de sangre.",
-            "Gasto máximo: 1 punto de sangre por turno."
-            ]
-        },
-        {
-            id: "blood_pool_2", name: "Decimosegunda Generación", rank: 2, source: [ "vampire" ], generation: 12, maxBloodPoints: 11, bloodPointsPerTurn: 1,
-            description: "Los vampiros de duodécima generación poseen una reserva ligeramente superior.",
-            system: [
-            "Reserva máxima: 11 puntos de sangre.",
-            "Gasto máximo: 1 punto de sangre por turno."
-            ]
-        },
-        {
-            id: "blood_pool_3", name: "Undecima Generación", rank: 3, source: [ "vampire" ], generation: 11, maxBloodPoints: 12, bloodPointsPerTurn: 1,
-            description: "Los vampiros de undécima generación poseen una reserva mayor que sus descendientes.",
-            system: [
-            "Reserva máxima: 12 puntos de sangre.",
-            "Gasto máximo: 1 punto de sangre por turno."
-            ]
-        },
-        {
-            id: "blood_pool_4", name: "Decima Generación", rank: 4, source: [ "vampire" ], generation: 10, maxBloodPoints: 13, bloodPointsPerTurn: 1,
-            description: "Los vampiros de décima generación poseen una reserva de sangre más concentrada.",
-            system: [
-            "Reserva máxima: 13 puntos de sangre.",
-            "Gasto máximo: 1 punto de sangre por turno."
-            ]
-        },
-        {
-            id: "blood_pool_5", name: "Novena Generación", rank: 5, source: [ "vampire" ], generation: 9, maxBloodPoints: 14, bloodPointsPerTurn: 2,
-            description: "Los vampiros de novena generación pueden almacenar más sangre y gastar una mayor cantidad en un mismo turno.",
-            system: [
-            "Reserva máxima: 14 puntos de sangre.",
-            "Gasto máximo: 2 puntos de sangre por turno."
-            ]
-        },
-        {
-            id: "blood_pool_6", name: "Octava Generación", rank: 6, source: [ "vampire" ], generation: 8, maxBloodPoints: 15, bloodPointsPerTurn: 3,
-            description: "Los vampiros de octava generación poseen una reserva considerable y pueden gastar varios puntos de sangre en un mismo turno.",
-            system: [
-            "Reserva máxima: 15 puntos de sangre.",
-            "Gasto máximo: 3 puntos de sangre por turno."
-            ]
-        },
-        {
-            id: "blood_pool_7", name: "Septima Generación", rank: 7, source: [ "vampire" ], generation: 7, maxBloodPoints: 20, bloodPointsPerTurn: 4,
-            description: "Los vampiros de séptima generación poseen una sangre mucho más potente y una reserva considerablemente mayor.",
-            system: [
-            "Reserva máxima: 20 puntos de sangre.",
-            "Gasto máximo: 4 puntos de sangre por turno."
-            ]
-        },
-        {
-            id: "blood_pool_8", name: "Sexta Generación", rank: 8, source: [ "vampire" ], generation: 6, maxBloodPoints: 30, bloodPointsPerTurn: 6,
-            description: "Los vampiros de sexta generación son antiguos y poseen una sangre muy concentrada.",
-            system: [
-            "Reserva máxima: 30 puntos de sangre.",
-            "Gasto máximo: 6 puntos de sangre por turno."
-            ]
-        },
-        {
-            id: "blood_pool_9", name: "Quinta Generación", rank: 9, source: [ "vampire" ], generation: 5, maxBloodPoints: 40, bloodPointsPerTurn: 8,
-            description: "Los vampiros de quinta generación poseen una sangre extremadamente poderosa, propia de los antiguos.",
-            system: [
-            "Reserva máxima: 40 puntos de sangre.",
-            "Gasto máximo: 8 puntos de sangre por turno."
-            ]
-        },
-        {
-            id: "blood_pool_10", name: "Cuarta Generación", rank: 10, source: [ "vampire" ], generation: 4, maxBloodPoints: 50, bloodPointsPerTurn: 10,
-            description: "Los vampiros de cuarta generación poseen una sangre extraordinariamente concentrada y una reserva enorme.",
-            system: [
-            "Reserva máxima: 50 puntos de sangre.",
-            "Gasto máximo: 10 puntos de sangre por turno."
-            ]
-        }
+            {
+                id: "blood_pool_0", name: "Pileta de Sangre", rank: 0, source: [ "vampire" ], description: "La Reserva de Sangre representa la cantidad de vitae que un vampiro conserva en su organismo. Cada punto de sangre representa aproximadamente una décima parte de la sangre de un humano adulto. La generación determina la cantidad máxima de puntos que puede almacenar y cuántos puede gastar durante un turno.",             system: [             "La reserva actual de sangre nunca puede superar el máximo permitido por la generación.",
+                "Blood Pool Max: cantidad máxima de puntos de sangre que puede almacenar el personaje.",
+                "Blood Points/Turn: cantidad máxima de puntos de sangre que puede gastar durante un turno.",
+                "Un vampiro pierde 1 punto de sangre cada noche al despertar.",
+                "Cuando la reserva llega a 0, el vampiro siente un hambre extrema y puede entrar en frenesí."
+                ]
+            },
+            {
+                id: "blood_pool_1", name: "Treceava Generación", rank: 1, source: [ "vampire" ], generation: 13, maxBloodPoints: 10, bloodPointsPerTurn: 1,
+                description: "Los vampiros de decimotercera generación poseen una reserva de sangre relativamente limitada.",
+                system: [
+                "Reserva máxima: 10 puntos de sangre.",
+                "Gasto máximo: 1 punto de sangre por turno."
+                ]
+            },
+            {
+                id: "blood_pool_2", name: "Decimosegunda Generación", rank: 2, source: [ "vampire" ], generation: 12, maxBloodPoints: 11, bloodPointsPerTurn: 1,
+                description: "Los vampiros de duodécima generación poseen una reserva ligeramente superior.",
+                system: [
+                "Reserva máxima: 11 puntos de sangre.",
+                "Gasto máximo: 1 punto de sangre por turno."
+                ]
+            },
+            {
+                id: "blood_pool_3", name: "Undecima Generación", rank: 3, source: [ "vampire" ], generation: 11, maxBloodPoints: 12, bloodPointsPerTurn: 1,
+                description: "Los vampiros de undécima generación poseen una reserva mayor que sus descendientes.",
+                system: [
+                "Reserva máxima: 12 puntos de sangre.",
+                "Gasto máximo: 1 punto de sangre por turno."
+                ]
+            },
+            {
+                id: "blood_pool_4", name: "Decima Generación", rank: 4, source: [ "vampire" ], generation: 10, maxBloodPoints: 13, bloodPointsPerTurn: 1,
+                description: "Los vampiros de décima generación poseen una reserva de sangre más concentrada.",
+                system: [
+                "Reserva máxima: 13 puntos de sangre.",
+                "Gasto máximo: 1 punto de sangre por turno."
+                ]
+            },
+            {
+                id: "blood_pool_5", name: "Novena Generación", rank: 5, source: [ "vampire" ], generation: 9, maxBloodPoints: 14, bloodPointsPerTurn: 2,
+                description: "Los vampiros de novena generación pueden almacenar más sangre y gastar una mayor cantidad en un mismo turno.",
+                system: [
+                "Reserva máxima: 14 puntos de sangre.",
+                "Gasto máximo: 2 puntos de sangre por turno."
+                ]
+            },
+            {
+                id: "blood_pool_6", name: "Octava Generación", rank: 6, source: [ "vampire" ], generation: 8, maxBloodPoints: 15, bloodPointsPerTurn: 3,
+                description: "Los vampiros de octava generación poseen una reserva considerable y pueden gastar varios puntos de sangre en un mismo turno.",
+                system: [
+                "Reserva máxima: 15 puntos de sangre.",
+                "Gasto máximo: 3 puntos de sangre por turno."
+                ]
+            },
+            {
+                id: "blood_pool_7", name: "Septima Generación", rank: 7, source: [ "vampire" ], generation: 7, maxBloodPoints: 20, bloodPointsPerTurn: 4,
+                description: "Los vampiros de séptima generación poseen una sangre mucho más potente y una reserva considerablemente mayor.",
+                system: [
+                "Reserva máxima: 20 puntos de sangre.",
+                "Gasto máximo: 4 puntos de sangre por turno."
+                ]
+            },
+            {
+                id: "blood_pool_8", name: "Sexta Generación", rank: 8, source: [ "vampire" ], generation: 6, maxBloodPoints: 30, bloodPointsPerTurn: 6,
+                description: "Los vampiros de sexta generación son antiguos y poseen una sangre muy concentrada.",
+                system: [
+                "Reserva máxima: 30 puntos de sangre.",
+                "Gasto máximo: 6 puntos de sangre por turno."
+                ]
+            },
+            {
+                id: "blood_pool_9", name: "Quinta Generación", rank: 9, source: [ "vampire" ], generation: 5, maxBloodPoints: 40, bloodPointsPerTurn: 8,
+                description: "Los vampiros de quinta generación poseen una sangre extremadamente poderosa, propia de los antiguos.",
+                system: [
+                "Reserva máxima: 40 puntos de sangre.",
+                "Gasto máximo: 8 puntos de sangre por turno."
+                ]
+            },
+            {
+                id: "blood_pool_10", name: "Cuarta Generación", rank: 10, source: [ "vampire" ], generation: 4, maxBloodPoints: 50, bloodPointsPerTurn: 10,
+                description: "Los vampiros de cuarta generación poseen una sangre extraordinariamente concentrada y una reserva enorme.",
+                system: [
+                "Reserva máxima: 50 puntos de sangre.",
+                "Gasto máximo: 10 puntos de sangre por turno."
+                ]
+            }
         ];
         
         // --- DISCIPLINAS ---
@@ -4381,6 +4384,7 @@
             id: "disciplines", name: "Disciplinas",
             description: "Las Disciplinas son capacidades sobrenaturales propias de los vampiros, manifestaciones del poder de la sangre que les permiten realizar hazañas imposibles para los mortales. Cada Disciplina representa un ámbito distinto de poder, como dominar la mente, percibir lo sobrenatural, controlar a las bestias, manipular las sombras o desarrollar capacidades físicas extraordinarias. Se adquieren y perfeccionan mediante la experiencia y el gasto de puntos de experiencia. Cada Disciplina posee distintos niveles de poder, y cada nivel otorga nuevas facultades o mejora las ya existentes. Su disponibilidad y facilidad de aprendizaje dependen del clan, la generación y las circunstancias del personaje."
         };
+
         // --- ANIMALISMO ---
         const disciplineAnimalism = {
             id: "disciplineAnimalism", name: "Animalismo", source: ["vampire", "core"],
@@ -4658,348 +4662,348 @@
         // --- CLANES ---
         // --- ASSAMITE ---
         const clanAssamite = {
-        id: "clan_assamite", name: "Assamita", source: [ "vampire" ], organization: "Independent",
-        description: "Clan de asesinos, jueces y estudiosos de la sangre. Sus miembros siguen las enseñanzas de Haqim y buscan juzgar a los demás vampiros según sus actos.",
-        disciplines: [ "Celerity", "Obfuscate", "Quietus" ],
-        weakness: "Su sangre está sometida a una maldición que dificulta el consumo de vitae de otros vampiros y les impide obtener fácilmente el poder mediante la diablerie.",
-        howItsSeen: {
-            assamite: "Se consideran jueces de los demás vampiros y herederos de las enseñanzas de Haqim.",
-            brujah: "Los consideran impulsivos, aunque algunos respetan su espíritu combativo.",
-            gangrel: "Los respetan por su independencia y su conexión con la Bestia.",
-            giovanni: "Los consideran mercaderes de la muerte que comercian con fuerzas que deberían respetarse.",
-            lasombra: "Los ven como rivales peligrosos, aunque reconocen su capacidad para ejercer el poder.",
-            malkavian: "Los consideran impredecibles y difíciles de juzgar.",
-            nosferatu: "Respetan su discreción y su habilidad para obtener información.",
-            ravnos: "Los consideran poco confiables y demasiado inclinados al engaño.",
-            followers_of_set: "Los consideran corruptores que utilizan la fe para manipular a otros.",
-            toreador: "Los ven como criaturas superficiales, distraídas por placeres efímeros.",
-            tremere: "Desconfían de su magia y de su ambición por controlar los secretos de la sangre.",
-            tzimisce: "Los consideran monstruosos y peligrosamente alejados de cualquier disciplina moral.",
-            ventrue: "Los ven como gobernantes arrogantes que confunden autoridad con legitimidad."
-        }
+            id: "clan_assamite", name: "Assamita", source: [ "vampire" ], organization: "Independent",
+            description: "Clan de asesinos, jueces y estudiosos de la sangre. Sus miembros siguen las enseñanzas de Haqim y buscan juzgar a los demás vampiros según sus actos.",
+            disciplines: [ "Celerity", "Obfuscate", "Quietus" ],
+            weakness: "Su sangre está sometida a una maldición que dificulta el consumo de vitae de otros vampiros y les impide obtener fácilmente el poder mediante la diablerie.",
+            howItsSeen: {
+                assamite: "Se consideran jueces de los demás vampiros y herederos de las enseñanzas de Haqim.",
+                brujah: "Los consideran impulsivos, aunque algunos respetan su espíritu combativo.",
+                gangrel: "Los respetan por su independencia y su conexión con la Bestia.",
+                giovanni: "Los consideran mercaderes de la muerte que comercian con fuerzas que deberían respetarse.",
+                lasombra: "Los ven como rivales peligrosos, aunque reconocen su capacidad para ejercer el poder.",
+                malkavian: "Los consideran impredecibles y difíciles de juzgar.",
+                nosferatu: "Respetan su discreción y su habilidad para obtener información.",
+                ravnos: "Los consideran poco confiables y demasiado inclinados al engaño.",
+                followers_of_set: "Los consideran corruptores que utilizan la fe para manipular a otros.",
+                toreador: "Los ven como criaturas superficiales, distraídas por placeres efímeros.",
+                tremere: "Desconfían de su magia y de su ambición por controlar los secretos de la sangre.",
+                tzimisce: "Los consideran monstruosos y peligrosamente alejados de cualquier disciplina moral.",
+                ventrue: "Los ven como gobernantes arrogantes que confunden autoridad con legitimidad."
+            }
         };
 
         // --- BRUJAH ---
         const clanBrujah = {
-        id: "clan_brujah", name: "Brujah", source: [ "vampire" ], organization: "Camarilla",
-        description: "Clan de rebeldes, revolucionarios, idealistas y filósofos. Sus miembros suelen defender causas, desafiar las jerarquías y luchar contra las estructuras de poder.",
-        disciplines: [ "Celerity", "Potence", "Presence" ],
-        weakness: "La dificultad para resistir el frenesí aumenta en 2.",
-        howItsSeen: {
-            assamite: "Los consideran apasionados pero indisciplinados, incapaces de controlar sus impulsos.",
-            brujah: "Se consideran herederos de una tradición de rebeldía, filosofía y resistencia.",
-            gangrel: "Los respetan por su independencia, aunque los consideran demasiado involucrados en asuntos sociales.",
-            giovanni: "Los ven como oportunistas que comercian con la muerte y el sufrimiento.",
-            lasombra: "Los consideran idealistas débiles que no comprenden la verdadera naturaleza del poder.",
-            malkavian: "Los consideran extraños e impredecibles, aunque algunos reconocen su capacidad para cuestionar la realidad.",
-            nosferatu: "Los respetan por su franqueza, aunque desconfían de su tendencia a provocar conflictos.",
-            ravnos: "Los consideran embaucadores que evitan comprometerse con causas verdaderas.",
-            followers_of_set: "Los ven como manipuladores que disfrazan sus intereses de liberación.",
-            toreador: "Los consideran temperamentales, aunque admiran su pasión y compromiso.",
-            tremere: "Los consideran peligrosos, impulsivos y poco dispuestos a respetar la autoridad.",
-            tzimisce: "Los ven como criaturas caóticas que confunden la rebelión con la libertad.",
-            ventrue: "Los consideran agitadores peligrosos que amenazan el orden y la estabilidad."
-        }
+            id: "clan_brujah", name: "Brujah", source: [ "vampire" ], organization: "Camarilla",
+            description: "Clan de rebeldes, revolucionarios, idealistas y filósofos. Sus miembros suelen defender causas, desafiar las jerarquías y luchar contra las estructuras de poder.",
+            disciplines: [ "Celerity", "Potence", "Presence" ],
+            weakness: "La dificultad para resistir el frenesí aumenta en 2.",
+            howItsSeen: {
+                assamite: "Los consideran apasionados pero indisciplinados, incapaces de controlar sus impulsos.",
+                brujah: "Se consideran herederos de una tradición de rebeldía, filosofía y resistencia.",
+                gangrel: "Los respetan por su independencia, aunque los consideran demasiado involucrados en asuntos sociales.",
+                giovanni: "Los ven como oportunistas que comercian con la muerte y el sufrimiento.",
+                lasombra: "Los consideran idealistas débiles que no comprenden la verdadera naturaleza del poder.",
+                malkavian: "Los consideran extraños e impredecibles, aunque algunos reconocen su capacidad para cuestionar la realidad.",
+                nosferatu: "Los respetan por su franqueza, aunque desconfían de su tendencia a provocar conflictos.",
+                ravnos: "Los consideran embaucadores que evitan comprometerse con causas verdaderas.",
+                followers_of_set: "Los ven como manipuladores que disfrazan sus intereses de liberación.",
+                toreador: "Los consideran temperamentales, aunque admiran su pasión y compromiso.",
+                tremere: "Los consideran peligrosos, impulsivos y poco dispuestos a respetar la autoridad.",
+                tzimisce: "Los ven como criaturas caóticas que confunden la rebelión con la libertad.",
+                ventrue: "Los consideran agitadores peligrosos que amenazan el orden y la estabilidad."
+            }
         };
 
         // --- GANGREL ---
         const clanGangrel = {
-        id: "clan_gangrel", name: "Gangrel", source: [ "vampire" ], organization: "Camarilla",
-        description: "Clan de vampiros salvajes, independientes y cercanos a sus instintos animales. Muchos prefieren los territorios apartados y la supervivencia antes que las intrigas de la sociedad vampírica.",
-        disciplines: [ "Animalism", "Fortitude", "Protean" ],
-        weakness: "Cada vez que un Gangrel entra en frenesí, manifiesta un rasgo animal permanente. Por cada cinco rasgos acumulados, pierde un punto de un Atributo Social.",
-        howItsSeen: {
-            assamite: "Los consideran supervivientes respetables, aunque demasiado dominados por sus instintos.",
-            brujah: "Los respetan por su fortaleza, pero los consideran poco interesados en cambiar el mundo.",
-            gangrel: "Se consideran supervivientes que valoran la libertad, la fuerza y la adaptación.",
-            giovanni: "Los ven como salvajes poco civilizados y difíciles de negociar.",
-            lasombra: "Los consideran útiles como combatientes, pero demasiado independientes para servirles.",
-            malkavian: "Los consideran criaturas primitivas, aunque algunos perciben en ellos una sabiduría instintiva.",
-            nosferatu: "Comparten cierto respeto por la supervivencia y la capacidad de adaptarse a entornos hostiles.",
-            ravnos: "Los consideran compañeros de viaje, aunque desconfían de sus impulsos.",
-            followers_of_set: "Los ven como criaturas primitivas que podrían ser conducidas hacia la corrupción.",
-            toreador: "Los consideran toscos y poco refinados, aunque algunos admiran su conexión con la naturaleza.",
-            tremere: "Los consideran difíciles de estudiar, controlar y utilizar.",
-            tzimisce: "Los ven como criaturas primitivas, aunque reconocen su dominio sobre la transformación física.",
-            ventrue: "Los consideran poco civilizados y difíciles de integrar en una estructura jerárquica."
-        }
+            id: "clan_gangrel", name: "Gangrel", source: [ "vampire" ], organization: "Camarilla",
+            description: "Clan de vampiros salvajes, independientes y cercanos a sus instintos animales. Muchos prefieren los territorios apartados y la supervivencia antes que las intrigas de la sociedad vampírica.",
+            disciplines: [ "Animalism", "Fortitude", "Protean" ],
+            weakness: "Cada vez que un Gangrel entra en frenesí, manifiesta un rasgo animal permanente. Por cada cinco rasgos acumulados, pierde un punto de un Atributo Social.",
+            howItsSeen: {
+                assamite: "Los consideran supervivientes respetables, aunque demasiado dominados por sus instintos.",
+                brujah: "Los respetan por su fortaleza, pero los consideran poco interesados en cambiar el mundo.",
+                gangrel: "Se consideran supervivientes que valoran la libertad, la fuerza y la adaptación.",
+                giovanni: "Los ven como salvajes poco civilizados y difíciles de negociar.",
+                lasombra: "Los consideran útiles como combatientes, pero demasiado independientes para servirles.",
+                malkavian: "Los consideran criaturas primitivas, aunque algunos perciben en ellos una sabiduría instintiva.",
+                nosferatu: "Comparten cierto respeto por la supervivencia y la capacidad de adaptarse a entornos hostiles.",
+                ravnos: "Los consideran compañeros de viaje, aunque desconfían de sus impulsos.",
+                followers_of_set: "Los ven como criaturas primitivas que podrían ser conducidas hacia la corrupción.",
+                toreador: "Los consideran toscos y poco refinados, aunque algunos admiran su conexión con la naturaleza.",
+                tremere: "Los consideran difíciles de estudiar, controlar y utilizar.",
+                tzimisce: "Los ven como criaturas primitivas, aunque reconocen su dominio sobre la transformación física.",
+                ventrue: "Los consideran poco civilizados y difíciles de integrar en una estructura jerárquica."
+            }
         };
 
         // --- GIOVANNI ---
         const clanGiovanni = {
-        id: "clan_giovanni", name: "Giovanni", source: [ "vampire" ], organization: "Independent",
-        description: "Clan de nigromantes, banqueros y miembros de una poderosa familia. Sus intereses giran alrededor de la riqueza, la influencia familiar y el dominio sobre los muertos.",
-        disciplines: [ "Dominate", "Necromancy", "Potence" ],
-        weakness: "Su mordisco causa un dolor extremo a sus víctimas. En lugar de producir el placer habitual de la alimentación vampírica, provoca una agonía intensa.",
-        howItsSeen: {
-            assamite: "Los consideran profanadores que utilizan a los muertos para obtener riqueza y poder.",
-            brujah: "Los ven como capitalistas despiadados que explotan a los vivos y a los muertos.",
-            gangrel: "Los consideran antinaturales y demasiado obsesionados con el control.",
-            giovanni: "Se consideran una familia poderosa cuyo legado y prosperidad están por encima de las demás preocupaciones.",
-            lasombra: "Los respetan como una familia influyente, aunque los consideran demasiado dependientes de sus negocios.",
-            malkavian: "Los consideran obsesionados con la muerte, la familia y los secretos del más allá.",
-            nosferatu: "Los ven como una fuente de información y recursos, pero también como negociadores peligrosos.",
-            ravnos: "Los consideran codiciosos y demasiado preocupados por acumular riquezas.",
-            followers_of_set: "Los consideran rivales en el dominio de los secretos de la muerte y la corrupción.",
-            toreador: "Los ven como vulgares y carentes de sensibilidad artística.",
-            tremere: "Los consideran rivales peligrosos en el estudio de las artes ocultas.",
-            tzimisce: "Los ven como nigromantes que profanan los misterios de la muerte.",
-            ventrue: "Los consideran una familia de poderosos financieros, aunque desconfían de su independencia."
-        }
+            id: "clan_giovanni", name: "Giovanni", source: [ "vampire" ], organization: "Independent",
+            description: "Clan de nigromantes, banqueros y miembros de una poderosa familia. Sus intereses giran alrededor de la riqueza, la influencia familiar y el dominio sobre los muertos.",
+            disciplines: [ "Dominate", "Necromancy", "Potence" ],
+            weakness: "Su mordisco causa un dolor extremo a sus víctimas. En lugar de producir el placer habitual de la alimentación vampírica, provoca una agonía intensa.",
+            howItsSeen: {
+                assamite: "Los consideran profanadores que utilizan a los muertos para obtener riqueza y poder.",
+                brujah: "Los ven como capitalistas despiadados que explotan a los vivos y a los muertos.",
+                gangrel: "Los consideran antinaturales y demasiado obsesionados con el control.",
+                giovanni: "Se consideran una familia poderosa cuyo legado y prosperidad están por encima de las demás preocupaciones.",
+                lasombra: "Los respetan como una familia influyente, aunque los consideran demasiado dependientes de sus negocios.",
+                malkavian: "Los consideran obsesionados con la muerte, la familia y los secretos del más allá.",
+                nosferatu: "Los ven como una fuente de información y recursos, pero también como negociadores peligrosos.",
+                ravnos: "Los consideran codiciosos y demasiado preocupados por acumular riquezas.",
+                followers_of_set: "Los consideran rivales en el dominio de los secretos de la muerte y la corrupción.",
+                toreador: "Los ven como vulgares y carentes de sensibilidad artística.",
+                tremere: "Los consideran rivales peligrosos en el estudio de las artes ocultas.",
+                tzimisce: "Los ven como nigromantes que profanan los misterios de la muerte.",
+                ventrue: "Los consideran una familia de poderosos financieros, aunque desconfían de su independencia."
+            }
         };
 
         // --- LASOMBRA ---
         const clanLasombra = {
-        id: "clan_lasombra", name: "Lasombra", source: [ "vampire" ], organization: "Sabbat",
-        description: "Clan aristocrático y autoritario que considera que el poder pertenece a quienes tienen la voluntad y la capacidad de ejercerlo. Muchos de sus miembros ocupan posiciones de liderazgo dentro del Sabbat.",
-        disciplines: [ "Dominate", "Obtenebration", "Potence" ],
-        weakness: "Los Lasombra no proyectan reflejo en espejos ni aparecen correctamente en fotografías y grabaciones electrónicas. La tecnología de registro de imágenes suele distorsionar o no captar su presencia.",
-        howItsSeen: {
-            assamite: "Los consideran ambiciosos y arrogantes, aunque respetan su capacidad para imponer su voluntad.",
-            brujah: "Los ven como tiranos que justifican su crueldad mediante discursos sobre la fuerza.",
-            gangrel: "Los consideran depredadores políticos que prefieren dominar antes que sobrevivir por sus propios medios.",
-            giovanni: "Los ven como competidores por el poder y la influencia entre los vampiros.",
-            lasombra: "Se consideran líderes naturales, convencidos de que el poder debe pertenecer a los más capaces.",
-            malkavian: "Los consideran obsesionados con el control y ciegos ante sus propias contradicciones.",
-            nosferatu: "Los respetan como estrategas, pero desconfían de su tendencia a utilizar a los demás.",
-            ravnos: "Los consideran manipuladores y demasiado obsesionados con la jerarquía.",
-            followers_of_set: "Los ven como rivales en la manipulación y el control de los demás.",
-            toreador: "Los consideran brutales, autoritarios y carentes de sensibilidad.",
-            tremere: "Los consideran peligrosos rivales políticos y mágicos.",
-            tzimisce: "Los respetan como fundadores del Sabbat, aunque sus diferencias ideológicas pueden generar tensiones.",
-            ventrue: "Los consideran una amenaza directa a su autoridad y a sus ideales de gobierno."
-        }
+            id: "clan_lasombra", name: "Lasombra", source: [ "vampire" ], organization: "Sabbat",
+            description: "Clan aristocrático y autoritario que considera que el poder pertenece a quienes tienen la voluntad y la capacidad de ejercerlo. Muchos de sus miembros ocupan posiciones de liderazgo dentro del Sabbat.",
+            disciplines: [ "Dominate", "Obtenebration", "Potence" ],
+            weakness: "Los Lasombra no proyectan reflejo en espejos ni aparecen correctamente en fotografías y grabaciones electrónicas. La tecnología de registro de imágenes suele distorsionar o no captar su presencia.",
+            howItsSeen: {
+                assamite: "Los consideran ambiciosos y arrogantes, aunque respetan su capacidad para imponer su voluntad.",
+                brujah: "Los ven como tiranos que justifican su crueldad mediante discursos sobre la fuerza.",
+                gangrel: "Los consideran depredadores políticos que prefieren dominar antes que sobrevivir por sus propios medios.",
+                giovanni: "Los ven como competidores por el poder y la influencia entre los vampiros.",
+                lasombra: "Se consideran líderes naturales, convencidos de que el poder debe pertenecer a los más capaces.",
+                malkavian: "Los consideran obsesionados con el control y ciegos ante sus propias contradicciones.",
+                nosferatu: "Los respetan como estrategas, pero desconfían de su tendencia a utilizar a los demás.",
+                ravnos: "Los consideran manipuladores y demasiado obsesionados con la jerarquía.",
+                followers_of_set: "Los ven como rivales en la manipulación y el control de los demás.",
+                toreador: "Los consideran brutales, autoritarios y carentes de sensibilidad.",
+                tremere: "Los consideran peligrosos rivales políticos y mágicos.",
+                tzimisce: "Los respetan como fundadores del Sabbat, aunque sus diferencias ideológicas pueden generar tensiones.",
+                ventrue: "Los consideran una amenaza directa a su autoridad y a sus ideales de gobierno."
+            }
         };
 
         // --- MALKAVIAN ---
         const clanMalkavian = {
-        id: "clan_malkavian", name: "Malkavian", source: [ "vampire" ], organization: "Camarilla",
-        description: "Clan de profetas, visionarios y seres cuya percepción de la realidad está alterada por una locura sobrenatural. Sus miembros pueden revelar verdades que otros no consiguen percibir.",
-        disciplines: [ "Auspex", "Dementation", "Obfuscate" ],
-        weakness: "Todos los Malkavian sufren al menos un trastorno mental permanente. Este trastorno no puede eliminarse mediante medios convencionales.",
-        howItsSeen: {
-            assamite: "Los consideran impredecibles y peligrosos, pues sus palabras pueden contener verdades difíciles de interpretar.",
-            brujah: "Los consideran excéntricos, aunque algunos valoran su capacidad para cuestionar las convenciones.",
-            gangrel: "Los ven como criaturas extrañas, pero respetan sus instintos y percepciones.",
-            giovanni: "Los consideran perturbadores y poco confiables, especialmente cuando hablan de la muerte.",
-            lasombra: "Los consideran herramientas potencialmente útiles, aunque demasiado impredecibles para confiar en ellos.",
-            malkavian: "Se consideran parte de una conciencia colectiva que percibe aspectos de la realidad inaccesibles para otros.",
-            nosferatu: "Los consideran fuentes de información valiosas, aunque difíciles de interpretar.",
-            ravnos: "Los consideran compañeros de engaños y confusión, aunque nunca saben cuándo hablan en serio.",
-            followers_of_set: "Los consideran posibles profetas, pero también instrumentos difíciles de controlar.",
-            toreador: "Los consideran inquietantes y perturbadores, aunque algunos admiran su visión singular del mundo.",
-            tremere: "Los consideran sujetos de estudio peligrosos y difíciles de comprender.",
-            tzimisce: "Los consideran aberraciones mentales, aunque algunos sienten curiosidad por sus percepciones.",
-            ventrue: "Los consideran inestables y difíciles de incorporar a una estructura de poder."
-        }
+            id: "clan_malkavian", name: "Malkavian", source: [ "vampire" ], organization: "Camarilla",
+            description: "Clan de profetas, visionarios y seres cuya percepción de la realidad está alterada por una locura sobrenatural. Sus miembros pueden revelar verdades que otros no consiguen percibir.",
+            disciplines: [ "Auspex", "Dementation", "Obfuscate" ],
+            weakness: "Todos los Malkavian sufren al menos un trastorno mental permanente. Este trastorno no puede eliminarse mediante medios convencionales.",
+            howItsSeen: {
+                assamite: "Los consideran impredecibles y peligrosos, pues sus palabras pueden contener verdades difíciles de interpretar.",
+                brujah: "Los consideran excéntricos, aunque algunos valoran su capacidad para cuestionar las convenciones.",
+                gangrel: "Los ven como criaturas extrañas, pero respetan sus instintos y percepciones.",
+                giovanni: "Los consideran perturbadores y poco confiables, especialmente cuando hablan de la muerte.",
+                lasombra: "Los consideran herramientas potencialmente útiles, aunque demasiado impredecibles para confiar en ellos.",
+                malkavian: "Se consideran parte de una conciencia colectiva que percibe aspectos de la realidad inaccesibles para otros.",
+                nosferatu: "Los consideran fuentes de información valiosas, aunque difíciles de interpretar.",
+                ravnos: "Los consideran compañeros de engaños y confusión, aunque nunca saben cuándo hablan en serio.",
+                followers_of_set: "Los consideran posibles profetas, pero también instrumentos difíciles de controlar.",
+                toreador: "Los consideran inquietantes y perturbadores, aunque algunos admiran su visión singular del mundo.",
+                tremere: "Los consideran sujetos de estudio peligrosos y difíciles de comprender.",
+                tzimisce: "Los consideran aberraciones mentales, aunque algunos sienten curiosidad por sus percepciones.",
+                ventrue: "Los consideran inestables y difíciles de incorporar a una estructura de poder."
+            }
         };
 
         // --- NOSFERATU ---
         const clanNosferatu = {
-        id: "clan_nosferatu", name: "Nosferatu", source: [ "vampire" ], organization: "Camarilla",
-        description: "Clan de vampiros deformados por su maldición, obligados a vivir en las sombras de la sociedad. Son expertos en espionaje, información y supervivencia urbana.",
-        disciplines: [ "Animalism", "Obfuscate", "Potence" ],
-        weakness: "Todos los Nosferatu presentan una deformidad monstruosa que les impide mantener una apariencia humana normal. Su Apariencia es 0 y no puede aumentarse.",
-        howItsSeen: {
-            assamite: "Los respetan por su discreción, sus redes de información y su capacidad para desaparecer.",
-            brujah: "Los consideran aliados útiles, aunque a veces demasiado reservados.",
-            gangrel: "Los respetan por su capacidad de supervivencia y adaptación.",
-            giovanni: "Los consideran intermediarios útiles, aunque difíciles de comprar o controlar.",
-            lasombra: "Los respetan como espías, pero los consideran subordinados potenciales.",
-            malkavian: "Los consideran compañeros marginados que conocen los secretos ocultos de la sociedad.",
-            nosferatu: "Se consideran una comunidad unida por el rechazo, la supervivencia y el conocimiento.",
-            ravnos: "Los consideran difíciles de engañar y peligrosos por su conocimiento de los secretos ajenos.",
-            followers_of_set: "Los consideran útiles para obtener secretos, aunque su independencia resulta incómoda.",
-            toreador: "Los consideran desagradables a la vista, aunque algunos respetan su inteligencia y lealtad.",
-            tremere: "Los consideran informantes útiles, pero desconfían de sus redes y secretos.",
-            tzimisce: "Los consideran criaturas deformadas, aunque reconocen su resistencia.",
-            ventrue: "Los consideran necesarios para mantener redes de información, pero rara vez los tratan como iguales."
-        }
+            id: "clan_nosferatu", name: "Nosferatu", source: [ "vampire" ], organization: "Camarilla",
+            description: "Clan de vampiros deformados por su maldición, obligados a vivir en las sombras de la sociedad. Son expertos en espionaje, información y supervivencia urbana.",
+            disciplines: [ "Animalism", "Obfuscate", "Potence" ],
+            weakness: "Todos los Nosferatu presentan una deformidad monstruosa que les impide mantener una apariencia humana normal. Su Apariencia es 0 y no puede aumentarse.",
+            howItsSeen: {
+                assamite: "Los respetan por su discreción, sus redes de información y su capacidad para desaparecer.",
+                brujah: "Los consideran aliados útiles, aunque a veces demasiado reservados.",
+                gangrel: "Los respetan por su capacidad de supervivencia y adaptación.",
+                giovanni: "Los consideran intermediarios útiles, aunque difíciles de comprar o controlar.",
+                lasombra: "Los respetan como espías, pero los consideran subordinados potenciales.",
+                malkavian: "Los consideran compañeros marginados que conocen los secretos ocultos de la sociedad.",
+                nosferatu: "Se consideran una comunidad unida por el rechazo, la supervivencia y el conocimiento.",
+                ravnos: "Los consideran difíciles de engañar y peligrosos por su conocimiento de los secretos ajenos.",
+                followers_of_set: "Los consideran útiles para obtener secretos, aunque su independencia resulta incómoda.",
+                toreador: "Los consideran desagradables a la vista, aunque algunos respetan su inteligencia y lealtad.",
+                tremere: "Los consideran informantes útiles, pero desconfían de sus redes y secretos.",
+                tzimisce: "Los consideran criaturas deformadas, aunque reconocen su resistencia.",
+                ventrue: "Los consideran necesarios para mantener redes de información, pero rara vez los tratan como iguales."
+            }
         };
 
         // --- RAVNOS ---
         const clanRavnos = {
-        id: "clan_ravnos", name: "Ravnos", source: [ "vampire" ], organization: "Independent",
-        description: "Clan de embaucadores, viajeros y maestros de la ilusión. Sus miembros suelen desafiar las convenciones y utilizar el engaño para sobrevivir y obtener ventajas.",
-        disciplines: [ "Animalism", "Chimerstry", "Fortitude" ],
-        weakness: "Cada Ravnos posee un vicio o compulsión que debe satisfacer. Cuando se presenta la oportunidad de entregarse a ese comportamiento, resistirse exige una gran fuerza de voluntad.",
-        howItsSeen: {
-            assamite: "Los consideran mentirosos y poco confiables, aunque reconocen su habilidad para sobrevivir.",
-            brujah: "Los ven como oportunistas que prefieren escapar antes que luchar por una causa.",
-            gangrel: "Los consideran viajeros impredecibles, aunque algunos comparten su gusto por la libertad.",
-            giovanni: "Los consideran estafadores que pueden resultar útiles, pero nunca confiables.",
-            lasombra: "Los ven como herramientas potenciales, aunque demasiado independientes para servir con lealtad.",
-            malkavian: "Los consideran compañeros de ilusiones y engaños, aunque sus motivaciones resultan difíciles de comprender.",
-            nosferatu: "Los consideran peligrosos porque sus engaños pueden contaminar la información y las redes de confianza.",
-            ravnos: "Se consideran supervivientes que utilizan el engaño y la astucia para evitar ser dominados.",
-            followers_of_set: "Los consideran rivales en el arte de la manipulación y la seducción.",
-            toreador: "Los consideran artistas del engaño, aunque desconfían de su falta de sinceridad.",
-            tremere: "Los consideran usuarios peligrosos de ilusiones que pueden confundir incluso a los estudiosos.",
-            tzimisce: "Los consideran embusteros indignos de confianza y carentes de disciplina.",
-            ventrue: "Los consideran indisciplinados, deshonestos y difíciles de incorporar a cualquier estructura."
-        }
+            id: "clan_ravnos", name: "Ravnos", source: [ "vampire" ], organization: "Independent",
+            description: "Clan de embaucadores, viajeros y maestros de la ilusión. Sus miembros suelen desafiar las convenciones y utilizar el engaño para sobrevivir y obtener ventajas.",
+            disciplines: [ "Animalism", "Chimerstry", "Fortitude" ],
+            weakness: "Cada Ravnos posee un vicio o compulsión que debe satisfacer. Cuando se presenta la oportunidad de entregarse a ese comportamiento, resistirse exige una gran fuerza de voluntad.",
+            howItsSeen: {
+                assamite: "Los consideran mentirosos y poco confiables, aunque reconocen su habilidad para sobrevivir.",
+                brujah: "Los ven como oportunistas que prefieren escapar antes que luchar por una causa.",
+                gangrel: "Los consideran viajeros impredecibles, aunque algunos comparten su gusto por la libertad.",
+                giovanni: "Los consideran estafadores que pueden resultar útiles, pero nunca confiables.",
+                lasombra: "Los ven como herramientas potenciales, aunque demasiado independientes para servir con lealtad.",
+                malkavian: "Los consideran compañeros de ilusiones y engaños, aunque sus motivaciones resultan difíciles de comprender.",
+                nosferatu: "Los consideran peligrosos porque sus engaños pueden contaminar la información y las redes de confianza.",
+                ravnos: "Se consideran supervivientes que utilizan el engaño y la astucia para evitar ser dominados.",
+                followers_of_set: "Los consideran rivales en el arte de la manipulación y la seducción.",
+                toreador: "Los consideran artistas del engaño, aunque desconfían de su falta de sinceridad.",
+                tremere: "Los consideran usuarios peligrosos de ilusiones que pueden confundir incluso a los estudiosos.",
+                tzimisce: "Los consideran embusteros indignos de confianza y carentes de disciplina.",
+                ventrue: "Los consideran indisciplinados, deshonestos y difíciles de incorporar a cualquier estructura."
+            }
         };
 
         // --- FOLLOWERS OF SET ---
         const clanFollowersOfSet = {
-        id: "clan_followers_of_set", name: "Seguidores de Set", source: [ "vampire" ], organization: "Independent",
-        description: "Clan de seguidores de Set, dedicados a la corrupción, la tentación y la expansión de la influencia de su dios. Utilizan cultos, secretos y vicios para debilitar a sus víctimas y atraerlas hacia su causa.",
-        disciplines: [ "Obfuscate", "Presence", "Serpentis" ],
-        weakness: "Los Seguidores de Set son especialmente vulnerables a la luz solar. Sufren un nivel adicional de daño por exposición a ella.",
-        howItsSeen: {
-            assamite: "Los consideran corruptores peligrosos y enemigos de las enseñanzas de Haqim.",
-            brujah: "Los ven como manipuladores que utilizan la libertad y la rebelión para atraer víctimas.",
-            gangrel: "Los consideran corruptores de la naturaleza y de los instintos.",
-            giovanni: "Los ven como rivales en el control de secretos, cultos y fuerzas sobrenaturales.",
-            lasombra: "Los consideran manipuladores útiles, pero desconfían de su devoción religiosa.",
-            malkavian: "Los consideran predicadores de verdades extrañas y peligrosas.",
-            nosferatu: "Los ven como una red de cultos y secretos que conviene vigilar de cerca.",
-            ravnos: "Los consideran rivales en el arte del engaño, aunque reconocen su habilidad para manipular deseos.",
-            followers_of_set: "Se consideran portadores de la verdad de Set y agentes de la liberación mediante la corrupción.",
-            toreador: "Los consideran repulsivos por su obsesión con la decadencia y la degradación.",
-            tremere: "Los consideran rivales ocultistas cuyos secretos deben estudiarse con cautela.",
-            tzimisce: "Los consideran criaturas decadentes, aunque algunos respetan su devoción a fuerzas antiguas.",
-            ventrue: "Los consideran una amenaza para el orden social y una influencia que debe ser contenida."
-        }
+            id: "clan_followers_of_set", name: "Seguidores de Set", source: [ "vampire" ], organization: "Independent",
+            description: "Clan de seguidores de Set, dedicados a la corrupción, la tentación y la expansión de la influencia de su dios. Utilizan cultos, secretos y vicios para debilitar a sus víctimas y atraerlas hacia su causa.",
+            disciplines: [ "Obfuscate", "Presence", "Serpentis" ],
+            weakness: "Los Seguidores de Set son especialmente vulnerables a la luz solar. Sufren un nivel adicional de daño por exposición a ella.",
+            howItsSeen: {
+                assamite: "Los consideran corruptores peligrosos y enemigos de las enseñanzas de Haqim.",
+                brujah: "Los ven como manipuladores que utilizan la libertad y la rebelión para atraer víctimas.",
+                gangrel: "Los consideran corruptores de la naturaleza y de los instintos.",
+                giovanni: "Los ven como rivales en el control de secretos, cultos y fuerzas sobrenaturales.",
+                lasombra: "Los consideran manipuladores útiles, pero desconfían de su devoción religiosa.",
+                malkavian: "Los consideran predicadores de verdades extrañas y peligrosas.",
+                nosferatu: "Los ven como una red de cultos y secretos que conviene vigilar de cerca.",
+                ravnos: "Los consideran rivales en el arte del engaño, aunque reconocen su habilidad para manipular deseos.",
+                followers_of_set: "Se consideran portadores de la verdad de Set y agentes de la liberación mediante la corrupción.",
+                toreador: "Los consideran repulsivos por su obsesión con la decadencia y la degradación.",
+                tremere: "Los consideran rivales ocultistas cuyos secretos deben estudiarse con cautela.",
+                tzimisce: "Los consideran criaturas decadentes, aunque algunos respetan su devoción a fuerzas antiguas.",
+                ventrue: "Los consideran una amenaza para el orden social y una influencia que debe ser contenida."
+            }
         };
 
         // --- TOREADOR ---
         const clanToreador = {
-        id: "clan_toreador", name: "Toreador", source: [ "vampire" ], organization: "Camarilla",
-        description: "Clan de artistas, amantes de la belleza y figuras influyentes de la sociedad. Sus miembros suelen buscar inspiración en el arte, la cultura, la pasión y las relaciones sociales.",
-        disciplines: [ "Auspex", "Celerity", "Presence" ],
-        weakness: "Los Toreador pueden quedar cautivados por la belleza o una experiencia estética intensa. Cuando esto sucede, pueden permanecer absortos e incapaces de actuar durante un tiempo.",
-        howItsSeen: {
-            assamite: "Los consideran superficiales y demasiado preocupados por placeres y apariencias.",
-            brujah: "Los consideran frívolos, aunque respetan su capacidad para influir en la sociedad.",
-            gangrel: "Los ven como criaturas urbanas obsesionadas con cosas efímeras.",
-            giovanni: "Los consideran vanidosos y poco prácticos, aunque pueden ser útiles para ganar influencia.",
-            lasombra: "Los consideran débiles y distraídos por la belleza, aunque reconocen su poder social.",
-            malkavian: "Los consideran fascinados por ilusiones de belleza y perfección.",
-            nosferatu: "Los consideran superficiales y prejuiciosos, aunque algunos reconocen su talento artístico.",
-            ravnos: "Los consideran artistas y embaucadores, aunque desconfían de su necesidad de atención.",
-            followers_of_set: "Los consideran víctimas fáciles de seducir mediante sus propios deseos.",
-            toreador: "Se consideran guardianes de la cultura, la belleza y las pasiones que sobreviven a la muerte.",
-            tremere: "Los consideran vanidosos y poco disciplinados, aunque útiles en las intrigas sociales.",
-            tzimisce: "Los consideran grotescos y carentes de sensibilidad, aunque algunos aprecian su capacidad artística.",
-            ventrue: "Los consideran aliados valiosos para mantener prestigio, influencia y aceptación social."
-        }
+            id: "clan_toreador", name: "Toreador", source: [ "vampire" ], organization: "Camarilla",
+            description: "Clan de artistas, amantes de la belleza y figuras influyentes de la sociedad. Sus miembros suelen buscar inspiración en el arte, la cultura, la pasión y las relaciones sociales.",
+            disciplines: [ "Auspex", "Celerity", "Presence" ],
+            weakness: "Los Toreador pueden quedar cautivados por la belleza o una experiencia estética intensa. Cuando esto sucede, pueden permanecer absortos e incapaces de actuar durante un tiempo.",
+            howItsSeen: {
+                assamite: "Los consideran superficiales y demasiado preocupados por placeres y apariencias.",
+                brujah: "Los consideran frívolos, aunque respetan su capacidad para influir en la sociedad.",
+                gangrel: "Los ven como criaturas urbanas obsesionadas con cosas efímeras.",
+                giovanni: "Los consideran vanidosos y poco prácticos, aunque pueden ser útiles para ganar influencia.",
+                lasombra: "Los consideran débiles y distraídos por la belleza, aunque reconocen su poder social.",
+                malkavian: "Los consideran fascinados por ilusiones de belleza y perfección.",
+                nosferatu: "Los consideran superficiales y prejuiciosos, aunque algunos reconocen su talento artístico.",
+                ravnos: "Los consideran artistas y embaucadores, aunque desconfían de su necesidad de atención.",
+                followers_of_set: "Los consideran víctimas fáciles de seducir mediante sus propios deseos.",
+                toreador: "Se consideran guardianes de la cultura, la belleza y las pasiones que sobreviven a la muerte.",
+                tremere: "Los consideran vanidosos y poco disciplinados, aunque útiles en las intrigas sociales.",
+                tzimisce: "Los consideran grotescos y carentes de sensibilidad, aunque algunos aprecian su capacidad artística.",
+                ventrue: "Los consideran aliados valiosos para mantener prestigio, influencia y aceptación social."
+            }
         };
 
         // --- TREMERE ---
         const clanTremere = {
-        id: "clan_tremere", name: "Tremere", source: [ "vampire" ], organization: "Camarilla",
-        description: "Clan de hechiceros vampíricos organizado bajo una estricta jerarquía. Sus miembros estudian la sangre, la magia y los secretos sobrenaturales para ampliar el poder de la pirámide Tremere.",
-        disciplines: [ "Auspex", "Dominate", "Thaumaturgy" ],
-        weakness: "Los Tremere están ligados por un vínculo de sangre más fuerte con los miembros de su propio clan. Su estructura jerárquica también facilita que sus superiores ejerzan control sobre ellos.",
-        howItsSeen: {
-            assamite: "Los consideran usurpadores de conocimientos sanguíneos y enemigos peligrosos.",
-            brujah: "Los consideran autoritarios, manipuladores y demasiado dependientes de sus jerarquías.",
-            gangrel: "Los ven como hechiceros que intentan controlar aquello que deberían respetar.",
-            giovanni: "Los consideran rivales en las artes ocultas y en el estudio de la muerte.",
-            lasombra: "Los consideran competidores por el dominio del conocimiento y el poder sobrenatural.",
-            malkavian: "Los consideran obsesionados con imponer orden a misterios que no comprenden.",
-            nosferatu: "Los consideran peligrosos por su capacidad para manipular y ocultar información.",
-            ravnos: "Los ven como rígidos y arrogantes, aunque reconocen su dominio de la magia.",
-            followers_of_set: "Los consideran rivales en el conocimiento oculto y posibles objetivos de corrupción.",
-            toreador: "Los consideran fríos, calculadores y carentes de espontaneidad.",
-            tremere: "Se consideran una orden de estudiosos y hechiceros unidos por la disciplina y la obediencia.",
-            tzimisce: "Los consideran ladrones de secretos y enemigos históricos que deben ser destruidos.",
-            ventrue: "Los consideran aliados útiles, aunque demasiado reservados y peligrosos para confiar plenamente en ellos."
-        }
+            id: "clan_tremere", name: "Tremere", source: [ "vampire" ], organization: "Camarilla",
+            description: "Clan de hechiceros vampíricos organizado bajo una estricta jerarquía. Sus miembros estudian la sangre, la magia y los secretos sobrenaturales para ampliar el poder de la pirámide Tremere.",
+            disciplines: [ "Auspex", "Dominate", "Thaumaturgy" ],
+            weakness: "Los Tremere están ligados por un vínculo de sangre más fuerte con los miembros de su propio clan. Su estructura jerárquica también facilita que sus superiores ejerzan control sobre ellos.",
+            howItsSeen: {
+                assamite: "Los consideran usurpadores de conocimientos sanguíneos y enemigos peligrosos.",
+                brujah: "Los consideran autoritarios, manipuladores y demasiado dependientes de sus jerarquías.",
+                gangrel: "Los ven como hechiceros que intentan controlar aquello que deberían respetar.",
+                giovanni: "Los consideran rivales en las artes ocultas y en el estudio de la muerte.",
+                lasombra: "Los consideran competidores por el dominio del conocimiento y el poder sobrenatural.",
+                malkavian: "Los consideran obsesionados con imponer orden a misterios que no comprenden.",
+                nosferatu: "Los consideran peligrosos por su capacidad para manipular y ocultar información.",
+                ravnos: "Los ven como rígidos y arrogantes, aunque reconocen su dominio de la magia.",
+                followers_of_set: "Los consideran rivales en el conocimiento oculto y posibles objetivos de corrupción.",
+                toreador: "Los consideran fríos, calculadores y carentes de espontaneidad.",
+                tremere: "Se consideran una orden de estudiosos y hechiceros unidos por la disciplina y la obediencia.",
+                tzimisce: "Los consideran ladrones de secretos y enemigos históricos que deben ser destruidos.",
+                ventrue: "Los consideran aliados útiles, aunque demasiado reservados y peligrosos para confiar plenamente en ellos."
+            }
         };
 
         // --- TZIMISCE ---
         const clanTzimisce = {
-        id: "clan_tzimisce", name: "Tzimisce", source: [ "vampire" ], organization: "Sabbat",
-        description: "Clan antiguo y territorial, conocido por su dominio de la carne y la transformación. Sus miembros suelen considerar que la evolución física y espiritual requiere abandonar las limitaciones de la humanidad.",
-        disciplines: [ "Animalism", "Auspex", "Vicissitude" ],
-        weakness: "Un Tzimisce debe dormir rodeado de al menos dos puñados de tierra de un lugar que haya sido importante para él durante su vida mortal. Sin esa tierra, su descanso se vuelve imposible.",
-        howItsSeen: {
-            assamite: "Los consideran monstruosos y peligrosamente obsesionados con transformar la vida.",
-            brujah: "Los ven como tiranos que utilizan el sufrimiento y la deformidad para imponer su voluntad.",
-            gangrel: "Los consideran antinaturales, aunque respetan su dominio de la transformación.",
-            giovanni: "Los consideran criaturas inquietantes que experimentan con la carne y la muerte.",
-            lasombra: "Los respetan como aliados fundadores del Sabbat, aunque consideran que su obsesión con el territorio puede ser una debilidad.",
-            malkavian: "Los consideran criaturas fascinantes y aterradoras, atrapadas en una visión deformada de la existencia.",
-            nosferatu: "Los consideran monstruos incluso entre los vampiros, aunque respetan su antigüedad.",
-            ravnos: "Los consideran peligrosos y obsesionados con controlar todo lo que los rodea.",
-            followers_of_set: "Los consideran rivales en la búsqueda de la transformación y la trascendencia.",
-            toreador: "Los consideran aberraciones que han convertido la creación artística en una perversión.",
-            tremere: "Los consideran enemigos ancestrales y responsables de antiguas rivalidades.",
-            tzimisce: "Se consideran herederos de una tradición antigua y maestros de la transformación.",
-            ventrue: "Los consideran monstruos autoritarios que representan todo aquello que la Camarilla intenta contener."
-        }
+            id: "clan_tzimisce", name: "Tzimisce", source: [ "vampire" ], organization: "Sabbat",
+            description: "Clan antiguo y territorial, conocido por su dominio de la carne y la transformación. Sus miembros suelen considerar que la evolución física y espiritual requiere abandonar las limitaciones de la humanidad.",
+            disciplines: [ "Animalism", "Auspex", "Vicissitude" ],
+            weakness: "Un Tzimisce debe dormir rodeado de al menos dos puñados de tierra de un lugar que haya sido importante para él durante su vida mortal. Sin esa tierra, su descanso se vuelve imposible.",
+            howItsSeen: {
+                assamite: "Los consideran monstruosos y peligrosamente obsesionados con transformar la vida.",
+                brujah: "Los ven como tiranos que utilizan el sufrimiento y la deformidad para imponer su voluntad.",
+                gangrel: "Los consideran antinaturales, aunque respetan su dominio de la transformación.",
+                giovanni: "Los consideran criaturas inquietantes que experimentan con la carne y la muerte.",
+                lasombra: "Los respetan como aliados fundadores del Sabbat, aunque consideran que su obsesión con el territorio puede ser una debilidad.",
+                malkavian: "Los consideran criaturas fascinantes y aterradoras, atrapadas en una visión deformada de la existencia.",
+                nosferatu: "Los consideran monstruos incluso entre los vampiros, aunque respetan su antigüedad.",
+                ravnos: "Los consideran peligrosos y obsesionados con controlar todo lo que los rodea.",
+                followers_of_set: "Los consideran rivales en la búsqueda de la transformación y la trascendencia.",
+                toreador: "Los consideran aberraciones que han convertido la creación artística en una perversión.",
+                tremere: "Los consideran enemigos ancestrales y responsables de antiguas rivalidades.",
+                tzimisce: "Se consideran herederos de una tradición antigua y maestros de la transformación.",
+                ventrue: "Los consideran monstruos autoritarios que representan todo aquello que la Camarilla intenta contener."
+            }
         };
 
         // --- VENTRUE ---
         const clanVentrue = {
-        id: "clan_ventrue", name: "Ventrue", source: [ "vampire" ], organization: "Camarilla",
-        description: "Clan de aristócratas, gobernantes y líderes que consideran que los vampiros más capaces tienen la responsabilidad de dirigir a los demás. Son una de las principales fuerzas políticas de la Camarilla.",
-        disciplines: [ "Dominate", "Fortitude", "Presence" ],
-        weakness: "Cada Ventrue posee gustos alimenticios extremadamente selectivos. Solo puede alimentarse de un tipo específico de sangre, determinado al crear el personaje.",
-        howItsSeen: {
-            assamite: "Los consideran arrogantes y obsesionados con el poder, aunque reconocen su capacidad de organización.",
-            brujah: "Los ven como opresores que utilizan la tradición para justificar sus privilegios.",
-            gangrel: "Los consideran gobernantes distantes que no comprenden la supervivencia fuera de las ciudades.",
-            giovanni: "Los consideran competidores políticos y financieros, aunque respetan su influencia.",
-            lasombra: "Los ven como rivales que comparten su ambición, pero carecen de la voluntad necesaria para ejercer el poder.",
-            malkavian: "Los consideran rígidos y obsesionados con mantener estructuras que tarde o temprano se derrumbarán.",
-            nosferatu: "Los consideran necesarios para mantener el orden, aunque desconfían de su arrogancia y de sus secretos.",
-            ravnos: "Los consideran deshonestos, indisciplinados y peligrosos para cualquier estructura de gobierno.",
-            followers_of_set: "Los consideran corruptores que amenazan la estabilidad y la autoridad.",
-            toreador: "Los consideran aliados políticos valiosos, aunque demasiado interesados en el prestigio.",
-            tremere: "Los consideran aliados necesarios, aunque nunca deben recibir demasiada autonomía.",
-            tzimisce: "Los consideran monstruos que deben ser contenidos y eliminados cuando amenazan el orden.",
-            ventrue: "Se consideran los gobernantes naturales de los vampiros y los responsables de preservar la sociedad de la Estirpe."
-        }
+            id: "clan_ventrue", name: "Ventrue", source: [ "vampire" ], organization: "Camarilla",
+            description: "Clan de aristócratas, gobernantes y líderes que consideran que los vampiros más capaces tienen la responsabilidad de dirigir a los demás. Son una de las principales fuerzas políticas de la Camarilla.",
+            disciplines: [ "Dominate", "Fortitude", "Presence" ],
+            weakness: "Cada Ventrue posee gustos alimenticios extremadamente selectivos. Solo puede alimentarse de un tipo específico de sangre, determinado al crear el personaje.",
+            howItsSeen: {
+                assamite: "Los consideran arrogantes y obsesionados con el poder, aunque reconocen su capacidad de organización.",
+                brujah: "Los ven como opresores que utilizan la tradición para justificar sus privilegios.",
+                gangrel: "Los consideran gobernantes distantes que no comprenden la supervivencia fuera de las ciudades.",
+                giovanni: "Los consideran competidores políticos y financieros, aunque respetan su influencia.",
+                lasombra: "Los ven como rivales que comparten su ambición, pero carecen de la voluntad necesaria para ejercer el poder.",
+                malkavian: "Los consideran rígidos y obsesionados con mantener estructuras que tarde o temprano se derrumbarán.",
+                nosferatu: "Los consideran necesarios para mantener el orden, aunque desconfían de su arrogancia y de sus secretos.",
+                ravnos: "Los consideran deshonestos, indisciplinados y peligrosos para cualquier estructura de gobierno.",
+                followers_of_set: "Los consideran corruptores que amenazan la estabilidad y la autoridad.",
+                toreador: "Los consideran aliados políticos valiosos, aunque demasiado interesados en el prestigio.",
+                tremere: "Los consideran aliados necesarios, aunque nunca deben recibir demasiada autonomía.",
+                tzimisce: "Los consideran monstruos que deben ser contenidos y eliminados cuando amenazan el orden.",
+                ventrue: "Se consideran los gobernantes naturales de los vampiros y los responsables de preservar la sociedad de la Estirpe."
+            }
         };
 
         // --- LÍNEAS DE SANGRE ---
                 // --- SALUBRI ---
         const clanSalubri = {
-        id: "clan_salubri", name: "Salubri", source: [ "vampire" ], organization: "Independent",
-        description: "Una antigua línea de sangre descendiente de Saulot. Sus integrantes buscan alcanzar la Golconda y suelen dedicarse a sanar, enseñar y ayudar a otros vampiros. Son extremadamente escasos y perseguidos, especialmente por los Tremere.",
-        disciplines: [ "Auspex", "Fortitude", "Obeah" ],
-        weakness: "Los Salubri tienen dificultades para alimentarse de víctimas que no desean ofrecer su sangre. Si intentan hacerlo, pierden un punto de Fuerza de Voluntad.",
-        howItsSeen: {
-            assamite: "informacion insuficiente",
-            brujah: "informacion insuficiente",
-            gangrel: "informacion insuficiente",
-            giovanni: "informacion insuficiente",
-            lasombra: "informacion insuficiente",
-            malkavian: "informacion insuficiente",
-            nosferatu: "informacion insuficiente",
-            ravnos: "informacion insuficiente",
-            followers_of_set: "informacion insuficiente",
-            toreador: "informacion insuficiente",
-            tremere: "Los consideran enemigos irreconciliables. Los Tremere son responsables de la destrucción de gran parte de la línea Salubri y sus descendientes supervivientes los consideran perseguidores y usurpadores.",
-            tzimisce: "informacion insuficiente",
-            ventrue: "informacion insuficiente"
-        }
+            id: "clan_salubri", name: "Salubri", source: [ "vampire" ], organization: "Independent",
+            description: "Una antigua línea de sangre descendiente de Saulot. Sus integrantes buscan alcanzar la Golconda y suelen dedicarse a sanar, enseñar y ayudar a otros vampiros. Son extremadamente escasos y perseguidos, especialmente por los Tremere.",
+            disciplines: [ "Auspex", "Fortitude", "Obeah" ],
+            weakness: "Los Salubri tienen dificultades para alimentarse de víctimas que no desean ofrecer su sangre. Si intentan hacerlo, pierden un punto de Fuerza de Voluntad.",
+            howItsSeen: {
+                assamite: "informacion insuficiente",
+                brujah: "informacion insuficiente",
+                gangrel: "informacion insuficiente",
+                giovanni: "informacion insuficiente",
+                lasombra: "informacion insuficiente",
+                malkavian: "informacion insuficiente",
+                nosferatu: "informacion insuficiente",
+                ravnos: "informacion insuficiente",
+                followers_of_set: "informacion insuficiente",
+                toreador: "informacion insuficiente",
+                tremere: "Los consideran enemigos irreconciliables. Los Tremere son responsables de la destrucción de gran parte de la línea Salubri y sus descendientes supervivientes los consideran perseguidores y usurpadores.",
+                tzimisce: "informacion insuficiente",
+                ventrue: "informacion insuficiente"
+            }
         };
 
         // --- BAALI ---
         const clanBaali = {
-        id: "clan_baali", name: "Baali", source: [ "vampire" ], organization: "Independent",
-        description: "Una línea de sangre infernalista cuyos integrantes sirven a entidades demoníacas y fuerzas oscuras. Se infiltran en sociedades vampíricas, cultos y comunidades mortales para corromper, manipular y preparar el camino para sus patrones sobrenaturales.",
-        disciplines: [ "Daimonion", "Obfuscate", "Presence" ],
-        weakness: "Los Baali sienten repulsión ante los objetos religiosos y no pueden soportar mirarlos o tocarlos. El contacto con estos objetos puede quemarles la carne. Además, los efectos perjudiciales y el daño producidos por la Fe Verdadera se duplican contra ellos.",
-        howItsSeen: {
-            assamite: "Los consideran una amenaza abominable. Su antigua guerra contra los Baali alimenta un odio especialmente intenso.",
-            brujah: "informacion insuficiente",
-            gangrel: "informacion insuficiente",
-            giovanni: "informacion insuficiente",
-            lasombra: "informacion insuficiente",
-            malkavian: "informacion insuficiente",
-            nosferatu: "informacion insuficiente",
-            ravnos: "informacion insuficiente",
-            followers_of_set: "Los consideran una secta con ideas similares, aunque creen que los Baali sirven al bando equivocado.",
-            toreador: "informacion insuficiente",
-            tremere: "informacion insuficiente",
-            tzimisce: "informacion insuficiente",
-            ventrue: "informacion insuficiente"
-        }
+            id: "clan_baali", name: "Baali", source: [ "vampire" ], organization: "Independent",
+            description: "Una línea de sangre infernalista cuyos integrantes sirven a entidades demoníacas y fuerzas oscuras. Se infiltran en sociedades vampíricas, cultos y comunidades mortales para corromper, manipular y preparar el camino para sus patrones sobrenaturales.",
+            disciplines: [ "Daimonion", "Obfuscate", "Presence" ],
+            weakness: "Los Baali sienten repulsión ante los objetos religiosos y no pueden soportar mirarlos o tocarlos. El contacto con estos objetos puede quemarles la carne. Además, los efectos perjudiciales y el daño producidos por la Fe Verdadera se duplican contra ellos.",
+            howItsSeen: {
+                assamite: "Los consideran una amenaza abominable. Su antigua guerra contra los Baali alimenta un odio especialmente intenso.",
+                brujah: "informacion insuficiente",
+                gangrel: "informacion insuficiente",
+                giovanni: "informacion insuficiente",
+                lasombra: "informacion insuficiente",
+                malkavian: "informacion insuficiente",
+                nosferatu: "informacion insuficiente",
+                ravnos: "informacion insuficiente",
+                followers_of_set: "Los consideran una secta con ideas similares, aunque creen que los Baali sirven al bando equivocado.",
+                toreador: "informacion insuficiente",
+                tremere: "informacion insuficiente",
+                tzimisce: "informacion insuficiente",
+                ventrue: "informacion insuficiente"
+            }
         };
 
         const clans = [
@@ -6125,8 +6129,7 @@
         // --- MAGO ---
         // --- ESFERAS ---
         const spheres = [
-            {
-                id: "correspondence", name: "Correspondencia", description: "La Esfera de las conexiones espaciales. Permite percibir relaciones entre lugares y objetos, alterar distancias, crear vínculos espaciales y desplazarse instantáneamente a través del espacio.",
+            { id: "correspondence", name: "Correspondencia", description: "La Esfera de las conexiones espaciales. Permite percibir relaciones entre lugares y objetos, alterar distancias, crear vínculos espaciales y desplazarse instantáneamente a través del espacio.",
                 system: [
                     { rank: 1, alcance: "Percepción espacial y conexiones dentro del entorno que el mago puede observar o estudiar.",
                         incumbencias: [
@@ -6174,8 +6177,7 @@
                     }
                 ]
             },
-            {
-                id: "entropy", name: "Entropía", description: "La Esfera del azar, el destino, la decadencia y el cambio. Permite percibir probabilidades, alterar la suerte, acelerar la corrupción y manipular los procesos de deterioro y causalidad.",
+            { id: "entropy", name: "Entropía", description: "La Esfera del azar, el destino, la decadencia y el cambio. Permite percibir probabilidades, alterar la suerte, acelerar la corrupción y manipular los procesos de deterioro y causalidad.",
                 system: [
                     { rank: 1, alcance: "Percepción de patrones de azar, debilidad, deterioro y probabilidad.",
                         incumbencias: [
@@ -6224,8 +6226,7 @@
                     }
                 ]
             },
-            {
-                id: "forces", name: "Fuerzas", description: "La Esfera de las energías y fuerzas físicas. Permite percibir, manipular, controlar, transformar y generar fenómenos como calor, frío, electricidad, luz, sonido, movimiento, gravedad y radiación.",
+            { id: "forces", name: "Fuerzas", description: "La Esfera de las energías y fuerzas físicas. Permite percibir, manipular, controlar, transformar y generar fenómenos como calor, frío, electricidad, luz, sonido, movimiento, gravedad y radiación.",
                 system: [
                     { rank: 1, alcance: "Percepción de energías y fuerzas presentes en el entorno.",
                         incumbencias: [
@@ -6277,8 +6278,7 @@
                     }
                 ]
             },
-            {
-                id: "life", name: "Vida", description: "La Esfera de los organismos vivos. Permite percibir, sanar, alterar y transformar patrones biológicos, desde organismos simples hasta formas de vida complejas.",
+            { id: "life", name: "Vida", description: "La Esfera de los organismos vivos. Permite percibir, sanar, alterar y transformar patrones biológicos, desde organismos simples hasta formas de vida complejas.",
                 system: [
                     { rank: 1, alcance: "Percepción de patrones biológicos y condiciones de los organismos vivos.",
                         incumbencias: [
@@ -6328,8 +6328,7 @@
                     }
                 ]
             },
-            {
-                id: "matter", name: "Materia", description: "La Esfera de la sustancia física inanimada. Permite percibir, manipular, alterar y transformar materiales, desde sustancias simples hasta estructuras complejas.",
+            { id: "matter", name: "Materia", description: "La Esfera de la sustancia física inanimada. Permite percibir, manipular, alterar y transformar materiales, desde sustancias simples hasta estructuras complejas.",
                 system: [
                     { rank: 1, alcance: "Percepción y análisis de las propiedades de la materia inanimada.",
                         incumbencias: [
@@ -6378,8 +6377,7 @@
                     }
                 ]
             },
-            {
-                id: "mind", name: "Mente", description: "La Esfera de la conciencia, los pensamientos, las emociones y la percepción mental. Permite percibir, comunicarse, influir, alterar y controlar procesos mentales.",
+            { id: "mind", name: "Mente", description: "La Esfera de la conciencia, los pensamientos, las emociones y la percepción mental. Permite percibir, comunicarse, influir, alterar y controlar procesos mentales.",
                 system: [
                     { rank: 1, alcance: "Percepción de pensamientos, emociones y actividad mental.",
                         incumbencias: [
@@ -6433,8 +6431,7 @@
                     }
                 ]
             },
-            {
-                id: "prime", name: "Primordial", description: "La Esfera de la Quintaesencia y la energía primordial que sustenta la realidad. Permite percibir, canalizar, manipular y transformar la energía mágica, así como interactuar con patrones y objetos sobrenaturales.",
+            { id: "prime", name: "Primordial", description: "La Esfera de la Quintaesencia y la energía primordial que sustenta la realidad. Permite percibir, canalizar, manipular y transformar la energía mágica, así como interactuar con patrones y objetos sobrenaturales.",
                 system: [
                     { rank: 1, alcance: "Percepción de Quintaesencia, energía primordial y patrones mágicos.",
                         incumbencias: [
@@ -6485,8 +6482,7 @@
                     }
                 ]
             },
-            {
-                id: "spirit", name: "Espíritu", description: "La Esfera del mundo espiritual y de sus habitantes. Permite percibir espíritus, interactuar con ellos, atravesar la Celosía, manipular la relación entre los mundos y afectar la materia espiritual.",
+            { id: "spirit", name: "Espíritu", description: "La Esfera del mundo espiritual y de sus habitantes. Permite percibir espíritus, interactuar con ellos, atravesar la Celosía, manipular la relación entre los mundos y afectar la materia espiritual.",
                 system: [
                     { rank: 1, alcance: "Percepción del mundo espiritual y de las manifestaciones de los espíritus.",
                         incumbencias: [
@@ -6537,8 +6533,7 @@
                     }
                 ]
             },
-            {
-                id: "time", name: "Tiempo",
+            { id: "time", name: "Tiempo",
                 description: "La Esfera de la cronología y los fenómenos temporales. Permite percibir el flujo del tiempo, observar pasado y futuro, alterar la velocidad temporal y desplazarse a través de diferentes momentos.",
                 system: [
                     { rank: 1, alcance: "Percepción del flujo temporal y de sus irregularidades.",
@@ -6590,6 +6585,7 @@
                 ]
             }
         ];
+
         // --- ARETÉ ---
         const arete = [
             {
@@ -9498,6 +9494,75 @@
             if (!sheet) return;
             const statNames = { strength: "Fuerza", dexterity: "Destreza", stamina: "Resistencia", charisma: "Carisma", manipulation: "Manipulación", appearance: "Apariencia", perception: "Percepción", intelligence: "Inteligencia", wits: "Astucia" };
 
+            let selectedGameLine = "";
+
+            const gameLineContainer = document.getElementById("characterGameLines");
+
+            Object.entries(characterCreation).forEach(([id]) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = "sheet-line-option";
+                button.dataset.gameLine = id;
+                button.textContent = lineData[id]?.title || id;
+
+                button.addEventListener("click", function () {
+                    selectedGameLine = id;
+
+                    gameLineContainer.querySelectorAll("button").forEach(item => {
+                        item.classList.toggle("active", item === button);
+                    });
+
+                    refreshSelectableLists();
+                    updateCharacterObject();
+                });
+
+                gameLineContainer.appendChild(button);
+            });
+
+            const attributeRecords = {
+                strength,
+                dexterity,
+                stamina,
+                charisma,
+                manipulation,
+                appearance,
+                perception,
+                intelligence,
+                wits
+            };
+
+            function getSourceList(item) {
+                return Array.isArray(item.source) ? item.source : [item.source];
+            }
+
+            function isAvailableForLine(item) {
+                const sources = getSourceList(item);
+                return sources.includes("core") || sources.includes(selectedGameLine);
+            }
+
+            function populateArchetypes() {
+                const options = naturalezaYconducta
+                    .filter(isAvailableForLine)
+                    .sort((a, b) => a.name.localeCompare(b.name));
+
+                ["nature", "demeanor"].forEach(field => {
+                    const select = sheet.querySelector(
+                        `[data-field="identity.${field}"]`
+                    );
+
+                    select.innerHTML = '<option value="">Seleccionar...</option>';
+
+                    options.forEach(item => {
+                        const option = document.createElement("option");
+                        option.value = item.id;
+                        option.textContent = item.name;
+                        select.appendChild(option);
+                    });
+                });
+            }
+
+            populateArchetypes();
+
             // --- GENERAR PUNTUACIONES ---
             function createDots(container, max = 5, value = 0) {
             container.innerHTML = "";
@@ -9531,38 +9596,73 @@
             container.appendChild(dots);
             container.dataset.value = value;
         }
-        function updateSpecializations(stat, rank) {
+
+        function updateSpecializations(stat, rank) {function updateSpecializations(stat, rank) {
+            const group = stat.closest("[data-stat-group]");
+            const groupType = group?.dataset.statGroup || "";
+
+            if (!groupType.startsWith("attributes") &&
+                !groupType.startsWith("abilities")) {
+                return;
+            }
+
             let container = stat.querySelector(".sheet-specializations");
+
             if (rank < 4) {
                 if (container) container.remove();
                 return;
             }
+
             if (!container) {
                 container = document.createElement("div");
                 container.className = "sheet-specializations";
                 stat.appendChild(container);
             }
-            const count = rank >= 5 ? 2 : 1;
+
+            const id = stat.dataset.stat;
+
+            const record = groupType.startsWith("attributes")
+                ? attributeRecords[id]
+                : abilityRecords.find(item => item.id === id ||
+                    item.name === stat.dataset.label);
+
+            const suggestions = record?.specialties || [];
+
             const existing = Array.from(container.querySelectorAll("input"))
                 .map(input => input.value);
+
             container.innerHTML = "";
+
+            const count = rank >= 5 ? 2 : 1;
 
             for (let i = 0; i < count; i++) {
                 const input = document.createElement("input");
+                const datalist = document.createElement("datalist");
+                const listId = `specialties-${id}-${i}`;
+
                 input.type = "text";
                 input.placeholder = `Especialización ${i + 1}`;
-                input.setAttribute("list", "specializationOptions");
-                input.value = existing[i] || "";
+                input.setAttribute("list", listId);
                 input.dataset.specialization = i;
+                input.value = existing[i] || "";
+
+                datalist.id = listId;
+
+                suggestions.forEach(specialty => {
+                    const option = document.createElement("option");
+                    option.value = specialty;
+                    datalist.appendChild(option);
+                });
 
                 input.addEventListener("input", updateCharacterObject);
-                container.appendChild(input);
+
+                container.append(input, datalist);
             }
         }
             
-            const specializationList = document.createElement("datalist");
-            specializationList.id = "specializationOptions";
-            document.body.appendChild(specializationList);
+        const specializationList = document.createElement("datalist");
+        specializationList.id = "specializationOptions";
+        document.body.appendChild(specializationList);
 
             // --- ATRIBUTOS, HABILIDADES Y VIRTUDES ---
             sheet.querySelectorAll("[data-stat]").forEach(function (element) {
@@ -9591,6 +9691,54 @@
             });
 
             // --- LISTAS ---
+            function fillListSelect(select, type, selected = "") {
+                select.innerHTML = '<option value="">Seleccionar...</option>';
+
+                let options = [];
+
+                if (type === "backgrounds") {
+                    const available = backgrounds.filter(isAvailableForLine);
+
+                    options = [...new Map(
+                        available.map(item => [item.name, item])
+                    ).values()].sort((a, b) => a.name.localeCompare(b.name));
+                }
+
+                if (type === "merits") {
+                    options = merits.filter(isAvailableForLine);
+                }
+
+                if (type === "flaws") {
+                    options = flaws.filter(isAvailableForLine);
+                }
+
+                options.forEach(item => {
+                    const option = document.createElement("option");
+
+                    option.value = type === "backgrounds" ? item.name : item.id;
+                    option.textContent = item.name;
+                    option.dataset.name = item.name;
+                    option.dataset.id = item.id;
+                    option.dataset.price = item.price ?? "";
+
+                    select.appendChild(option);
+                });
+
+                select.value = selected;
+            }
+
+            function refreshSelectableLists() {
+                sheet.querySelectorAll("[data-list]").forEach(list => {
+                    const type = list.dataset.list;
+
+                    if (!["backgrounds", "merits", "flaws"].includes(type)) return;
+
+                    list.querySelectorAll("select").forEach(select => {
+                        fillListSelect(select, type, select.value);
+                    });
+                });
+            }
+
             function createList(element) {
                 const limit = Number(element.dataset.limit || 10);
                 const type = element.dataset.list;
@@ -9601,8 +9749,16 @@
                     const row = document.createElement("div");
                     row.className = "sheet-list-row";
 
-                    const input = document.createElement("input");
-                    input.type = "text";
+                    let input;
+
+                    if (["backgrounds", "merits", "flaws"].includes(type)) {
+                        input = document.createElement("select");
+                        fillListSelect(input, type);
+                    } else {
+                        input = document.createElement("input");
+                        input.type = "text";
+                    }
+
                     input.dataset.listItem = type;
                     input.dataset.index = i;
 
@@ -9686,13 +9842,18 @@
                         const dots = stat.querySelector(".sheet-dots");
                         const rank = Number(dots.dataset.value || 0);
 
-                        values[stat.dataset.stat] = {
+                        const statValue = {
                             name: stat.dataset.label,
-                            value: rank,
-                            specializations: Array.from(
-                                stat.querySelectorAll("[data-specialization]")
-                            ).map(input => input.value.trim()).filter(Boolean)
+                            value: rank
                         };
+
+                        if (path.startsWith("attributes") || path.startsWith("abilities")) {
+                            statValue.specializations = Array.from(
+                                stat.querySelectorAll("[data-specialization]")
+                            ).map(input => input.value.trim()).filter(Boolean);
+                        }
+
+                        values[stat.dataset.stat] = statValue;
                     });
 
                     setPath(result, path, values);
@@ -9711,15 +9872,42 @@
                     list.querySelectorAll(".sheet-list-row").forEach(function (row) {
                         const input = row.querySelector("[data-list-item]");
                         const dots = row.querySelector("[data-list-dots]");
-                        const name = input.value.trim();
 
-                        if (name) {
-                            values.push(
-                                dots
-                                    ? { name: name, value: Number(dots.dataset.value || 0) }
-                                    : name
+                        if (!input.value) return;
+
+                        if (path === "backgrounds") {
+                            const item = backgrounds.find(bg =>
+                                bg.name === input.value && isAvailableForLine(bg)
                             );
+
+                            if (item) {
+                                values.push({
+                                    id: item.id,
+                                    name: item.name,
+                                    value: Number(dots?.dataset.value || 0)
+                                });
+                            }
+
+                            return;
                         }
+
+                        if (path === "merits" || path === "flaws") {
+                            const item = [...merits, ...flaws].find(entry =>
+                                entry.id === input.value
+                            );
+
+                            if (item) {
+                                values.push({
+                                    id: item.id,
+                                    name: item.name,
+                                    price: item.price
+                                });
+                            }
+
+                            return;
+                        }
+
+                        values.push(input.value.trim());
                     });
 
                     setPath(result, path, values);
@@ -9752,7 +9940,7 @@
             function updateCharacterObject() {
                 const character = {
                     id: crypto.randomUUID(),
-                    gameLine: "",
+                    gameLine: selectedGameLine,
                     identity: {},
                     attributes: {},
                     abilities: {},
@@ -9771,6 +9959,22 @@
 
                 // Identidad y descripción
                 sheet.querySelectorAll("[data-field]").forEach(function (input) {
+                    if (
+                        input.dataset.field === "identity.nature" ||
+                        input.dataset.field === "identity.demeanor"
+                    ) {
+                        const archetype = naturalezaYconducta.find(
+                            item => item.id === input.value
+                        );
+
+                        setPath(character, input.dataset.field, archetype
+                            ? { id: archetype.id, name: archetype.name }
+                            : null
+                        );
+
+                        return;
+                    }
+
                     setPath(character, input.dataset.field, input.value);
                 });
 
@@ -9854,7 +10058,7 @@
 
             updateCharacterObject();
 
-        })();
+        }();
 
     </script>
     </body>
