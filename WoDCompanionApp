@@ -1318,6 +1318,12 @@
                             <p>Los antiguos caídos caminan entre los mortales buscando propósito y redención.</p>
                         </button>
 
+                        <button class="line-card" style="--line-color:#8b7770" data-line="hengeyokai">
+                            <span class="edition">Línea relacionada</span>
+                            <h3>Hengeyokai</h3>
+                            <p>HENGEYOKAI.</p>
+                        </button>
+
                         <button class="line-card" style="--line-color:#8b7770" data-line="ghoul">
                             <span class="edition">Línea relacionada</span>
                             <h3>Ghoul</h3>
@@ -3549,9 +3555,36 @@
         ];
 
         // --- MÉRITOS ---
+        const merits = [
+            { id: "merit_common_sense", name: "Sentido Común", source: [ "core" ],
+            description: "Tenés una buena dosis de sentido común. Cuando estás a punto de tomar una decisión que contradice el sentido común, el Narrador puede advertirte que tu elección podría ser peligrosa.",
+            system: {}, price: 1
+            },
+            { id: "merit_berserker", name: "Berserker", source: [ "werewolf", "shapechanger" ],
+            description: "Podés entrar en frenesí con mayor facilidad, pero también canalizar tu furia para resistir el dolor y seguir luchando.",
+            system: {}, price: 2
+            },
+            { id: "merit_natural_leader", name: "Líder Natural", source: [ "core" ],
+            description: "Los demás tienden a confiar en vos y seguir tus decisiones. Recibís una ventaja en situaciones donde debés dirigir o inspirar a un grupo.",
+            system: {}, price: 2
+            }
+        ];
 
         // --- DEFECTOS ---
-
+        const flaws = [
+            { id: "flaw_bad_sight", name: "Mala Visión", source: [ "core" ],
+            description: "Tu visión es deficiente. Sufrís dificultades en las acciones que dependen de una vista precisa.",
+            system: {}, price: 1
+            },
+            { id: "flaw_nightmares", name: "Pesadillas", source: [ "core" ],
+            description: "Sufrís pesadillas recurrentes que pueden afectar tu descanso y tu concentración.",
+            system: {}, price: 2
+            },
+            { id: "flaw_dark_fate", name: "Destino Oscuro", source: [ "core" ],
+            description: "Estás marcado por un destino terrible. El Narrador puede introducir acontecimientos adversos relacionados con él.",
+            system: {}, price: 5
+            }
+        ];
 
         // --- VAMPIRO ---
         // --- PUNTOS DE SANGRE ---
@@ -4310,599 +4343,114 @@
 
         // --- CAMBIAFORMAS ---
         // --- AUSPICIOS ---
-        const auspicioRagabash = {
-            id: "auspice_ragabash", name: "Ragabash", source: [ "werewolf" ],
-            system: [ 
-                startingRage: 1,
-                startingRenown: 3
-            ],
-            description: "Nacidos bajo la Luna Nueva, son los embaucadores, cuestionadores y bromistas de los Garou. Desafían las tradiciones, ponen a prueba los límites de la Letanía y combaten al Wyrm mediante el engaño, la astucia y la sutileza. Comienzan con Rabia 1, y tres puntos a repartir entre Gloria, Honor y Sabiduría."
-        };
-
-        const auspicioTheurge = {
-            id: "auspice_theurge", name: "Theurge", source: [ "werewolf" ],
-            system: [
-                "Rage inicial: 2",
-                "Renombre inicial: 3 puntos de Sabiduría"
-            ],
-            description: "Nacidos bajo la Luna Creciente, son los videntes, chamanes y místicos de los Garou. Poseen una conexión especial con el mundo espiritual, interpretan los deseos de los espíritus y actúan como intermediarios entre ambos mundos."
-        };
-
-        const auspicioPhilodox = {
-            id: "auspice_philodox", name: "Philodox", source: [ "werewolf" ],
-            system: [
-                "Rage inicial: 3",
-                "Renombre inicial: 3 puntos de Honor"
-            ],
-            description: "Nacidos bajo la Media Luna, son los jueces, mediadores y guardianes de la tradición Garou. Comprenden la dualidad de su naturaleza y buscan mantener el equilibrio, resolver disputas y hacer cumplir la Letanía."
-        };
-
-        const auspicioGalliard = {
-            id: "auspice_galliard", name: "Galliard", source: [ "werewolf" ],
-            system: [
-                "Rage inicial: 4",
-                "Renombre inicial: 2 puntos de Gloria y 1 de Sabiduría"
-            ],
-            description: "Nacidos bajo la Luna Gibosa, son los bardos, narradores y guardianes de la historia Garou. Conservan las leyendas de sus ancestros, inspiran a sus compañeros y transmiten las hazañas y enseñanzas de su pueblo."
-        };
-
-        const auspicioAhroun = {
-            id: "auspice_ahroun", name: "Ahroun", source: [ "werewolf" ],
-            system: [
-                "Rage inicial: 5",
-                "Renombre inicial: 2 puntos de Gloria y 1 de Honor"
-            ],
-            description: "Nacidos bajo la Luna Llena, son los guerreros y campeones de Gaia. Representan la fuerza y la ferocidad de los Garou, lideran el combate contra el Wyrm y protegen a su manada y a los indefensos."
-        };
+        const auspiceGarou = [
+            { id: "auspice_ragabash", name: "Ragabash", system: { startingRage: 1, startingRenown: {glory: 0, honor: 0, wisdom: 0} /* una combinacion que sume 3*/ }, description: "Nacidos bajo la Luna Nueva, son los embaucadores, cuestionadores y bromistas de los Garou. Desafían las tradiciones, ponen a prueba los límites de la Letanía y combaten al Wyrm mediante el engaño, la astucia y la sutileza. Comienzan con Rabia 1, y tres puntos a repartir entre Gloria, Honor y Sabiduría." },
+            { id: "auspice_theurge", name: "Theurge", system: { startingRage: 2, startingRenown: {glory: 0, honor: 0, wisdom: 3} }, description: "Nacidos bajo la Luna Creciente, son los videntes, chamanes y místicos de los Garou. Poseen una conexión especial con el mundo espiritual, interpretan los deseos de los espíritus y actúan como intermediarios entre ambos mundos." },
+            { id: "auspice_philodox", name: "Philodox", system: { startingRage: 3, startingRenown: {glory: 0, honor: 3, wisdom: 0} }, description: "Nacidos bajo la Media Luna, son los jueces, mediadores y guardianes de la tradición Garou. Comprenden la dualidad de su naturaleza y buscan mantener el equilibrio, resolver disputas y hacer cumplir la Letanía." },
+            { id: "auspice_galliard", name: "Galliard", source: [ "werewolf" ], system: { startingRage: 4, startingRenown: {glory: 2, honor: 0, wisdom: 1} }, description: "Nacidos bajo la Luna Gibosa, son los bardos, narradores y guardianes de la historia Garou. Conservan las leyendas de sus ancestros, inspiran a sus compañeros y transmiten las hazañas y enseñanzas de su pueblo." },
+            { id: "auspice_ahroun", name: "Ahroun", source: [ "werewolf" ], system: { startingRage: 5, startingRenown: {glory: 2, honor: 1, wisdom: 0} }, description: "Nacidos bajo la Luna Llena, son los guerreros y campeones de Gaia. Representan la fuerza y la ferocidad de los Garou, lideran el combate contra el Wyrm y protegen a su manada y a los indefensos." }
+        ];
 
         // --- GURAHL ---
-        const auspicioArcas = {
-            id: "shapechanger_auspice_arcas", name: "Arcas", source: [ "gurahl" ],
-            system: [
-                "Auspicio de Luna Nueva",
-                "Etapa inicial de aprendizaje y exploración"
-            ],
-            description: "Representa el comienzo del camino de un Gurahl. Es una etapa de aprendizaje, curiosidad y descubrimiento, durante la cual el joven oso conoce sus responsabilidades y recibe la enseñanza de sus mayores."
-        };
-
-        const auspicioUzmati = {
-            id: "shapechanger_auspice_uzmati", name: "Uzmati", source: [ "gurahl" ],
-            system: [
-                "Auspicio de Luna Llena",
-                "Afinidad con el combate y la protección"
-            ],
-            description: "Los Uzmati son los guerreros de Gaia. Durante esta etapa, el Gurahl aprende a defender su territorio y a combatir las amenazas que ponen en peligro a sus protegidos."
-        };
-
-        const auspicioKojubat = {
-            id: "shapechanger_auspice_ko jubat", name: "Kojubat", source: [ "gurahl" ],
-            system: [
-                "Auspicio de Luna Gibosa",
-                "Afinidad con la memoria y el aprendizaje"
-            ],
-            description: "Los Kojubat atraviesan una etapa de recuerdo y conocimiento. Estudian las tradiciones, las historias y las enseñanzas de los Gurahl."
-        };
-
-        const auspicioKieh = {
-            id: "shapechanger_auspice_kieh", name: "Kieh", source: [ "gurahl" ],
-            system: [
-                "Auspicio de Luna Menguante",
-                "Afinidad con la enseñanza y la espiritualidad"
-            ],
-            description: "Los Kieh se convierten en maestros y guías espirituales. Comparten sus conocimientos, ayudan a otros Gurahl a encontrar su camino y transmiten las tradiciones de su raza."
-        };
-
-        const auspicioRishi = {
-            id: "shapechanger_auspice_rishi", name: "Rishi", source: [ "gurahl" ],
-            system: [
-                "Auspicio de Luna Creciente",
-                "Afinidad con la sabiduría y la comprensión espiritual"
-            ],
-            description: "Los Rishi representan la culminación del aprendizaje de un Gurahl. Son sabios y consejeros que han adquirido una profunda comprensión de Gaia, los espíritus y el lugar de los Gurahl en el mundo."
-        };
+        const auspiceGurahl = [
+            { id: "shapechanger_auspice_arcas", name: "Arcas", system: { name: "Auspicio de Luna Nueva", description: "Etapa inicial de aprendizaje y exploración" }, description: "Representa el comienzo del camino de un Gurahl. Es una etapa de aprendizaje, curiosidad y descubrimiento, durante la cual el joven oso conoce sus responsabilidades y recibe la enseñanza de sus mayores." },
+            { id: "shapechanger_auspice_uzmati", name: "Uzmati", system: { name: "Auspicio de Luna Llena", description: "Afinidad con el combate y la protección" }, description: "Los Uzmati son los guerreros de Gaia. Durante esta etapa, el Gurahl aprende a defender su territorio y a combatir las amenazas que ponen en peligro a sus protegidos." },
+            { id: "shapechanger_auspice_ko jubat", name: "Kojubat", system: { name: "Auspicio de Luna Gibosa", description: "Afinidad con la memoria y el aprendizaje" }, description: "Los Kojubat atraviesan una etapa de recuerdo y conocimiento. Estudian las tradiciones, las historias y las enseñanzas de los Gurahl." },
+            { id: "shapechanger_auspice_kieh", name: "Kieh", system: { name: "Auspicio de Luna Menguante", description: "Afinidad con la enseñanza y la espiritualidad" }, description: "Los Kieh se convierten en maestros y guías espirituales. Comparten sus conocimientos, ayudan a otros Gurahl a encontrar su camino y transmiten las tradiciones de su raza." },
+            { id: "shapechanger_auspice_rishi", name: "Rishi", system: { name: "Auspicio de Luna Creciente", description: "Afinidad con la sabiduría y la comprensión espiritual" }, description: "Los Rishi representan la culminación del aprendizaje de un Gurahl. Son sabios y consejeros que han adquirido una profunda comprensión de Gaia, los espíritus y el lugar de los Gurahl en el mundo." },
+        ];
 
         // --- MOKOLÉ: AUSPICIOS SOLARES ---
-        const auspicioStriking = {
-            id: "shapechanger_auspice_striking", name: "Striking", source: [ "mokole" ],
-            system: [
-                "Auspicio solar: Sol naciente",
-                "Willpower inicial: 3",
-                "Beneficio: puede repetir una tirada de iniciativa una vez por escena, debiendo conservar el segundo resultado."
-            ],
-            description: "Los nacidos bajo el Sol Naciente son guerreros, cazadores y exploradores. Se concentran en el presente y reaccionan con rapidez ante el peligro."
-        };
+        const auspiceSunGurahl = [
+            { id: "shapechanger_auspice_striking", name: "Rampante", system: { name: "Sol naciente", startingWillpower: 3, description: "Beneficio: puede repetir una tirada de iniciativa una vez por escena, debiendo conservar el segundo resultado." }, description: "Los nacidos bajo el Sol Naciente son guerreros, cazadores y exploradores. Se concentran en el presente y reaccionan con rapidez ante el peligro." },
+            { id: "shapechanger_auspice_unshading", name: "Sin Sombra", system: { name: "Sol del mediodía", startingWillpower: 5, description: "Informacion insuficiente" }, description: "Los nacidos bajo el Sol del Mediodía representan la ley, el juicio y la vigilancia. Son guardianes del orden y protectores de sus comunidades." },
+            { id: "shapechanger_auspice_warding", name: "Vigilante", system: { name: "Sol poniente", startingWillpower: 3, description: "Informacion insuficiente" }, description: "Los nacidos bajo el Sol Poniente están asociados con la protección y la defensa. Su papel consiste en preservar aquello que debe sobrevivir y mantener a salvo a los suyos." },
+            { id: "shapechanger_auspice_gathering", name: "Recolector", system: { name: "Sol decorado", startingWillpower: 5, description: "Informacion insuficiente" }, description: "Los nacidos bajo el Sol Decorado están relacionados con la reunión, la comunidad y la unión de los Mokolé. Favorecen la cooperación y la conservación de los vínculos." },
+            { id: "shapechanger_auspice_concealing", name: "Oculto", system: { name: "Sol velado", startingWillpower: 4, description: "Beneficio: obtiene un dado adicional en tiradas de Sigilo para ocultarse o esconder objetos." }, description: "Los nacidos bajo el Sol Velado son místicos, estudiosos y exploradores de los secretos espirituales. Se especializan en el conocimiento oculto y en las formas sutiles de actuar." },
+            { id: "shapechanger_auspice_shining", name: "Brillante", system: { name: "Sol de medianoche", startingWillpower: 4, description: "Informacion insuficiente" }, description: "Los nacidos bajo el Sol de Medianoche están vinculados con la expresión, la representación y la transmisión de conocimientos. Suelen destacar en las artes y las tradiciones culturales." },
+            { id: "shapechanger_auspice_crowning", name: "Coronación", system: { name: "Sol eclipsado", startingWillpower: 5, description: "Informacion insuficiente" }, description: "Los nacidos bajo el Sol Eclipsado están asociados con el liderazgo y la autoridad. Son figuras destinadas a reunir seguidores y conducir a otros en momentos decisivos." }
+        ];
 
-        const auspicioUnshading = {
-            id: "shapechanger_auspice_unshading", name: "Unshading", source: [ "mokole" ],
-            system: [
-                "Auspicio solar: Sol del mediodía",
-                "Willpower inicial: 4"
-            ],
-            description: "Los nacidos bajo el Sol del Mediodía representan la ley, el juicio y la vigilancia. Son guardianes del orden y protectores de sus comunidades."
-        };
-
-        const auspicioWarding = {
-            id: "shapechanger_auspice_warding", name: "Warding", source: [ "mokole" ],
-            system: [
-                "Auspicio solar: Sol poniente",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos bajo el Sol Poniente están asociados con la protección y la defensa. Su papel consiste en preservar aquello que debe sobrevivir y mantener a salvo a los suyos."
-        };
-
-        const auspicioGathering = {
-            id: "shapechanger_auspice_gathering", name: "Gathering", source: [ "mokole" ],
-            system: [
-                "Auspicio solar: Sol de medianoche",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos bajo el Sol de Medianoche están relacionados con la reunión, la comunidad y la unión de los Mokolé. Favorecen la cooperación y la conservación de los vínculos."
-        };
-
-        const auspicioConcealing = {
-            id: "shapechanger_auspice_concealing", name: "Concealing", source: [ "mokole" ],
-            system: [
-                "Auspicio solar: Sol oculto",
-                "Willpower inicial: 4",
-                "Beneficio: obtiene un dado adicional en tiradas de Sigilo para ocultarse o esconder objetos."
-            ],
-            description: "Los nacidos bajo el Sol Oculto son místicos, estudiosos y exploradores de los secretos espirituales. Se especializan en el conocimiento oculto y en las formas sutiles de actuar."
-        };
-
-        const auspicioShining = {
-            id: "shapechanger_auspice_shining", name: "Shining", source: [ "mokole" ],
-            system: [
-                "Auspicio solar: Sol decorado",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos bajo el Sol Decorado están vinculados con la expresión, la representación y la transmisión de conocimientos. Suelen destacar en las artes y las tradiciones culturales."
-        };
-
-        const auspicioCrowning = {
-            id: "shapechanger_auspice_crowning", name: "Crowning", source: [ "mokole" ],
-            system: [
-                "Auspicio solar: Sol eclipsado",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos bajo el Sol Eclipsado están asociados con el liderazgo y la autoridad. Son figuras destinadas a reunir seguidores y conducir a otros en momentos decisivos."
-        };
-
-        // --- MOKOLÉ: AUSPICIOS ESTACIONALES ---
-        const auspicioVasanta = {
-            id: "shapechanger_auspice_vasanta", name: "Vasanta", source: [ "mokole" ],
-            system: [
-                "Auspicio estacional: Primavera",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos durante la primavera representan el renacimiento, la exploración y el comienzo de nuevos caminos. Son viajeros y guerreros dispuestos a descubrir nuevas experiencias."
-        };
-
-        const auspicioGrisma = {
-            id: "shapechanger_auspice_grisma", name: "Grisma", source: [ "mokole" ],
-            system: [
-                "Auspicio estacional: Verano",
-                "Willpower inicial: 4",
-                "Beneficio: comparte el beneficio del auspicio solar Gathering."
-            ],
-            description: "Los nacidos durante el verano son jueces y guardianes de la justicia. Se espera que busquen la verdad y mantengan el orden dentro de sus comunidades."
-        };
-
-        const auspicioZarad = {
-            id: "shapechanger_auspice_zarad", name: "Zarad", source: [ "mokole" ],
-            system: [
-                "Auspicio estacional: Otoño",
-                "Willpower inicial: 3",
-                "Beneficio: comparte el beneficio del auspicio solar Concealing."
-            ],
-            description: "Los nacidos durante el otoño son místicos y espiritualistas. Muchos se convierten en sacerdotes, estudiosos de las tradiciones o intermediarios con el mundo espiritual."
-        };
-
-        const auspicioHemanta = {
-            id: "shapechanger_auspice_hemanta", name: "Hemanta", source: [ "mokole" ],
-            system: [
-                "Auspicio estacional: Invierno",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos durante el invierno están asociados con la resistencia, la introspección y la conservación. Su naturaleza refleja los tiempos de quietud y preparación."
-        };
+        // --- MOKOLÉ: AUSPICIOS ESTACIONALES (MAKARA) ---
+        const auspiceSeasonMokole = [
+            { id: "shapechanger_auspice_vasanta", name: "Vasanta, Auspicio estacional: Primavera", system: { startingWillpower: 3, description: "Beneficio: comparte el beneficio del auspicio solar Rampante (puede repetir una tirada de iniciativa una vez por escena, conservando el segundo resultado)." }, description: "Los nacidos durante la primavera representan el renacimiento, la exploración y el comienzo de nuevos caminos. Son viajeros y guerreros dispuestos a descubrir nuevas experiencias." },
+            { id: "shapechanger_auspice_grisma", name: "Grisma, Auspicio estacional: Verano", system: { startingWillpower: 4, description: "Beneficio: comparte el beneficio del auspicio solar Sin Sombra." }, description: "Los nacidos durante el verano son jueces y guardianes de la justicia. Se espera que busquen la verdad y mantengan el orden dentro de sus comunidades." },
+            { id: "shapechanger_auspice_zarad", name: "Zarad, Auspicio estacional: Otoño", system: { startingWillpower: 3, description: "Beneficio: comparte el beneficio del auspicio solar Oculto (obtiene un dado adicional en tiradas de Sigilo para ocultarse o esconder objetos)." }, description: "Los nacidos durante el otoño son místicos y espiritualistas. Muchos se convierten en sacerdotes, estudiosos de las tradiciones o intermediarios con el mundo espiritual." },
+            { id: "shapechanger_auspice_hemanta", name: "Hemanta, Auspicio estacional: Invierno", system: { startingWillpower: 4, description: "Beneficio: comparte el beneficio del auspicio solar Vigilante." }, description: "Los nacidos durante el invierno están asociados con la resistencia, la introspección y la conservación. Su naturaleza refleja los tiempos de quietud y preparación." }
+        ];
 
         // --- NAGAH ---
-        const auspicioKamakshi = {
-            id: "shapechanger_auspice_kamakshi", name: "Kamakshi", source: [ "nagah" ],
-            system: [
-                "Auspicio estacional: Primavera",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos durante la primavera están asociados con el renacimiento y el comienzo de nuevos ciclos. Su naturaleza se relaciona con la renovación y el crecimiento."
-        };
-
-        const auspicioKartikeya = {
-            id: "shapechanger_auspice_kartikeya", name: "Kartikeya", source: [ "nagah" ],
-            system: [
-                "Auspicio estacional: Verano",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos durante el verano están asociados con el fuego, la fuerza y la acción. Su naturaleza refleja la intensidad y la energía de esta estación."
-        };
-
-        const auspicioKamsa = {
-            id: "shapechanger_auspice_kamsa", name: "Kamsa", source: [ "nagah" ],
-            system: [
-                "Auspicio estacional: Otoño",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos durante el otoño están asociados con el cambio, la transición y la transformación. Su naturaleza refleja el final de los ciclos y la preparación para lo que viene."
-        };
-
-        const auspicioKali = {
-            id: "shapechanger_auspice_kali", name: "Kali", source: [ "nagah" ],
-            system: [
-                "Auspicio estacional: Invierno",
-                "Informacion insuficiente"
-            ],
-            description: "Los nacidos durante el invierno están asociados con la muerte, la quietud y la renovación. Su naturaleza refleja la dureza de la estación y la necesidad de sobrevivir."
-        };
+        const auspiceNagah = [
+            { id: "shapechanger_auspice_kamakshi", name: "Kamakshi, Auspicio estacional: Primavera", system: [ "Informacion insuficiente" ], description: "Los nacidos durante la primavera están asociados con el renacimiento y el comienzo de nuevos ciclos. Su naturaleza se relaciona con la renovación y el crecimiento." },
+            { id: "shapechanger_auspice_kartikeya", name: "Kartikeya, Auspicio estacional: Verano", system: [ "Informacion insuficiente" ], description: "Los nacidos durante el verano están asociados con el fuego, la fuerza y la acción. Su naturaleza refleja la intensidad y la energía de esta estación." },
+            { id: "shapechanger_auspice_kamsa", name: "Kamsa, Auspicio estacional: Otoño", system: [ "Informacion insuficiente" ], description: "Los nacidos durante el otoño están asociados con el cambio, la transición y la transformación. Su naturaleza refleja el final de los ciclos y la preparación para lo que viene." },
+            { id: "shapechanger_auspice_kali", name: "Kali, Auspicio estacional: Invierno", system: [ "Informacion insuficiente" ], description: "Los nacidos durante el invierno están asociados con la muerte, la quietud y la renovación. Su naturaleza refleja la dureza de la estación y la necesidad de sobrevivir." },
+        ];
 
         // --- ROKEA ---
-        const auspicioBrightwater = {
-            id: "shapechanger_auspice_brightwater", name: "Brightwater", source: [ "rokea" ],
-            system: [
-                "Nacidos durante un día soleado o bajo la Luna Llena",
-                "Rage inicial: 5"
-            ],
-            description: "Los Brightwater son los guerreros más feroces de los Rokea. Tienen una fuerte conexión con la superficie del océano y suelen ser los más propensos a convertirse en Betweeners."
-        };
-
-        const auspicioDimwater = {
-            id: "shapechanger_auspice_dimwater", name: "Dimwater", source: [ "rokea" ],
-            system: [
-                "Nacidos durante días muy nublados o durante la noche, excepto bajo Luna Nueva o Luna Llena",
-                "Informacion insuficiente"
-            ],
-            description: "Los Dimwater son los más numerosos entre los Rokea. Actúan como mediadores, jueces y responsables de mantener el equilibrio dentro de su sociedad."
-        };
-
-        const auspicioDarkwater = {
-            id: "shapechanger_auspice_darkwater", name: "Darkwater", source: [ "rokea" ],
-            system: [
-                "Nacidos durante eclipses o bajo la Luna Nueva",
-                "Informacion insuficiente"
-            ],
-            description: "Los Darkwater son místicos, chamanes y exploradores. Buscan comprender los misterios del océano y del mundo espiritual."
-        };
-
+        const auspiceRokea = [
+            { id: "shapechanger_auspice_brightwater", name: "Brightwater", system: { description: "Nacidos durante un día soleado o bajo la Luna Llena", startingRage: 5 }, description: "Los Brightwater son los guerreros más feroces de los Rokea. Tienen una fuerte conexión con la superficie del océano y suelen ser los más propensos a convertirse en Betweeners." },
+            { id: "shapechanger_auspice_dimwater", name: "Dimwater", system: { description: "Nacidos durante días muy nublados o durante la noche, excepto bajo Luna Nueva o Luna Llena", startingRage: SAMBUCA }, description: "Los Dimwater son los más numerosos entre los Rokea. Actúan como mediadores, jueces y responsables de mantener el equilibrio dentro de su sociedad." },
+            { id: "shapechanger_auspice_darkwater", name: "Darkwater", system: { description: "Nacidos durante eclipses o bajo la Luna Nueva", startingRage: SAMBUCA }, description: "Los Darkwater son místicos, chamanes y exploradores. Buscan comprender los misterios del océano y del mundo espiritual." },
+        ];
 
         // --- HENGEYOKAI: AUSPICIOS DE LAS CORTES ---
-        const auspicioLantern = {
-            id: "shapechanger_auspice_lantern", name: "Lantern", source: [ "hengeyokai" ],
-            system: [
-                "Auspicio de las Cortes de las Bestias",
-                "Informacion insuficiente"
-            ],
-            description: "Los Lantern son guías espirituales y consejeros. Buscan iluminar el camino de los demás mediante el conocimiento y la comprensión."
-        };
-
-        const auspicioFist = {
-            id: "shapechanger_auspice_fist", name: "Fist", source: [ "hengeyokai" ],
-            system: [
-                "Auspicio de las Cortes de las Bestias",
-                "Informacion insuficiente"
-            ],
-            description: "Los Fist son guerreros y protectores. Representan la fuerza y la capacidad de actuar frente a las amenazas."
-        };
-
-        const auspicioMirror = {
-            id: "shapechanger_auspice_mirror", name: "Mirror", source: [ "hengeyokai" ],
-            system: [
-                "Auspicio de las Cortes de las Bestias",
-                "Informacion insuficiente"
-            ],
-            description: "Los Mirror son observadores y mediadores. Buscan comprender las distintas perspectivas y mantener el equilibrio."
-        };
-
-        const auspicioLeaf = {
-            id: "shapechanger_auspice_leaf", name: "Leaf", source: [ "hengeyokai" ],
-            system: [
-                "Auspicio de las Cortes de las Bestias",
-                "Informacion insuficiente"
-            ],
-            description: "Los Leaf están vinculados con la naturaleza, la renovación y el crecimiento. Suelen desempeñar funciones de cuidado y preservación."
-        };
-
-        const auspicioPillar = {
-            id: "shapechanger_auspice_pillar", name: "Pillar", source: [ "hengeyokai" ],
-            system: [
-                "Auspicio de las Cortes de las Bestias",
-                "Informacion insuficiente"
-            ],
-            description: "Los Pillar son los guardianes de las tradiciones y de la estructura social. Representan la estabilidad y la continuidad de las Cortes."
-        };
-
-        const auspicioCourtier = {
-            id: "shapechanger_auspice_courtier", name: "Courtier", source: [ "hengeyokai" ],
-            system: [
-                "Auspicio de las Cortes de las Bestias",
-                "Informacion insuficiente"
-            ],
-            description: "Los Courtier son diplomáticos y representantes. Se ocupan de las relaciones entre individuos, grupos y cortes, utilizando la palabra y la negociación."
-        };
+        const auspiceHengeyokai = [
+            { id: "shapechanger_auspice_lantern", name: "Lantern", system: { description: "Auspicio de las Cortes de las Bestias", description: "Coordinador y guía: Lidera, media disputas y mantiene la armonía del grupo." }, description: "Los Lantern son guías espirituales y consejeros. Buscan iluminar el camino de los demás mediante el conocimiento y la comprensión." },
+            { id: "shapechanger_auspice_fist", name: "Fist", system: { description: "Auspicio de las Cortes de las Bestias", description: "Guerrero principal: Especialista en combate directo y defensa física del sentai." }, description: "Los Fist son guerreros y protectores. Representan la fuerza y la capacidad de actuar frente a las amenazas." },
+            { id: "shapechanger_auspice_mirror", name: "Mirror", system: { description: "Auspicio de las Cortes de las Bestias", description: "Místico y portavoz espiritual: Enlace con el Mundo Yin/Yang, los espíritus y los rituales." }, description: "Los Mirror son observadores y mediadores. Buscan comprender las distintas perspectivas y mantener el equilibrio." },
+            { id: "shapechanger_auspice_leaf", name: "Leaf", system: { description: "Auspicio de las Cortes de las Bestias", description: "Explorador y espía: Maestro del sigilo, infiltración y obtención de secretos." }, description: "Los Leaf están vinculados con la naturaleza, la renovación y el crecimiento. Suelen desempeñar funciones de cuidado y preservación." },
+            { id: "shapechanger_auspice_pillar", name: "Pillar", system: { description: "Auspicio de las Cortes de las Bestias", description: "Soporte moral y físico: Mantiene el ánimo, preserva la historia y respalda a sus compañeros." }, description: "Los Pillar son los guardianes de las tradiciones y de la estructura social. Representan la estabilidad y la continuidad de las Cortes." },
+            { id: "shapechanger_auspice_courtier", name: "Courtier", system: { description: "Auspicio de las Cortes de las Bestias", description: "Guardián del Nido de Dragón: Protege los lugares sagrados (caerns), supervisa a los Parentela y entrena a los jóvenes." }, description: "Los Courtier son diplomáticos y representantes. Se ocupan de las relaciones entre individuos, grupos y cortes, utilizando la palabra y la negociación." }
+        ];
 
         // --- ANANASI: TENERE ---
-        const aspectoTenereMyrmidon = {
-            id: "aspect_tenere_myrmidon", name: "Tenere - Myrmidon", source: [ "ananasi" ],
-            system: [
-                "Aspecto: Weaver",
-                "Facción: Guerrero",
-                "Renombre inicial: 3 Obedience"
-            ],
-            description: "Guerreros dedicados al orden y la estructura. Protegen la Gran Telaraña y actúan para preservar la estabilidad del tejido de la realidad."
-        };
-
-        const aspectoTenereViskr = {
-            id: "aspect_tenere_viskr", name: "Tenere - Viskr", source: [ "ananasi" ],
-            system: [
-                "Aspecto: Weaver",
-                "Facción: Equilibrador",
-                "Renombre inicial: 3 Obedience"
-            ],
-            description: "Jueces y buscadores de equilibrio. Estudian las conexiones de la Gran Telaraña y buscan corregir aquello que amenaza su estructura."
-        };
-
-        const aspectoTenereWyrsta = {
-            id: "aspect_tenere_wyrsta", name: "Tenere - Wyrsta", source: [ "ananasi" ],
-            system: [
-                "Aspecto: Weaver",
-                "Facción: Cuestionador",
-                "Renombre inicial: 3 Obedience"
-            ],
-            description: "Cuestionan las estructuras establecidas y estudian cómo podrían modificarse para servir mejor a los objetivos de la Reina Ananasa."
-        };
+        const aspectoTenereAnanasi = [
+            { id: "aspect_tenere_myrmidon", name: "Tenere - Myrmidon", source: ["ananasi"], system: { aspect: "Weaver", faction: "Guerrero", startingRenown: { obedience: 3 } }, description: "Guerreros dedicados al orden y la estructura. Protegen la Gran Telaraña y actúan para preservar la estabilidad del tejido de la realidad." },
+            { id: "aspect_tenere_viskr", name: "Tenere - Viskr", source: ["ananasi"], system: { aspect: "Weaver", faction: "Equilibrador", startingRenown: { obedience: 3 } }, description: "Jueces y buscadores de equilibrio. Estudian las conexiones de la Gran Telaraña y buscan corregir aquello que amenaza su estructura." },
+            { id: "aspect_tenere_wyrsta", name: "Tenere - Wyrsta", source: ["ananasi"], system: { aspect: "Weaver", faction: "Cuestionador", startingRenown: { obedience: 3 } }, description: "Cuestionan las estructuras establecidas y estudian cómo podrían modificarse para servir mejor a los objetivos de la Reina Ananasa." }
+        ];
 
         // --- ANANASI: HATAR ---
-        const aspectoHatarMyrmidon = {
-            id: "aspect_hatar_myrmidon", name: "Hatar - Myrmidon", source: [ "ananasi" ],
-            system: [
-                "Aspecto: Wyrm",
-                "Facción: Guerrero",
-                "Renombre inicial: 3 Cunning"
-            ],
-            description: "Guerreros dedicados a la destrucción controlada. Desmantelan aquello que consideran necesario eliminar para restaurar el equilibrio original del Wyrm."
-        };
-
-        const aspectoHatarViskr = {
-            id: "aspect_hatar_viskr", name: "Hatar - Viskr", source: [ "ananasi" ],
-            system: [
-                "Aspecto: Wyrm",
-                "Facción: Equilibrador",
-                "Renombre inicial: 3 Cunning"
-            ],
-            description: "Estudian la destrucción y buscan comprender qué debe ser deshecho para restaurar el propósito original del Wyrm."
-        };
-
-        const aspectoHatarWyrsta = {
-            id: "aspect_hatar_wyrsta", name: "Hatar - Wyrsta", source: [ "ananasi" ],
-            system: [
-                "Aspecto: Wyrm",
-                "Facción: Cuestionador",
-                "Renombre inicial: 3 Cunning"
-            ],
-            description: "Cuestionan la corrupción del Wyrm y buscan comprender la destrucción en su forma más pura, sin la influencia corruptora que lo domina."
-        };
+        const aspectoHatarAnanasi = [
+            { id: "aspect_hatar_myrmidon", name: "Hatar - Myrmidon", source: ["ananasi"], system: { aspect: "Wyrm", faction: "Guerrero", startingRenown: { cunning: 3 } }, description: "Guerreros dedicados a la destrucción controlada. Desmantelan aquello que consideran necesario eliminar para restaurar el equilibrio original del Wyrm." },
+            { id: "aspect_hatar_viskr", name: "Hatar - Viskr", source: ["ananasi"], system: { aspect: "Wyrm", faction: "Equilibrador", startingRenown: { cunning: 3 } }, description: "Estudian la destrucción y buscan comprender qué debe ser deshecho para restaurar el propósito original del Wyrm." },
+            { id: "aspect_hatar_wyrsta", name: "Hatar - Wyrsta", source: ["ananasi"], system: { aspect: "Wyrm", faction: "Cuestionador", startingRenown: { cunning: 3 } }, description: "Cuestionan la corrupción del Wyrm y buscan comprender la destrucción en su forma más pura, sin la influencia corruptora que lo domina." }
+        ];
 
         // --- ANANASI: KUMOTI ---
-        const aspectoKumotiMyrmidon = {
-            id: "aspect_kumoti_myrmidon", name: "Kumoti - Myrmidon", source: [ "ananasi" ],
-            system: [
-                "Aspecto: Wyld",
-                "Facción: Guerrero",
-                "Renombre inicial: 3 Sabiduria"
-            ],
-            description: "Agentes del cambio que manipulan su entorno para combatir el estancamiento. Promueven la transformación y el crecimiento mediante acciones directas."
-        };
-
-        const aspectoKumotiViskr = {
-            id: "aspect_kumoti_viskr", name: "Kumoti - Viskr", source: [ "ananasi" ],
-            system: [
-                "Aspecto: Wyld",
-                "Facción: Equilibrador",
-                "Renombre inicial: 3 Sabiduria"
-            ],
-            description: "Buscan comprender las fuerzas del cambio y determinar cómo deben evolucionar las cosas para evitar el estancamiento y la entropía."
-        };
-
-        const aspectoKumotiWyrsta = {
-            id: "aspect_kumoti_wyrsta", name: "Kumoti - Wyrsta", source: [ "ananasi" ],
-            system: [
-                "Aspecto: Wyld",
-                "Facción: Cuestionador",
-                "Renombre inicial: 3 Sabiduria"
-            ],
-            description: "Cuestionan las estructuras existentes y buscan formas inesperadas de provocar cambios. Combaten las fuerzas que intentan imponer un orden permanente."
-        };
+        const aspectoKumotiAnanasi = [
+            { id: "aspect_kumoti_myrmidon", name: "Kumoti - Myrmidon", source: ["ananasi"], system: { aspect: "Wyld", faction: "Guerrero", startingRenown: { wisdom: 3 } }, description: "Agentes del cambio que manipulan su entorno para combatir el estancamiento. Promueven la transformación y el crecimiento mediante acciones directas." },
+            { id: "aspect_kumoti_viskr", name: "Kumoti - Viskr", source: ["ananasi"], system: { aspect: "Wyld", faction: "Equilibrador", startingRenown: { wisdom: 3 } }, description: "Buscan comprender las fuerzas del cambio y determinar cómo deben evolucionar las cosas para evitar el estancamiento y la entropía." },
+            { id: "aspect_kumoti_wyrsta", name: "Kumoti - Wyrsta", source: ["ananasi"], system: { aspect: "Wyld", faction: "Cuestionador", startingRenown: { wisdom: 3 } }, description: "Cuestionan las estructuras existentes y buscan formas inesperadas de provocar cambios. Combaten las fuerzas que intentan imponer un orden permanente." }
+        ];
 
         // --- RATKIN: ASPECTOS ---
-        const aspectoRatkinEngineer = {
-            id: "aspect_ratkin_engineer", name: "Engineer", source: [ "ratkin" ],
-            system: [
-                "Rage inicial: 2",
-                "Gnosis inicial: determinada por el Breed",
-                "Willpower inicial: 3"
-            ],
-            description: "Inventores y técnicos de los Ratkin. Utilizan conocimientos mecánicos, tecnología improvisada y artefactos para ayudar a sus colonias."
-        };
-
-        const aspectoRatkinKnifeSkulker = {
-            id: "aspect_ratkin_knife_skulker", name: "Knife-Skulker", source: [ "ratkin" ],
-            system: [
-                "Rage inicial: 3",
-                "Gnosis inicial: determinada por el Breed",
-                "Willpower inicial: 3"
-            ],
-            description: "Asesinos, infiltradores y especialistas en emboscadas. Se mueven en las sombras y eliminan objetivos mediante ataques rápidos y precisos."
-        };
-
-        const aspectoRatkinMunchmausen = {
-            id: "aspect_ratkin_munchmausen", name: "Munchmausen", source: [ "ratkin" ],
-            system: [
-                "Rage inicial: 4",
-                "Gnosis inicial: determinada por el Breed",
-                "Willpower inicial: 3"
-            ],
-            description: "Narradores, embaucadores y aventureros. Utilizan historias, engaños y creatividad para confundir a sus enemigos e inspirar a otros Ratkin."
-        };
-
-        const aspectoRatkinPlagueLord = {
-            id: "aspect_ratkin_plague_lord", name: "Plague Lord", source: [ "ratkin" ],
-            system: [
-                "Rage inicial: 3",
-                "Gnosis inicial: determinada por el Breed",
-                "Willpower inicial: 3"
-            ],
-            description: "Especialistas en enfermedades, venenos y plagas. Manipulan la enfermedad como arma y consideran la infección una herramienta para combatir a sus enemigos."
-        };
-
-        const aspectoRatkinShadowSeer = {
-            id: "aspect_ratkin_shadow_seer", name: "Shadow Seer", source: [ "ratkin" ],
-            system: [
-                "Rage inicial: 2",
-                "Gnosis inicial: determinada por el Breed",
-                "Willpower inicial: 3"
-            ],
-            description: "Videntes y místicos que interpretan señales espirituales y perciben las influencias de la Tejedora y el Wyrm. Actúan como consejeros y guías de sus colonias."
-        };
-
-        const aspectoRatkinTunnelRunner = {
-            id: "aspect_ratkin_tunnel_runner", name: "Tunnel Runner", source: [ "ratkin" ],
-            system: [
-                "Rage inicial: 1",
-                "Gnosis inicial: determinada por el Breed",
-                "Willpower inicial: 3"
-            ],
-            description: "Exploradores y mensajeros que dominan los túneles y pasajes subterráneos. Son expertos en desplazarse, escapar y encontrar rutas ocultas."
-        };
-
-        const aspectoRatkinTwitcher = {
-            id: "aspect_ratkin_twitcher", name: "Twitcher", source: [ "ratkin" ],
-            system: [
-                "Rage inicial: 5",
-                "Gnosis inicial: determinada por el Breed",
-                "Willpower inicial: 3"
-            ],
-            description: "Ratkin impredecibles y extremadamente inestables. Su comportamiento errático y su violencia los convierten en individuos peligrosos incluso para sus propios compañeros."
-        };
-
-        const aspectoRatkinWarrior = {
-            id: "aspect_ratkin_warrior", name: "Warrior", source: [ "ratkin" ],
-            system: [
-                "Rage inicial: 4",
-                "Gnosis inicial: determinada por el Breed",
-                "Willpower inicial: 3",
-                "Beneficio: obtiene un nivel de Salud adicional."
-            ],
-            description: "Combatientes dedicados a la defensa de sus colonias y a la guerra contra sus enemigos. Son luchadores directos y resistentes."
-        };
+        const aspectosRatkin = [
+            { id: "aspect_ratkin_engineer", name: "Engineer", source: ["ratkin"], system: { startingRage: 2, startingGnosis: "breed", startingWillpower: 3 }, description: "Inventores y técnicos de los Ratkin. Utilizan conocimientos mecánicos, tecnología improvisada y artefactos para ayudar a sus colonias." },
+            { id: "aspect_ratkin_knife_skulker", name: "Knife-Skulker", source: ["ratkin"], system: { startingRage: 3, startingGnosis: "breed", startingWillpower: 3 }, description: "Asesinos, infiltradores y especialistas en emboscadas. Se mueven en las sombras y eliminan objetivos mediante ataques rápidos y precisos." },
+            { id: "aspect_ratkin_munchmausen", name: "Munchmausen", source: ["ratkin"], system: { startingRage: 4, startingGnosis: "breed", startingWillpower: 3 }, description: "Narradores, embaucadores y aventureros. Utilizan historias, engaños y creatividad para confundir a sus enemigos e inspirar a otros Ratkin." },
+            { id: "aspect_ratkin_plague_lord", name: "Plague Lord", source: ["ratkin"], system: { startingRage: 3, startingGnosis: "breed", startingWillpower: 3 }, description: "Especialistas en enfermedades, venenos y plagas. Manipulan la enfermedad como arma y consideran la infección una herramienta para combatir a sus enemigos." },
+            { id: "aspect_ratkin_shadow_seer", name: "Shadow Seer", source: ["ratkin"], system: { startingRage: 2, startingGnosis: "breed", startingWillpower: 3 }, description: "Videntes y místicos que interpretan señales espirituales y perciben las influencias de la Tejedora y el Wyrm. Actúan como consejeros y guías de sus colonias." },
+            { id: "aspect_ratkin_tunnel_runner", name: "Tunnel Runner", source: ["ratkin"], system: { startingRage: 1, startingGnosis: "breed", startingWillpower: 3 }, description: "Exploradores y mensajeros que dominan los túneles y pasajes subterráneos. Son expertos en desplazarse, escapar y encontrar rutas ocultas." },
+            { id: "aspect_ratkin_twitcher", name: "Twitcher", source: ["ratkin"], system: { startingRage: 5, startingGnosis: "breed", startingWillpower: 3 }, description: "Ratkin impredecibles y extremadamente inestables. Su comportamiento errático y su violencia los convierten en individuos peligrosos incluso para sus propios compañeros." },
+            { id: "aspect_ratkin_warrior", name: "Warrior", source: ["ratkin"], system: { startingRage: 4, startingGnosis: "breed", startingWillpower: 3, additionalHealthLevel: 1 }, description: "Combatientes dedicados a la defensa de sus colonias y a la guerra contra sus enemigos. Son luchadores directos y resistentes." }
+        ];
 
         // --- KITSUNE: CAMINOS ---
-        const caminoKitsuneKataribe = {
-            id: "path_kitsune_kataribe", name: "Kataribe", source: [ "kitsune" ],
-            system: [
-                "Elemento: Nendo (Arcilla)",
-                "Combinación elemental: Tierra y Agua",
-                "Rage inicial: 2"
-            ],
-            description: "Constructores, artesanos, poetas y recopiladores de conocimiento. Conservan historias y tradiciones, crean objetos y transmiten la memoria de los Kitsune."
-        };
-
-        const caminoKitsuneGukutsushi = {
-            id: "path_kitsune_gukutsushi", name: "Gukutsushi", source: [ "kitsune" ],
-            system: [
-                "Elemento: Kiri (Niebla)",
-                "Combinación elemental: Agua y Aire",
-                "Rage inicial: 2"
-            ],
-            description: "Tejedores de sueños, ilusionistas y sanadores. Se especializan en manipular la percepción, la mente y las emociones, y en comprender la psicología de los demás."
-        };
-
-        const caminoKitsuneDoshi = {
-            id: "path_kitsune_doshi", name: "Doshi", source: [ "kitsune" ],
-            system: [
-                "Elemento: Inazuma (Relámpago)",
-                "Combinación elemental: Fuego y Aire",
-                "Rage inicial: 3"
-            ],
-            description: "Hechiceros y chamanes que dominan la magia y la comunicación espiritual. No dudan en utilizar poderes peligrosos o someter Perdiciones si consideran que sirven a un propósito mayor."
-        };
-
-        const caminoKitsuneEji = {
-            id: "path_kitsune_eji", name: "Eji", source: [ "kitsune" ],
-            system: [
-                "Elemento: Yogan (Lava)",
-                "Combinación elemental: Tierra y Fuego",
-                "Rage inicial: 4"
-            ],
-            description: "Guerreros de los Kitsune. Son combatientes disciplinados que prefieren la precisión y la estrategia a la fuerza bruta, conscientes de su fragilidad frente a otros cambiaformas."
-        };
+        const caminosKitsune = [
+            { id: "path_kitsune_kataribe", name: "Kataribe", source: ["kitsune"], system: { element: "Nendo (Arcilla)", elementalCombination: ["Tierra", "Agua"], startingRage: 2 }, description: "Constructores, artesanos, poetas y recopiladores de conocimiento. Conservan historias y tradiciones, crean objetos y transmiten la memoria de los Kitsune." },
+            { id: "path_kitsune_gukutsushi", name: "Gukutsushi", source: ["kitsune"], system: { element: "Kiri (Niebla)", elementalCombination: ["Agua", "Aire"], startingRage: 2 }, description: "Tejedores de sueños, ilusionistas y sanadores. Se especializan en manipular la percepción, la mente y las emociones, y en comprender la psicología de los demás." },
+            { id: "path_kitsune_doshi", name: "Doshi", source: ["kitsune"], system: { element: "Inazuma (Relámpago)", elementalCombination: ["Fuego", "Aire"], startingRage: 3 }, description: "Hechiceros y chamanes que dominan la magia y la comunicación espiritual. No dudan en utilizar poderes peligrosos o someter Perdiciones si consideran que sirven a un propósito mayor." },
+            { id: "path_kitsune_eji", name: "Eji", source: ["kitsune"], system: { element: "Yogan (Lava)", elementalCombination: ["Tierra", "Fuego"], startingRage: 4 }, description: "Guerreros de los Kitsune. Son combatientes disciplinados que prefieren la precisión y la estrategia a la fuerza bruta, conscientes de su fragilidad frente a otros cambiaformas." }
+        ];
 
         // --- BASTET: PRYIO ---
-        const pryioBastetDaylight = {
-            id: "pryio_bastet_daylight", name: "Daylight", source: [ "bastet" ],
-            system: [
-                "Pryio: Luz del día",
-                "Recupera Willpower al enfrentar desafíos directamente y superarlos mediante el coraje o la buena voluntad."
-            ],
-            description: "Los Bastet de Daylight son abiertos, directos y sociables. Suelen ser diplomáticos, guerreros, legisladores y protectores. Prefieren afrontar los problemas de frente y actuar con honestidad."
-        };
-
-        const pryioBastetTwilight = {
-            id: "pryio_bastet_twilight", name: "Twilight", source: [ "bastet" ],
-            system: [
-                "Pryio: Crepúsculo",
-                "Recupera Willpower al resolver misterios, reflexionar antes de actuar o crear acertijos que conduzcan a otros hacia la verdad."
-            ],
-            description: "Los Bastet de Twilight son curiosos, introspectivos y atraídos por los misterios. Buscan verdades ocultas y suelen desempeñarse como investigadores, espías, abogados o místicos."
-        };
-
-        const pryioBastetNight = {
-            id: "pryio_bastet_night", name: "Night", source: [ "bastet" ],
-            system: [
-                "Pryio: Noche",
-                "Recupera Willpower al proteger su privacidad, mantener secretos o realizar acciones que incomoden a quienes invaden su espacio."
-            ],
-            description: "Los Bastet de Night son reservados, solitarios y desconfiados. Protegen ferozmente su intimidad y suelen inclinarse por actividades discretas, como la investigación, el asesinato, la ciencia o las artes oscuras."
-        };
-
-        // --- AUSPICIOS GAROU ---
-        const auspiciosGarou = [ auspicioRagabash, auspicioTheurge, auspicioPhilodox, auspicioGalliard, auspicioAhroun ];
-
-        // --- AUSPICIOS GURAHL ---
-        const auspiciosGurahl = [ auspicioArcas, auspicioUzmati, auspicioKojubat, auspicioKieh, auspicioRishi ];
-
-        // --- AUSPICIOS MOKOLÉ (SOLARES) ---
-        const auspiciosMokoleSolares = [ auspicioStriking, auspicioUnshading, auspicioWarding, auspicioGathering, auspicioConcealing, auspicioShining, auspicioCrowning ];
-
-        // --- AUSPICIOS MOKOLÉ (ESTACIONALES) ---
-        const auspiciosMokoleEstacionales = [ auspicioVasanta, auspicioGrisma, auspicioZarad, auspicioHemanta ]; 
-
-        // --- AUSPICIOS NAGAH ---
-        const auspiciosNagah = [ auspicioKamakshi, auspicioKartikeya, auspicioKamsa, auspicioKali ];
-
-        // --- AUSPICIOS ROKEA ---
-        const auspiciosRokea = [ auspicioBrightwater, auspicioDimwater, auspicioDarkwater ];
-
-        // --- AUSPICIOS HENGEYOKAI ---
-        const auspiciosHengeyokai = [ auspicioLantern, auspicioFist, auspicioMirror, auspicioLeaf, auspicioPillar, auspicioCourtier ];
-
-        // --- ASPECTOS ANANASI: TENERE ---
-        const aspectosAnanasiTenere = [ aspectoTenereMyrmidon, aspectoTenereViskr, aspectoTenereWyrsta ];  
-
-        // --- ASPECTOS ANANASI: HATAR ---
-        const aspectosAnanasiHatar = [ aspectoHatarMyrmidon, aspectoHatarViskr, aspectoHatarWyrsta ];
-
-        // --- ASPECTOS ANANASI: KUMOTI ---
-        const aspectosAnanasiKumoti = [ aspectoKumotiMyrmidon, aspectoKumotiViskr, aspectoKumotiWyrsta ];
-
-        // --- ASPECTOS RATKIN ---
-        const aspectosRatkin = [ aspectoRatkinEngineer, aspectoRatkinKnifeSkulker, aspectoRatkinMunchmausen, aspectoRatkinPlagueLord, aspectoRatkinShadowSeer, aspectoRatkinTunnelRunner, aspectoRatkinTwitcher, aspectoRatkinWarrior ];
+        const pryiosBastet = [
+            { id: "pryio_bastet_daylight", name: "Daylight", source: ["bastet"], system: { pryio: "Luz del día", willpowerRecovery: "Enfrentar desafíos directamente y superarlos mediante el coraje o la buena voluntad." }, description: "Los Bastet de Daylight son abiertos, directos y sociables. Suelen ser diplomáticos, guerreros, legisladores y protectores. Prefieren afrontar los problemas de frente y actuar con honestidad." },
+            { id: "pryio_bastet_twilight", name: "Twilight", source: ["bastet"], system: { pryio: "Crepúsculo", willpowerRecovery: "Resolver misterios, reflexionar antes de actuar o crear acertijos que conduzcan a otros hacia la verdad." }, description: "Los Bastet de Twilight son curiosos, introspectivos y atraídos por los misterios. Buscan verdades ocultas y suelen desempeñarse como investigadores, espías, abogados o místicos." },
+            { id: "pryio_bastet_night", name: "Night", source: ["bastet"], system: { pryio: "Noche", willpowerRecovery: "Proteger su privacidad, mantener secretos o realizar acciones que incomoden a quienes invaden su espacio." }, description: "Los Bastet de Night son reservados, solitarios y desconfiados. Protegen ferozmente su intimidad y suelen inclinarse por actividades discretas, como la investigación, el asesinato, la ciencia o las artes oscuras." }
+        ];
 
         // --- RENOMBRE ---
         const renownCunning = {
@@ -5158,109 +4706,33 @@
             ]
         };
 
-        // --- SAMBUCA RAZA ORIGINAL ---
-        const breed = [
-            {
-                id: "homid", name: "Hominido", source: ["werewolf", "mokole", "bastet", "corax"],
-                description: "un humano base SAMBUCA.",
-                system: [
-                    startingGnosis: 1
-                ]
-            },
-                        {
-                id: "lupus", name: "Lupus", source: ["werewolf", "mokole", "bastet", "corax"],
-                description: "un lobo base SAMBUCA.",
-                system: [
-                    startingGnosis: 3
-                ]
-            },
-                        {
-                id: "metis", name: "Metis", source: ["werewolf", "mokole", "bastet", "corax"],
-                description: "un hombre lobo natural base SAMBUCA.",
-                system: [
-                    startingGnosis: 5
-                ]
-            }
-        ]
+        // --- RAZA ORIGINAL ---
+        const breedGarou = [
+            { id: "homid", name: "Hominido", source: ["werewolf"], description: "un humano base SAMBUCA.", system: { startingGnosis: 1 } },
+            { id: "lupus", name: "Lupus", source: ["werewolf"], description: "un lobo base SAMBUCA.", system: { startingGnosis: 3 } },
+            { id: "metis", name: "Metis", source: ["werewolf"], description: "un hombre lobo natural base SAMBUCA.", system: { startingGnosis: 5 } }
+        ];
 
         // --- FORMAS FERA ---
         const formsGarou = [
-            {
-                id: "garou_homid", name: "Hominido", source: ["werewolf"],
-                descripcion: "Forma humana. Permite mezclarse entre los humanos y utilizar herramientas y objetos diseñados para ellos.",
-                system: []
-            },
-            {
-                id: "garou_glabro", name: "Glabro", source: ["werewolf"],
-                descripcion: "Forma casi humana, de mayor tamaño y musculatura. Conserva una apariencia parcialmente humana.",
-                system: [
-                    { attribute: "strength", value: +2 },
-                    { attribute: "stamina", value: +2 },
-                    { attribute: "manipulation", value: -2 },
-                    { attribute: "appearance", value: -1 }
-                ]
-            },
-            {
-                id: "garou_crinos", name: "Crinos", source: ["werewolf"],
-                descripcion: "Forma de guerra, una enorme criatura mitad humano y mitad lobo. Es la forma más temible del Garou y provoca el Delirio en los humanos.",
-                system: [
-                    { attribute: "strength", value: +4 },
-                    { attribute: "dexterity", value: +1 },
-                    { attribute: "stamina", value: +3 },
-                    { attribute: "manipulation", value: -3 },
-                    { attribute: "appearance", value: 0 }
-                ]
-            },
-            {
-                id: "garou_hispo", name: "Hispo", source: ["werewolf"],
-                descripcion: "Forma de lobo prehistórico, enorme y poderoso. Es especialmente adecuada para el combate y la persecución.",
-                system: [
-                    { attribute: "strength", value: +3 },
-                    { attribute: "dexterity", value: +2 },
-                    { attribute: "stamina", value: +3 },
-                    { attribute: "manipulation", value: -3 }
-                ]
-            },
-            {
-                id: "garou_lupus", name: "Lupus", source: ["werewolf"],
-                descripcion: "Forma de lobo natural. Favorece el desplazamiento, la percepción y la interacción con otros animales.",
-                system: [
-                    { attribute: "strength", value: +1 },
-                    { attribute: "dexterity", value: +2 },
-                    { attribute: "stamina", value: +2 },
-                    { attribute: "manipulation", value: -3 }
-                ]
-            }
+            { id: "garou_homid", name: "Hominido", source: ["werewolf"], descripcion: "Forma humana. Permite mezclarse entre los humanos y utilizar herramientas y objetos diseñados para ellos.", system: [] },
+            { id: "garou_glabro", name: "Glabro", source: ["werewolf"], descripcion: "Forma casi humana, de mayor tamaño y musculatura. Conserva una apariencia parcialmente humana.",
+                system: [ { attribute: "strength", value: +2 }, { attribute: "stamina", value: +2 }, { attribute: "manipulation", value: -2 }, { attribute: "appearance", value: -1 } ] },
+            { id: "garou_crinos", name: "Crinos", source: ["werewolf"], descripcion: "Forma de guerra, una enorme criatura mitad humano y mitad lobo. Es la forma más temible del Garou y provoca el Delirio en los humanos.",
+                system: [ { attribute: "strength", value: +4 }, { attribute: "dexterity", value: +1 }, { attribute: "stamina", value: +3 }, { attribute: "manipulation", value: -3 }, { attribute: "appearance", value: 0 } ] },
+            { id: "garou_hispo", name: "Hispo", source: ["werewolf"], descripcion: "Forma de lobo prehistórico, enorme y poderoso. Es especialmente adecuada para el combate y la persecución.",
+                system: [ { attribute: "strength", value: +3 }, { attribute: "dexterity", value: +2 }, { attribute: "stamina", value: +3 }, { attribute: "manipulation", value: -3 } ] },
+            { id: "garou_lupus", name: "Lupus", source: ["werewolf"], descripcion: "Forma de lobo natural. Favorece el desplazamiento, la percepción y la interacción con otros animales.", 
+                system: [ { attribute: "strength", value: +1 }, { attribute: "dexterity", value: +2 }, { attribute: "stamina", value: +2 }, { attribute: "manipulation", value: -3 } ] }
         ];
         
         const formsCorax = [
-            {
-                id: "corax_homid", name: "Hominido", source: ["corax"],
-                descripcion: "Forma humana. Permite interactuar con la sociedad humana y utilizar herramientas y objetos diseñados para ellos.",
-                system: []
-            },
-            {
-                id: "corax_crinos", name: "Crinos", source: ["corax"],
-                descripcion: "Forma híbrida humanoide y aviar. Conserva una estructura bípeda, con rasgos de cuervo y capacidades físicas y perceptivas sobrenaturales.",
-                system: [
-                    { attribute: "strength", value: +1 },
-                    { attribute: "dexterity", value: +1 },
-                    { attribute: "stamina", value: +1 },
-                    { attribute: "manipulation", value: -2 },
-                    { attribute: "performance", value: +3 },
-                    { attribute: "appearance", value: 0 }
-                ]
-            },
-            {
-                id: "corax_corvid", name: "Corvid", source: ["corax"],
-                descripcion: "Forma de cuervo. Permite volar y desplazarse como un ave, sacrificando parte de la fuerza física y la capacidad de manipular objetos.",
-                system: [
-                    { attribute: "strength", value: -1 },
-                    { attribute: "dexterity", value: +1 },
-                    { attribute: "manipulation", value: -3 },
-                    { attribute: "performance", value: +4 }
-                ]
-            }
+            { id: "corax_homid", name: "Hominido", source: ["corax"], descripcion: "Forma humana. Permite interactuar con la sociedad humana y utilizar herramientas y objetos diseñados para ellos.",
+                system: [] },
+            { id: "corax_crinos", name: "Crinos", source: ["corax"], descripcion: "Forma híbrida humanoide y aviar. Conserva una estructura bípeda, con rasgos de cuervo y capacidades físicas y perceptivas sobrenaturales.",
+                system: [ { attribute: "strength", value: +1 }, { attribute: "dexterity", value: +1 }, { attribute: "stamina", value: +1 }, { attribute: "manipulation", value: -2 }, { attribute: "performance", value: +3 }, { attribute: "appearance", value: 0 } ] },
+            { id: "corax_corvid", name: "Corvid", source: ["corax"], descripcion: "Forma de cuervo. Permite volar y desplazarse como un ave, sacrificando parte de la fuerza física y la capacidad de manipular objetos.",
+                system: [ { attribute: "strength", value: -1 }, { attribute: "dexterity", value: +1 }, { attribute: "manipulation", value: -3 }, { attribute: "performance", value: +4 } ] } 
         ];
 
         // --- DONES ---
@@ -8284,15 +7756,6 @@
                 ]
             },
             {
-                id: "kitsune",
-                name: "Kitsune",
-                data: [
-                    rage,
-                    gnosis,
-                    shapechangerRule("Renombre", "Los Kitsune poseen sus propias categorías de Renombre.", renownKitsune)
-                ]
-            },
-            {
                 id: "mokole",
                 name: "Mokole",
                 data: [
@@ -8538,6 +8001,48 @@
             recommended: []
         };
 
+        const hengeyokaiRule = (name, description, entries) => ({
+            name,
+            description,
+            system: entries.map(entry => entry.name).join(", ")
+        });
+
+        const hengeyokaiRules = [
+            {
+                id: "kitsune",
+                name: "Kitsune",
+                data: [
+                    rage,
+                    gnosis,
+                    hengeyokaiRules("Renombre", "Los Kitsune poseen sus propias categorías de Renombre.", renownKitsune)
+                ]
+            },
+        ]
+
+        // --- HENGEYOKAI ---
+        const logHengeyokai = {
+            id: "hengeyokai",
+            title: "Hengeyokai",
+            // Descripcion breve de la linea de juego
+            overview: "",
+            // Conjunto de reglas y sistemas propios o vinculados.
+            // Puede referenciar elementos como Fuerza de Voluntad,
+            // habilidades y otros sistemas aplicables.
+            rules: [hengeyokaiRules],
+            // Descripcion extensa del sistema, sus mecanicas, filosofia de juego
+            // y particularidades, destinada a una lectura mas profunda.
+            description: "",
+            // Ambientacion, lore, contexto historico, sociedades,
+            // conflictos, cosmologia y elementos propios del mundo.
+            setting: "",
+            // Poderes y capacidades propias de la linea, como Manifestaciones,
+            // capacidades espectrales y otros elementos sobrenaturales.
+            powers: [],
+            // Contenido recomendado: peliculas, libros, series, comics,
+            // videojuegos y otros medios relacionados con la ambientacion.
+            recommended: []
+        };
+
         // --- GHOUL ---
         const logGhoul = {
             id: "ghoul",
@@ -8644,6 +8149,7 @@
             hunter: logHunter,
             mummy: logMummy,
             demon: logDemon,
+            hengeyokai: logHengeyokai,
             ghoul: logGhoul,
             kinfolk: logKinfolk,
             revenant: logRevenant,
@@ -9270,6 +8776,21 @@
 
         // --- INICIALIZACIÓN ---
         updateLineContent();
+
+        // --- CREACION DE PERSONAJE ---
+
+        // --- CONSTANTE DE CREACION ---
+        const characterCreation = {
+            vampire: { attributes: [7, 5, 3], abilities: [13, 9, 5], backgrounds: 5, willpower: { type: "virtue", value: "courage" }, virtues: { base: 1, points: 7, max: 5 }, freebies: 15 },
+            werewolf: { attributes: [7, 5, 3], abilities: [13, 9, 5], backgrounds: 5, willpower: { type: "system" }, virtues: null, freebies: 15 },
+            mage: { attributes: [7, 5, 3], abilities: [13, 9, 5], backgrounds: 7, willpower: { type: "fixed", value: 5 }, virtues: null, freebies: 15 },
+            wraith: { attributes: [7, 5, 3], abilities: [13, 9, 5], backgrounds: 5, willpower: { type: "fixed", value: 5 }, virtues: null, freebies: 15 },
+            changeling: { attributes: [7, 5, 3], abilities: [13, 9, 5], backgrounds: 5, willpower: { type: "fixed", value: 4 }, virtues: null, freebies: 15 },
+            hunter: { attributes: [6, 4, 3], abilities: [11, 7, 4], backgrounds: 5, willpower: { type: "virtue", value: "courage" }, virtues: null, freebies: 21 },
+            mortals: { attributes: [6, 4, 3], abilities: [11, 7, 4], backgrounds: 5, willpower: { type: "virtue", value: "courage" }, virtues: { base: 1, points: 7, max: 5 }, freebies: 21 },
+            hengeyokai: { attributes: [7, 5, 3], abilities: [13, 9, 5], backgrounds: 5, willpower: { type: "system" }, virtues: null, freebies: 15 },
+            ghoul: { attributes: [6, 4, 3], abilities: [11, 7, 4], backgrounds: 5, willpower: { type: "virtue", value: "courage" }, virtues: { base: 1, points: 7, max: 5 }, freebies: 21 }
+        };
 
     </script>
     </body>
