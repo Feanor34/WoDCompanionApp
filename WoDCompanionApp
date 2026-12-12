@@ -2427,7 +2427,7 @@
             third: "Bueno: Podés levantar algo más de 100 kg.",
             fourth: "Excepcional: Podés levantar cerca de 200 kg.",
             fifth: "Sobresaliente: Podés levantar casi 300 kg y aplastar cráneos como si fueran uvas.",
-            specialties: [ "Nunca Suelta", "Brazos Poderosos", "Reservas de Fuerza", "Vicioso" ]
+            specialties: [ "Agarre fuerte", "Brazos poderosos", "Reservas de Fuerza", "Vicioso" ]
         };
 
         const dexterity = {
@@ -2437,7 +2437,7 @@
             third: "Bueno: Tenés cierto potencial atlético.",
             fourth: "Excepcional: Podrías ser acróbata si te lo propusieras.",
             fifth: "Sobresaliente: Tus movimientos son fluidos e hipnóticos, casi sobrehumanos.",
-            specialties: [ "Preciso", "Rápido", "Gracia Felina", "Reflejos Relámpago" ]
+            specialties: [ "Preciso", "Veloz", "Gracia Felina", "Reflejos Electricos" ]
         };
 
         const stamina = {
@@ -2457,17 +2457,17 @@
             third: "Bueno: La gente confía en vos sin demasiadas dudas.",
             fourth: "Excepcional: Tenés un magnetismo personal considerable.",
             fifth: "Sobresaliente: Culturas enteras podrían seguir tu liderazgo.",
-            specialties: [ "Elegante", "Verbo Fácil", "Imponente", "Sofisticado", "Ingenioso", "Elocuente", "Canchero" ]
+            specialties: [ "Elegante", "Labia facil", "Imponente", "Sofisticado", "Ingenioso", "Elocuente", "Canchero" ]
         };
 
         const manipulation = {
             id: "attribute_manipulation", category: "social", name: "Manipulacion", description: "La Manipulación mide la capacidad de expresarte con el objetivo de conseguir que los demás compartan tu punto de vista o hagan lo que querés. En pocas palabras, consiste en lograr que otros hagan lo que vos deseás. Entra en juego cuando intentás influir o guiar sutilmente el comportamiento de alguien. Se utiliza para engañar, mentir, chamuyar, fanfarronear y conducir a otros hacia una decisión. No importa que esas personas te aprecien o no; alguien hábil para manipular puede aprovechar incluso las capacidades de quienes lo detestan. La Manipulación es peligrosa, aunque muchos Vástagos la utilizan para influir en el mundo que los rodea. Los intentos fallidos suelen provocar la ira de quienes fueron engañados, y un fracaso total puede sumar enemigos a la lista del personaje. La gente es manipulada todos los días y normalmente no le da importancia, pero cuando se da cuenta puede ponerse a la defensiva. Es una de las herramientas más poderosas de un Vástago, aunque fallar puede tener consecuencias desastrosas. Los personajes con una Manipulación elevada suelen generar desconfianza en quienes los rodean.",
-            first: "Malo: Sos una persona de pocas palabras, y muchas veces no conseguís que te den bola.",
+            first: "Malo: Sos una persona de pocas, y muchas veces ineficientes, palabras.",
             second: "Promedio: Podés engañar a algunas personas de vez en cuando, como cualquiera.",
             third: "Bueno: Rara vez pagás el precio completo.",
             fourth: "Excepcional: Podrías ser político o líder de una secta.",
             fifth: "Sobresaliente: «¡Por supuesto que le voy a decir al Príncipe que fui yo quien intentó clavarle una estaca!»",
-            specialties: [ "Persuasivo", "Seductor", "Argumentos Sólidos", "Desviar la Atención", "Inventor de «Hechos»" ]
+            specialties: [ "Persuasivo", "Seductor", "Argumentos sólidos", "Desviar la atención", "Inventor de «hechos»" ]
         };
 
         const appearance = {
@@ -2477,7 +2477,7 @@
             third: "Bueno: «Dejame invitarte algo»",
             fourth: "Excepcional: La gente hace un esfuerzo por conocerte.",
             fifth: "Sobresaliente: Nadie se olvida de vos.",
-            specialties: [ "Apariencia Poco Convencional", "Fotogénico", "Sentido de la Moda", "Rostro Inolvidable", "Postura Memorable" ]
+            specialties: [ "Apariencia poco convencional", "Fotogénico", "Sentido de la moda", "Rostro inolvidable", "Postura memorable" ]
         };
 
         const perception = {
@@ -2497,7 +2497,7 @@
             third: "Bueno: Estás más informado que la mayoría.",
             fourth: "Excepcional: No solo sos inteligente, sos verdaderamente brillante.",
             fifth: "Sobresaliente: Sos un genio certificado.",
-            specialties: [ "Conocimientos Académicos", "Creativo", "Analítico", "Resolución de Problemas", "Autoridad en la Materia" ]
+            specialties: [ "Conocimientos académicos", "Creativo", "Analítico", "Resolución de problemas", "Autoridad en la materia" ]
         };
 
         const wits = {
@@ -2507,7 +2507,7 @@
             third: "Bueno: Rara vez te toman por sorpresa o te dejan sin palabras.",
             fourth: "Excepcional: Sos de esas personas que hacen que los demás piensen al día siguiente: «¡Uh, tendría que haber dicho eso!»",
             fifth: "Sobresaliente: Pensás y respondés casi más rápido de lo que podés actuar.",
-            specialties: [ "Anticiparse a los Demás", "Réplicas Ingeniosas", "Cambios de Estrategia", "Emboscadas" ]
+            specialties: [ "Anticiparse a los demás", "Réplicas ingeniosas", "Cambios de estrategia", "Emboscadas" ]
         };
 
         // --- DB SKILLS ---
@@ -2516,12 +2516,12 @@
         const alert = {
             id: "talent_001", category: "Talento", type: "primary", name: "Alerta", description: "Ésta es tu capacidad básica para notar las cosas que suceden a tu alrededor, aunque no las estés observando conscientemente. Alerta indica la atención que prestas al mundo exterior, estés ocupado o no. Este Talento suele emparejarse con Percepción, y funciona mejor para detectar estímulos físicos (en oposición a sensaciones o pistas).",
             first: "No eres un alelado.", 
-            second: "Cotilla ocasional.",
+            second: "Chusmerio ocasional.",
             third: "Siempre prestas atención a lo que sucede a tu alrededor.",
             fourth: "Ya sea por paranoia o por buen juicio, raramente te cogen con la guardia baja.",
             fifth: "Tus sentidos están a la par con los de un animal salvaje.",
-            commonlyPossessedBy: [ "Cazadores", "Guardaespaldas", "Personal de Seguridad", "Periodistas", "Desvalijadores" ],
-            specialties: [ "Ruidos", "Conversaciones", "Emboscadas", "Armas Ocultas", "Multitudes", "Bosques", "Animales" ]
+            commonlyPossessedBy: [ "Cazadores", "Guardaespaldas", "Personal de seguridad", "Periodistas", "Desvalijadores" ],
+            specialties: [ "Ruidos", "Conversaciones", "Emboscadas", "Armas ocultas", "Multitudes", "Bosques", "Animales" ]
         };
 
         const athletics = {
@@ -2531,8 +2531,8 @@
             third: "Atleta profesional.",
             fourth: "Entre la elite de tu deporte.",
             fifth: "Medallista olímpico.",
-            commonlyPossessedBy: [ "Atletas", "Aficionados", "Guardas Forestales", "Niños" ], 
-            specialties: [ "Nadar", "Montañismo", "Acrobacias", "Bailar", "Carrera de Fondo", "Deportes específicos" ]
+            commonlyPossessedBy: [ "Atletas", "Aficionados", "Guardas forestales", "Niños" ], 
+            specialties: [ "Nadar", "Montañismo", "Acrobacias", "Bailar", "Carrera de fondo", "Deportes específicos" ]
         };
 
         const streetwise = {
@@ -2543,7 +2543,7 @@
             fourth: "No tienes nada que temer ni en los peores barrios.",
             fifth: "Si no lo has oído es que no ha pasado.",
             commonlyPossessedBy: [ "Criminales", "Indigentes", "Reporteros", "Detectives", "Antivicio", "Sabbat" ],
-            specialties: [ "Persita", "Drogas Ilegales", "Armas Ilegales", "Rumores", "Bandas", "Carterista", "Jerga Local"
+            specialties: [ "Persita", "Drogas ilegales", "Armas ilegales", "Rumores", "Bandas", "Carterista", "Jerga local"
             ]
         };
 
@@ -3131,7 +3131,7 @@
             fourth: "Doctorado: Puedes ganarte bien la vida como consultor.",
             fifth: "Erudito: Eres lo mejor de lo mejor.",
             commonlyPossessedBy: [ "Piratas", "Oficinistas", "Programadores", "Procesadores de Datos", "Estudiantes" ],
-            specialties: [ "Lenguajes de Programación", "Internet", "Encriptación", "Virus", "Recuperación de Datos" ]
+            specialties: [ "Lenguajes de programación", "Internet", "Encriptación", "Virus", "Recuperación de datos" ]
         };
 
         const investigation = {
@@ -9631,8 +9631,10 @@
 
             const record = groupType.startsWith("attributes")
                 ? attributeRecords[id]
-                : abilityRecords.find(item => item.id === id ||
-                    item.name === stat.dataset.label);
+                : abilityRecords.find(item =>
+                    item.id === (stat.dataset.secondaryId || id) ||
+                    item.name === stat.dataset.label
+                );
 
             const suggestions = record?.specialties || [];
 
@@ -9688,6 +9690,98 @@
 
                 element.append(name, dots);
                 element.dataset.value = "0";
+            });
+
+            // --- INCORPORAR HABILIDADES SECUNDARIAS A CADA ÁRBOL ---
+            const secondaryAbilityGroups = [
+                { selector: '[data-stat-group="abilities.talents"]', category: "Talento" },
+                { selector: '[data-stat-group="abilities.skills"]', category: "Tecnica" },
+                { selector: '[data-stat-group="abilities.knowledge"]', category: "Conocimiento" }
+            ];
+
+            secondaryAbilityGroups.forEach(({ selector, category }) => {
+                const group = sheet.querySelector(selector);
+                if (!group) return;
+
+                const selectorRow = document.createElement("div");
+                selectorRow.className = "sheet-specializations";
+
+                function createSecondaryTrigger() {
+                    const trigger = document.createElement("input");
+                    trigger.type = "text";
+                    trigger.readOnly = true;
+                    trigger.value = "";
+                    trigger.setAttribute("aria-label", "Agregar habilidad secundaria");
+
+                    trigger.addEventListener("click", () => {
+                        const select = document.createElement("select");
+                        select.style.width = "110px";
+                        select.style.fontSize = "10px";
+
+                        select.innerHTML = '<option value="">Seleccionar...</option>';
+
+                        abilityRecords
+                            .filter(item =>
+                                item.type === "secondary" &&
+                                item.category === category
+                            )
+                            .sort((a, b) => a.name.localeCompare(b.name))
+                            .forEach(item => {
+                                if (group.querySelector(`[data-secondary-id="${item.id}"]`)) return;
+
+                                const option = document.createElement("option");
+                                option.value = item.id;
+                                option.textContent = item.name;
+                                select.appendChild(option);
+                            });
+
+                        trigger.replaceWith(select);
+                        select.focus();
+
+                        select.addEventListener("change", () => {
+                            const record = abilityRecords.find(
+                                item => item.id === select.value
+                            );
+
+                            if (record) {
+                                const stat = document.createElement("div");
+                                stat.className = "sheet-stat-row";
+                                stat.dataset.stat = `secondary_${record.id}`;
+                                stat.dataset.label = record.name;
+                                stat.dataset.secondary = "true";
+                                stat.dataset.secondaryId = record.id;
+
+                                const name = document.createElement("span");
+                                name.className = "sheet-stat-name";
+                                name.textContent = record.name;
+
+                                const dots = document.createElement("div");
+                                createDots(dots);
+
+                                const remove = document.createElement("button");
+                                remove.type = "button";
+                                remove.className = "sheet-secondary-remove";
+                                remove.textContent = "×";
+                                remove.addEventListener("click", () => {
+                                    stat.remove();
+                                    updateCharacterObject();
+                                });
+
+                                stat.append(name, dots, remove);
+                                group.insertBefore(stat, selectorRow);
+
+                                updateCharacterObject();
+                            }
+
+                            select.replaceWith(createSecondaryTrigger());
+                        });
+                    });
+
+                    return trigger;
+                }
+
+                selectorRow.appendChild(createSecondaryTrigger());
+                group.appendChild(selectorRow);
             });
 
             // --- FUERZA DE VOLUNTAD ---
@@ -9846,7 +9940,7 @@
                     const path = group.dataset.statGroup;
                     const values = {};
 
-                    group.querySelectorAll("[data-stat]").forEach(function (stat) {
+                    group.querySelectorAll("[data-stat]:not([data-secondary])").forEach(function (stat) {
                         const dots = stat.querySelector(".sheet-dots");
                         const rank = Number(dots.dataset.value || 0);
 
@@ -9865,6 +9959,24 @@
                     });
 
                     setPath(result, path, values);
+                });
+
+                result.abilities.secondary = [];
+
+                sheet.querySelectorAll("[data-secondary]").forEach(stat => {
+                    const dots = stat.querySelector(".sheet-dots");
+
+                    result.abilities.secondary.push({
+                        id: stat.dataset.secondaryId,
+                        name: stat.dataset.label,
+                        category: abilityRecords.find(
+                            item => item.id === stat.dataset.secondaryId
+                        )?.category || "",
+                        value: Number(dots?.dataset.value || 0),
+                        specializations: Array.from(
+                            stat.querySelectorAll("[data-specialization]")
+                        ).map(input => input.value.trim()).filter(Boolean)
+                    });
                 });
 
                 return result;
