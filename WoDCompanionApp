@@ -1244,7 +1244,7 @@
 
         .sheet-identity {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 25px;
             margin-top: 20px;
         }
@@ -1324,6 +1324,31 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+        }
+
+        .sheet-secondary-name-wrap {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .sheet-secondary-remove {
+            flex: 0 0 13px;
+            width: 13px;
+            height: 13px;
+            min-width: 13px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 11px;
+            cursor: pointer;
+        }
+
+        .sheet-secondary-remove:hover {
+            color: var(--red);
         }
 
         .sheet-dots {
@@ -9504,6 +9529,79 @@
 
             let selectedGameLine = "";
 
+            const lineIdentityContainer = document.getElementById("lineIdentityFields");
+            const lineIdentityValues = {};
+
+            const lineIdentityConfig = {
+                vampire: [
+                    { key: "clan", label: "Clan", options: clans },
+                    { key: "sect", label: "Secta", options: sects },
+                    { key: "generation", label: "Generación" }
+                ],
+                werewolf: [
+                    { key: "tribe", label: "Tribu", options: tribes },
+                    { key: "breed", label: "Raza", options: breedGarou },
+                    { key: "totem", label: "Tótem" }
+                ],
+                mage: [
+                    { key: "essence", label: "Esencia" },
+                    { key: "tradition", label: "Tradición", options: traditions },
+                    { key: "sect", label: "Secta" }
+                ]
+            };
+
+            function saveLineIdentityValues() {
+                if (!selectedGameLine) return;
+
+                lineIdentityValues[selectedGameLine] = {};
+
+                lineIdentityContainer.querySelectorAll("[data-line-identity]").forEach(input => {
+                    lineIdentityValues[selectedGameLine][input.dataset.lineIdentity] = input.value;
+                });
+            }
+
+            function renderLineIdentityFields() {
+                lineIdentityContainer.innerHTML = "";
+
+                const fields = lineIdentityConfig[selectedGameLine] || [];
+                const saved = lineIdentityValues[selectedGameLine] || {};
+
+                fields.forEach(field => {
+                    const label = document.createElement("label");
+                    label.textContent = field.label;
+
+                    const input = document.createElement("input");
+                    input.type = "text";
+                    input.dataset.lineIdentity = field.key;
+                    input.dataset.field = `identity.${field.key}`;
+                    input.value = saved[field.key] || "";
+
+                    if (field.options) {
+                        const datalist = document.createElement("datalist");
+                        const listId = `lineIdentity-${selectedGameLine}-${field.key}`;
+
+                        datalist.id = listId;
+                        input.setAttribute("list", listId);
+
+                        field.options
+                            .filter(item => !item.source || item.source.includes(selectedGameLine))
+                            .sort((a, b) => a.name.localeCompare(b.name))
+                            .forEach(item => {
+                                const option = document.createElement("option");
+                                option.value = item.name;
+                                datalist.appendChild(option);
+                            });
+
+                        label.append(input, datalist);
+                    } else {
+                        label.appendChild(input);
+                    }
+
+                    input.addEventListener("input", updateCharacterObject);
+                    lineIdentityContainer.appendChild(label);
+                });
+            }
+
             const gameLineContainer = document.getElementById("characterGameLines");
 
             Object.entries(characterCreation).forEach(([id]) => {
@@ -9514,7 +9612,9 @@
                 button.textContent = lineData[id]?.title || id;
 
                 button.addEventListener("click", function () {
+                    saveLineIdentityValues();
                     selectedGameLine = id;
+                    renderLineIdentityFields();
 
                     gameLineContainer.querySelectorAll("button").forEach(item => {
                         item.classList.toggle("active", item === button);
@@ -9706,81 +9806,97 @@
                 const selectorRow = document.createElement("div");
                 selectorRow.className = "sheet-specializations";
 
-                function createSecondaryTrigger() {
-                    const trigger = document.createElement("input");
-                    trigger.type = "text";
-                    trigger.readOnly = true;
-                    trigger.value = "";
-                    trigger.setAttribute("aria-label", "Agregar habilidad secundaria");
+                const input = document.createElement("input");
+                const datalist = document.createElement("datalist");
+                const listId = `secondary-${category.toLowerCase()}-options`;
 
-                    trigger.addEventListener("click", () => {
-                        const select = document.createElement("select");
-                        select.style.width = "110px";
-                        select.style.fontSize = "10px";
+                input.type = "text";
+                input.setAttribute("list", listId);
+                input.setAttribute("aria-label", "Agregar habilidad secundaria");
+                input.placeholder = "";
+                datalist.id = listId;
 
-                        select.innerHTML = '<option value="">Seleccionar...</option>';
-
-                        abilityRecords
-                            .filter(item =>
-                                item.type === "secondary" &&
-                                item.category === category
-                            )
-                            .sort((a, b) => a.name.localeCompare(b.name))
-                            .forEach(item => {
-                                if (group.querySelector(`[data-secondary-id="${item.id}"]`)) return;
-
-                                const option = document.createElement("option");
-                                option.value = item.id;
-                                option.textContent = item.name;
-                                select.appendChild(option);
-                            });
-
-                        trigger.replaceWith(select);
-                        select.focus();
-
-                        select.addEventListener("change", () => {
-                            const record = abilityRecords.find(
-                                item => item.id === select.value
-                            );
-
-                            if (record) {
-                                const stat = document.createElement("div");
-                                stat.className = "sheet-stat-row";
-                                stat.dataset.stat = `secondary_${record.id}`;
-                                stat.dataset.label = record.name;
-                                stat.dataset.secondary = "true";
-                                stat.dataset.secondaryId = record.id;
-
-                                const name = document.createElement("span");
-                                name.className = "sheet-stat-name";
-                                name.textContent = record.name;
-
-                                const dots = document.createElement("div");
-                                createDots(dots);
-
-                                const remove = document.createElement("button");
-                                remove.type = "button";
-                                remove.className = "sheet-secondary-remove";
-                                remove.textContent = "×";
-                                remove.addEventListener("click", () => {
-                                    stat.remove();
-                                    updateCharacterObject();
-                                });
-
-                                stat.append(name, dots, remove);
-                                group.insertBefore(stat, selectorRow);
-
-                                updateCharacterObject();
-                            }
-
-                            select.replaceWith(createSecondaryTrigger());
-                        });
+                abilityRecords
+                    .filter(item => item.type === "secondary" && item.category === category)
+                    .sort((a, b) => a.name.localeCompare(b.name))
+                    .forEach(item => {
+                        const option = document.createElement("option");
+                        option.value = item.name;
+                        datalist.appendChild(option);
                     });
 
-                    return trigger;
+                function addSecondaryAbility() {
+                    const nameValue = input.value.trim();
+                    if (!nameValue) return;
+
+                    const duplicate = Array.from(group.querySelectorAll("[data-secondary]"))
+                        .some(stat => stat.dataset.label.toLowerCase() === nameValue.toLowerCase());
+
+                    if (duplicate) {
+                        input.value = "";
+                        return;
+                    }
+
+                    const record = abilityRecords.find(item =>
+                        item.type === "secondary" &&
+                        item.category === category &&
+                        item.name.toLowerCase() === nameValue.toLowerCase()
+                    );
+
+                    const id = record?.id ||
+                        `customSecondary${nameValue.replace(/[^a-zA-Z0-9]/g, " ").trim()
+                            .split(/\s+/)
+                            .map((word, index) => index === 0
+                                ? word.toLowerCase()
+                                : word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+                            ).join("")}`;
+
+                    const stat = document.createElement("div");
+                    stat.className = "sheet-stat-row";
+                    stat.dataset.stat = id;
+                    stat.dataset.label = record?.name || nameValue;
+                    stat.dataset.secondary = "true";
+                    stat.dataset.secondaryId = id;
+                    stat.dataset.secondaryCategory = category;
+
+                    const nameWrap = document.createElement("div");
+                    nameWrap.className = "sheet-secondary-name-wrap";
+
+                    const name = document.createElement("span");
+                    name.className = "sheet-stat-name";
+                    name.textContent = record?.name || nameValue;
+
+                    const remove = document.createElement("button");
+                    remove.type = "button";
+                    remove.className = "sheet-secondary-remove";
+                    remove.textContent = "×";
+                    remove.title = "Eliminar habilidad";
+                    remove.addEventListener("click", event => {
+                        event.stopPropagation();
+                        stat.remove();
+                        updateCharacterObject();
+                    });
+
+                    const dots = document.createElement("div");
+                    createDots(dots);
+
+                    nameWrap.append(name, remove);
+                    stat.append(nameWrap, dots);
+                    group.insertBefore(stat, selectorRow);
+
+                    input.value = "";
+                    updateCharacterObject();
                 }
 
-                selectorRow.appendChild(createSecondaryTrigger());
+                input.addEventListener("change", addSecondaryAbility);
+                input.addEventListener("keydown", event => {
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        addSecondaryAbility();
+                    }
+                });
+
+                selectorRow.append(input, datalist);
                 group.appendChild(selectorRow);
             });
 
@@ -9969,9 +10085,7 @@
                     result.abilities.secondary.push({
                         id: stat.dataset.secondaryId,
                         name: stat.dataset.label,
-                        category: abilityRecords.find(
-                            item => item.id === stat.dataset.secondaryId
-                        )?.category || "",
+                        category: stat.dataset.secondaryCategory || "",
                         value: Number(dots?.dataset.value || 0),
                         specializations: Array.from(
                             stat.querySelectorAll("[data-specialization]")
