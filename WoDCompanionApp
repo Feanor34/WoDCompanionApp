@@ -2694,7 +2694,7 @@
         // --- DB SKILLS ---
         
         const skills = [
-            {id: "alert", category: [ talent, primary], name: "Alerta", description: "Ésta es tu capacidad básica para notar las cosas que suceden a tu alrededor, aunque no las estés observando conscientemente. Alerta indica la atención que prestas al mundo exterior, estés ocupado o no. Este Talento suele emparejarse con Percepción, y funciona mejor para detectar estímulos físicos (en oposición a sensaciones o pistas).", 
+            {id: "alert", category: ["talent", "primary"], name: "Alerta", description: "Ésta es tu capacidad básica para notar las cosas que suceden a tu alrededor, aunque no las estés observando conscientemente. Alerta indica la atención que prestas al mundo exterior, estés ocupado o no. Este Talento suele emparejarse con Percepción, y funciona mejor para detectar estímulos físicos (en oposición a sensaciones o pistas).", 
             rank_1: "No eres un alelado.", 
             rank_2: "Chusmerio ocasional.",
             rank_3: "Siempre prestas atención a lo que sucede a tu alrededor.",
@@ -2703,7 +2703,7 @@
             commonlyPossessedBy: [ "Cazadores", "Guardaespaldas", "Personal de seguridad", "Periodistas", "Desvalijadores" ],
             specialities: [ "Ruidos", "Conversaciones", "Emboscadas", "Armas ocultas", "Multitudes", "Bosques", "Animales" ]
             },
-            { id: "athletics", category: [ talent, primary], name: "Atletismo",
+            { id: "athletics", category: ["talent", "primary"], name: "Atletismo",
                 description: "Este Talento representa tus capacidades atléticas básicas, así como cualquier entrenamiento que hayas podido tener en deportes y otras disciplinas. Atletismo incluye todo tipo de carreras, saltos, lanzamientos, deportes, etc., aunque no cubre actividades motoras básicas como el levantamiento de pesas ni las capacidades cubiertas por otra Habilidad (como Armas Cuerpo a Cuerpo).",
                 rank_1: "Tuviste una niñez activa.",
                 rank_2: "Atleta de instituto.",
@@ -2713,7 +2713,7 @@
                 commonlyPossessedBy: ["Atletas", "Aficionados", "Guardas forestales", "Niños"],
                 specialities: ["Nadar", "Montañismo", "Acrobacias", "Bailar", "Carrera de fondo", "Deportes específicos"]
             },
-            { id: "streetwise", category: [ talent, primary], name: "Callejeo",
+            { id: "streetwise", category: ["talent", "primary"], name: "Callejeo",
                 description: "Las calles pueden proporcionar información y dinero a aquellos que saben hablar la jerga adecuada. Callejeo te permite mezclarte sin llamar la atención en la escena local, conseguir información, comprender la jerga e incluso montar actividades criminales.",
                 rank_1: "Sabes quién vende drogas.",
                 rank_2: "Se te respeta en las calles.",
@@ -2723,7 +2723,7 @@
                 commonlyPossessedBy: ["Criminales", "Indigentes", "Reporteros", "Detectives", "Antivicio", "Sabbat"],
                 specialities: ["Persita", "Drogas ilegales", "Armas ilegales", "Rumores", "Bandas", "Carterista", "Jerga local"]
             },
-            { id: "empathy", category: [ talent, primary], name: "Empatia",
+            { id: "empathy", category: ["talent", "primary"], name: "Empatia",
                 description: "Comprendes las emociones de los demás y eres capaz de ponerte en su lugar, fingir simpatía o jugar con esos sentimientos. Se te da bien discernir las motivaciones y sabes cuándo te mienten. Sin embargo, podrías llegar a sintonizar hasta tal punto con estos sentimientos que tus propias emociones se vieran afectadas.",
                 rank_1: "Sueles prestar el hombro para que lloren.",
                 rank_2: "A veces puedes sentir literalmente el sufrimiento ajeno.",
@@ -2733,7 +2733,7 @@
                 commonlyPossessedBy: ["Asistentes Sociales", "Padres", "Actores", "Psicólogos", "Detectives", "Seductores", "Médium", "Buenos Amigos"],
                 specialities: ["Emociones", "Personalidades", "Motivos", "Lograr Confianzas"]
             },
-            { id: "dodge", category: [ talent, primary], name: "Esquivar",
+            { id: "dodge", category: ["talent", "primary"], name: "Esquivar",
                 description: "Este Talento, la primera regla de la auto conservación, representa tu habilidad para evitar golpes, fuego de proyectiles e incluso coches a toda velocidad. Esquivar significa ponerse a cubierto, apartarse del camino de los golpes o usar cualquier otro método para evitar que te hagan daño.",
                 rank_1: "Te cubres la cabeza de forma instintiva.",
                 rank_2: "Has dado clases de defensa personal.",
@@ -2743,7 +2743,7 @@
                 commonlyPossessedBy: ["Policías", "Criminales", "Matones", "Boxeadores", "Habitantes de Barrios Conflictivos"],
                 specialities: ["Cobertura", "Juego de Pies", "Salto"]
             },
-            { id: "expression", category: [ talent, primary], name: "Expresion",
+            { id: "expression", category: ["talent", "primary"], name: "Expresion",
                 description: "Ésta es tu habilidad para conseguir expresar correctamente tus ideas, ya sea en una conversación, en un poema o incluso en un mensaje de correo electrónico. Los personajes con una puntuación pueden exponer sus opiniones y creencias de formas que no pueden ser ignoradas (aunque sean falsas o carentes de valor). También pueden ser actores con talento capaces de fingir emociones y estados de ánimo con cada gesto. Además, este Talento representa tu habilidad para la poesía, la escritura creativa y otras formas de literatura.",
                 rank_1: "Tu talento ha superado la fase de las poesías cutres en un cuaderno.",
                 rank_2: "Podrías dirigir el grupo de debate de la universidad.",
@@ -2753,7 +2753,7 @@
                 commonlyPossessedBy: ["Actores", "Escritores", "Poetas", "Políticos", "Periodistas", "Instructores", "Agitadores"],
                 specialities: ["Actuación", "Poesía", "Ficción", "Improvisación", "Conversación"]
             },
-            { id: "intimidation", category: [ talent, primary], name: "Intimidación",
+            { id: "intimidation", category: ["talent", "primary"], name: "Intimidación",
                 description: "La intimidación puede adoptar muchas formas, desde las amenazas directas y la violencia física hasta la mera fuerza de la personalidad. Conoces el método adecuado para cada ocasión y puedes ser muy… persuasivo.",
                 rank_1: "Matón adolescente.",
                 rank_2: "Atracador.",
@@ -2763,7 +2763,7 @@
                 commonlyPossessedBy: ["Matones", "Ejecutivos", "Oficiales Militares", "Secuaces", "Gángsters", "Sabbat"],
                 specialities: ["Amenazas Veladas", "Rango Militar", "Violencia Física", "Chantaje"]
             },
-            { id: "leadership", category: [ talent, primary], name: "Liderazgo",
+            { id: "leadership", category: ["talent", "primary"], name: "Liderazgo",
                 description: "Eres un ejemplo para los demás y puedes inspirarles para que hagan lo que tú quieras. El liderazgo tiene menos que ver con la manipulación de los deseos que con la presentación de uno como el tipo de persona a la que querrían seguir. Este Talento suele, por tanto, emparejarse con Carisma.",
                 rank_1: "Capitán de equipo infantil.",
                 rank_2: "Delegado estudiantil.",
@@ -2773,7 +2773,7 @@
                 commonlyPossessedBy: ["Políticos", "Príncipes", "Directores", "Ejecutivos", "Oficiales Militares", "Policía"],
                 specialities: ["Oratoria", "Convincente", "Amistosa", "Abierta", "Noble", "Militar", "Órdenes"]
             },
-            { id: "brawl", category: [ talent, primary], name: "Pelea",
+            { id: "brawl", category: ["talent", "primary"], name: "Pelea",
                 description: "El Talento Pelea representa tu capacidad de combate con garras y colmillos. Es tu habilidad en el combate sin armas, ya provenga de un estudio de las artes marciales o de simple experiencia, que te convierte en un adversario peligroso. Para ser un buen luchador hay que tener coordinación, resistir el dolor, ser rápido, fuerte… y muy malo: la voluntad de hacer lo que sea necesario para herir a un oponente es lo que decide muchas peleas.",
                 rank_1: "Te pegabas de pequeño.",
                 rank_2: "Has visto alguna trifulca tabernaria.",
@@ -2783,7 +2783,7 @@
                 commonlyPossessedBy: ["Militares", "Policía", "Matones", "Luchadores"],
                 specialities: ["Boxeo", "Lucha Libre", "Trucos Sucios", "Patadas", "Karate", "Judo", "Muay Thai", "Proyecciones", "Presas"]
             },
-            { id: "subterfuge", category: [ talent, primary], name: "Subterfugio",
+            { id: "subterfuge", category: ["talent", "primary"], name: "Subterfugio",
                 description: "Sabes cómo ocultar tus motivaciones y proyectar la imagen que deseas dar. Además, eres capaz de discernir los objetivos de los demás y usarlos en su contra. Este Talento define tu capacidad para la intriga, los secretos y la traición. La maestría del Subterfugio te puede convertir en el seductor definitivo o en un brillante espía.",
                 rank_1: "Cuentas alguna mentirijilla ocasional.",
                 rank_2: "Un vampiro.",
@@ -2793,7 +2793,7 @@
                 commonlyPossessedBy: ["Políticos", "Abogados", "Vampiros", "Adolescentes", "Timadores", "Ligones"],
                 specialities: ["Seducción", "Mentiras", "Fingir Muerte"]
             },
-            { id: "agenciar", category: [ talent, secondary], name: "Agenciar", description: "Sabiendo cómo Agenciar, puedes encontrar artículos insólitos, anticuados o difíciles de localizar. También implica un conocimiento de las fuentes de los objetos extraños y una habilidad razonable para convertir la chatarra en material útil.",
+            { id: "agenciar", category: ["talent", "secondary"], name: "Agenciar", description: "Sabiendo cómo Agenciar, puedes encontrar artículos insólitos, anticuados o difíciles de localizar. También implica un conocimiento de las fuentes de los objetos extraños y una habilidad razonable para convertir la chatarra en material útil.",
                 rank_1: "Sabes dónde buscar objetos poco comunes y puedes encontrar artículos usados o difíciles de conseguir en comercios locales.",
                 rank_2: "Conoces a algunos intermediarios y coleccionistas. Puedes localizar repuestos, antigüedades y artículos especializados.",
                 rank_3: "Puedes conseguir objetos raros o descatalogados mediante contactos y mercados especializados. También sabes reconocer el valor de la chatarra y recuperar piezas útiles.",
@@ -2802,7 +2802,7 @@
                 commonlyPossessedBy: [ "Investigadores", "Intermediarios", "Coleccionistas" ],
                 specialities: [ "Manuscritos", "Repuestos", "Artículos Ilegales", "Individuos talentosos" ]
             },
-            { id: "goodFortune", category: [ talent, secondary], name: "Buenafortuna", description: "Ya sea observando tu bola de cristal o leyendo las cartas de Tarot, has aprendido la habilidad de predecir el futuro. Puede o no realmente tener este don, pero eres capaz de hacer que los otros te crean. (NOTA: El narrador decide si tus predicciones son realmente verdaderas o solo charlatanería).",
+            { id: "goodFortune", category: ["talent", "secondary"], name: "Buenafortuna", description: "Ya sea observando tu bola de cristal o leyendo las cartas de Tarot, has aprendido la habilidad de predecir el futuro. Puede o no realmente tener este don, pero eres capaz de hacer que los otros te crean. (NOTA: El narrador decide si tus predicciones son realmente verdaderas o solo charlatanería).",
                 rank_1: "Puedes realizar lecturas sencillas de Tarot, interpretar horóscopos y ofrecer predicciones generales que resultan convincentes para los demás.",
                 rank_2: "Conoces varios métodos de adivinación y puedes realizar lecturas personalizadas con cierta seguridad y teatralidad.",
                 rank_3: "Puedes interpretar sistemas complejos de adivinación y ofrecer predicciones detalladas que convencen incluso a personas escépticas.",
@@ -2811,7 +2811,7 @@
                 commonlyPossessedBy: [ "Gitanos", "Psíquicos", "Tramposos", "Nueva Era" ],
                 specialities: [ "Tarot", "Runas", "Hojas de Té", "Bolas de Cristal", "Manos" ]
             },
-            { id: "search", category: [ talent, secondary], name: "Buscar", description: "Tienes la habilidad de examinar una persona o escena y encontrar lo que buscas. Debido a lo extenso de la Habilidad, se debe especificar si se buscan armas, personas, etc.",
+            { id: "search", category: ["talent", "secondary"], name: "Buscar", description: "Tienes la habilidad de examinar una persona o escena y encontrar lo que buscas. Debido a lo extenso de la Habilidad, se debe especificar si se buscan armas, personas, etc.",
                 rank_1: "Puedes revisar una habitación o una persona y encontrar objetos evidentes que otros podrían pasar por alto.",
                 rank_2: "Sabes realizar registros minuciosos y puedes encontrar objetos ocultos en equipajes, vehículos o habitaciones desordenadas.",
                 rank_3: "Puedes realizar búsquedas sistemáticas y detectar escondites bien disimulados. Sabes qué lugares revisar y qué señales buscar.",
@@ -2820,7 +2820,7 @@
                 commonlyPossessedBy: [ "Aduaneros", "Policías", "Guardaespaldas", "Sheriffs" ],
                 specialities: [ "Registros corporales", "Búsquedas e Incautaciones", "Vehículos" ]
             },
-            { id: "diplomacy", category: [ talent, secondary], name: "Diplomacia", description: "La Diplomacia es el arte de manejar situaciones difíciles con tacto y pericia. También es la habilidad para negociar posiciones.",
+            { id: "diplomacy", category: ["talent", "secondary"], name: "Diplomacia", description: "La Diplomacia es el arte de manejar situaciones difíciles con tacto y pericia. También es la habilidad para negociar posiciones.",
                 rank_1: "Puedes mantener una conversación educada y evitar pequeños malentendidos en situaciones sociales.",
                 rank_2: "Sabes negociar acuerdos sencillos y manejar desacuerdos sin que la situación se vuelva hostil.",
                 rank_3: "Puedes mediar en conflictos importantes, negociar condiciones favorables y conseguir concesiones de ambas partes.",
@@ -2829,7 +2829,7 @@
                 commonlyPossessedBy: [ "Senescales", "Políticos", "Ventrue Ambiciosos" ],
                 specialities: [ "Acuerdos", "Altos el Fuego", "Alianzas", "Asesoría de Imagen" ]
             },
-            { id: "style", category: [ talent, secondary], name: "Estilo", description: "Representa el delicado arte de saber cómo vestirse. Puede que no seas el más atractivo o encantador, pero sí sabes utilizar lo que tienes. Eso incluye la elección de ropa, la elegancia e incluso la coordinación o diseño de nuevas prendas. Actúa sólo sobre el aspecto.",
+            { id: "style", category: ["talent", "secondary"], name: "Estilo", description: "Representa el delicado arte de saber cómo vestirse. Puede que no seas el más atractivo o encantador, pero sí sabes utilizar lo que tienes. Eso incluye la elección de ropa, la elegancia e incluso la coordinación o diseño de nuevas prendas. Actúa sólo sobre el aspecto.",
                 rank_1: "Sabes combinar prendas y elegir ropa apropiada para distintas ocasiones.",
                 rank_2: "Puedes crear conjuntos elegantes y adaptar tu vestimenta para causar una buena impresión en distintos ambientes.",
                 rank_3: "Conoces las tendencias, los estilos y las reglas de la moda. Puedes asesorar a otros y diseñar conjuntos completos.",
@@ -2838,7 +2838,7 @@
                 commonlyPossessedBy: [ "Modelos", "Diseñadores", "Encargados del Vestuario Teatral" ],
                 specialities: [ "Clásico", "Moda Urbana", "Alta Costura", "Primeras Impresiones" ]
             },
-            { id: "grace", category: [ talent, secondary], name: "Gracia", description: "Esta habilidad permite desenvolverse “suavemente” en un entorno social. Generalmente puede resumirse como comportarse de la forma adecuada elegantemente.",
+            { id: "grace", category: ["talent", "secondary"], name: "Gracia", description: "Esta habilidad permite desenvolverse “suavemente” en un entorno social. Generalmente puede resumirse como comportarse de la forma adecuada elegantemente.",
                 rank_1: "Sabes comportarte educadamente en reuniones y evitar errores sociales evidentes.",
                 rank_2: "Puedes desenvolverte con soltura en eventos sociales y adaptarte a distintos círculos y ambientes.",
                 rank_3: "Sabes manejar conversaciones delicadas, causar buenas impresiones y desenvolverte con naturalidad entre personas influyentes.",
@@ -2847,7 +2847,7 @@
                 commonlyPossessedBy: [ "Antiguos", "Políticos", "Personalidades Públicas", "Toreadores" ],
                 specialities: [ "Primeras impresiones", "Amenazas", "Insinuaciones veladas" ]
             },
-            { id: "imitation", category: [ talent, secondary], name: "Imitación", description: "Con la práctica suficiente, el usuario puede reproducir casi cualquier tipo de sonido, a excepción de los causados por ruidos mecánicos. Pueden reproducirse, entre otras cosas, voces, tonadas, acentos y ladridos.",
+            { id: "imitation", category: ["talent", "secondary"], name: "Imitación", description: "Con la práctica suficiente, el usuario puede reproducir casi cualquier tipo de sonido, a excepción de los causados por ruidos mecánicos. Pueden reproducirse, entre otras cosas, voces, tonadas, acentos y ladridos.",
                 rank_1: "Puedes imitar sonidos sencillos, como silbidos, llamadas de animales o algunas expresiones familiares.",
                 rank_2: "Puedes reproducir voces conocidas, acentos y sonidos habituales con una precisión razonable.",
                 rank_3: "Puedes imitar a personas concretas y reproducir conversaciones breves o sonidos complejos de animales.",
@@ -2856,7 +2856,7 @@
                 commonlyPossessedBy: [ "Actores", "Lingüistas", "Bromistas", "Técnicos en sonido" ],
                 specialities: [ "Acentos", "Famosos", "Pájaros y Animales" ]
             },
-            { id: "instruction", category: [ talent, secondary], name: "Instrucción", description: "Esta habilidad permite enseñarle a otro sus experiencias, transmitiendo cualquier Técnica o Conocimiento y algunos Talentos determinados. (NOTA: Las disciplinas no pueden enseñarse a menos que el Narrador lo permita). El personaje nunca podrá transmitir un nivel en ninguna materia superior a su puntuación en Instrucción. (Es decir, si se tiene Ocultismo 5 e Instrucción 3, solo se podrá enseñar hasta Ocultismo 3).\nPor cada mes de enseñanza, el alumno permite al instructor hacer una tirada de Manipulación + Instrucción (Dificultad 10 – Inteligencia del estudiante). Cada éxito en la tirada le da al estudiante UN punto de experiencia para invertir en la materia en cuestión. Es posible que se necesiten tiradas de Inteligencia, Astucia o Fuerza de Voluntad para la comprensión total de algunos temas.",
+            { id: "instruction", category: ["talent", "secondary"], name: "Instrucción", description: "Esta habilidad permite enseñarle a otro sus experiencias, transmitiendo cualquier Técnica o Conocimiento y algunos Talentos determinados. (NOTA: Las disciplinas no pueden enseñarse a menos que el Narrador lo permita). El personaje nunca podrá transmitir un nivel en ninguna materia superior a su puntuación en Instrucción. (Es decir, si se tiene Ocultismo 5 e Instrucción 3, solo se podrá enseñar hasta Ocultismo 3).\nPor cada mes de enseñanza, el alumno permite al instructor hacer una tirada de Manipulación + Instrucción (Dificultad 10 – Inteligencia del estudiante). Cada éxito en la tirada le da al estudiante UN punto de experiencia para invertir en la materia en cuestión. Es posible que se necesiten tiradas de Inteligencia, Astucia o Fuerza de Voluntad para la comprensión total de algunos temas.",
                 rank_1: "Puedes explicar conocimientos básicos y ayudar a alguien a comprender una materia que dominas.",
                 rank_2: "Sabes organizar lecciones sencillas y adaptar tus explicaciones al nivel de tus alumnos.",
                 rank_3: "Puedes enseñar materias complejas con eficacia y preparar programas de estudio para alumnos con distintas capacidades.",
@@ -2865,7 +2865,7 @@
                 commonlyPossessedBy: [ "Profesores", "Instructores", "Sabios" ],
                 specialities: [ "Dialéctica", "Estudiantes dotados", "Conferencias" ]
             },
-            { id: "interrogation", category: [ talent, secondary], name: "Interrogación", description: "Representa el delicado arte de hacer hablar a la gente. Puede adoptar muchas formas, dependiendo de la naturaleza del personaje, desde un psicoanálisis hasta un martillo y unos clavos.",
+            { id: "interrogation", category: ["talent", "secondary"], name: "Interrogación", description: "Representa el delicado arte de hacer hablar a la gente. Puede adoptar muchas formas, dependiendo de la naturaleza del personaje, desde un psicoanálisis hasta un martillo y unos clavos.",
                 rank_1: "Puedes hacer preguntas insistentes y conseguir que una persona nerviosa revele información sencilla.",
                 rank_2: "Sabes presionar a un interrogado y reconocer cuándo está evitando una pregunta o intentando ocultar algo.",
                 rank_3: "Puedes conducir interrogatorios prolongados y utilizar distintos métodos psicológicos para obtener información.",
@@ -2874,7 +2874,7 @@
                 commonlyPossessedBy: [ "Policías", "Inquisidores", "Criminales de Guerra", "Tzimisce" ],
                 specialities: [ "Agonía", "Conversación Casual", "Lavado de Cerebro" ]
             },
-            { id: "intrigue", category: [ talent, secondary], name: "Intriga", description: "Puedes conspirar y planificar con eficacia. Sabes cómo manipular a otros mediante el engaño y artificios, y eres experto en exponer la vulnerabilidad de un objetivo. Esto apunta más hacia lo teórico y al arte de perfeccionar dichas conspiraciones que a realizarlas físicamente (para esto está Subterfugio; Subterfugio es el arte de colocar una carta falsificada, pero Intriga es el arte de aprender la letra de alguien para falsificarla mejor).",
+            { id: "intrigue", category: ["talent", "secondary"], name: "Intriga", description: "Puedes conspirar y planificar con eficacia. Sabes cómo manipular a otros mediante el engaño y artificios, y eres experto en exponer la vulnerabilidad de un objetivo. Esto apunta más hacia lo teórico y al arte de perfeccionar dichas conspiraciones que a realizarlas físicamente (para esto está Subterfugio; Subterfugio es el arte de colocar una carta falsificada, pero Intriga es el arte de aprender la letra de alguien para falsificarla mejor).",
                 rank_1: "Puedes reconocer pequeñas oportunidades para aprovecharte de los intereses y rivalidades de otras personas.",
                 rank_2: "Sabes elaborar planes sencillos y utilizar rumores o información para influir en las decisiones de otros.",
                 rank_3: "Puedes organizar conspiraciones complejas, identificar puntos débiles en grupos rivales y manipular sus relaciones.",
@@ -2883,7 +2883,7 @@
                 commonlyPossessedBy: [ "Espías Maestros", "Arpías", "Reclutadores Setitas", "Príncipes Firmes" ],
                 specialities: [ "Subversión", "Aislar Contrincantes", "Sabotaje", "Organizar Golpes" ]
             },
-            { id: "intuition", category: [ talent, secondary], name: "Intuición", description: "La intuición es la cualidad que permite a algunos descubrir pistas en un océano de información falsa y sentir con certeza que algo es correcto. Se trata de un sexto sentido, el presentimiento y la corazonada.",
+            { id: "intuition", category: ["talent", "secondary"], name: "Intuición", description: "La intuición es la cualidad que permite a algunos descubrir pistas en un océano de información falsa y sentir con certeza que algo es correcto. Se trata de un sexto sentido, el presentimiento y la corazonada.",
                 rank_1: "A veces tienes presentimientos acertados sobre personas o situaciones, aunque no siempre sabes explicar por qué.",
                 rank_2: "Sueles reconocer cuándo algo no encaja y puedes detectar señales sutiles de peligro o engaño.",
                 rank_3: "Puedes conectar detalles aparentemente inconexos y llegar a conclusiones acertadas con muy poca información.",
@@ -2892,7 +2892,7 @@
                 commonlyPossessedBy: [ "Jugadores", "Investigadores", "Guardaespaldas" ],
                 specialities: [ "Sentir Mentiras", "Juego", "Problemas" ]
             },
-            { id: "throwing", category: [ talent, secondary], name: "Lanzar", description: "La utilidad de esta habilidad es la posibilidad de arrojar objetos con precisión o de la forma adecuada, generalmente permite lanzar objetos que no han sido preparados para ser lanzados.",
+            { id: "throwing", category: ["talent", "secondary"], name: "Lanzar", description: "La utilidad de esta habilidad es la posibilidad de arrojar objetos con precisión o de la forma adecuada, generalmente permite lanzar objetos que no han sido preparados para ser lanzados.",
                 rank_1: "Puedes derribar latas, acertar a objetivos grandes a corta distancia y lanzar objetos sin demasiada precisión.",
                 rank_2: "Puedes participar en juegos de puntería y ganar ocasionalmente algo de dinero en un bar. También tienes cierta precisión al lanzar objetos improvisados.",
                 rank_3: "Puedes participar en competiciones de lanzamiento y acertar a objetivos pequeños a distancias considerables.",
@@ -2901,7 +2901,7 @@
                 commonlyPossessedBy: [ "Atletas", "Artistas Marciales", "Aficionados" ],
                 specialities: [ "Deportes", "Proyectiles Específicos", "Competición" ]
             },
-            { id: "masquerade", category: [ talent, secondary], name: "Mascarada", description: "Este Talento solo puede ser adquirido por vampiros. Consiste en la habilidad para reproducir e imitar la fragilidad y las sutiles señales de la mortalidad: respiración, pulso, reflejos, etc. Cualquiera puede imitar la respiración, pero solo los que poseen esta habilidad pueden hacerlo de forma convincente. Usualmente se tira junto con Atributos Sociales.",
+            { id: "masquerade", category: ["talent", "secondary"], name: "Mascarada", description: "Este Talento solo puede ser adquirido por vampiros. Consiste en la habilidad para reproducir e imitar la fragilidad y las sutiles señales de la mortalidad: respiración, pulso, reflejos, etc. Cualquiera puede imitar la respiración, pero solo los que poseen esta habilidad pueden hacerlo de forma convincente. Usualmente se tira junto con Atributos Sociales.",
                 rank_1: "Puedes fingir respirar y realizar algunos gestos humanos básicos, aunque los detalles pueden delatarte.",
                 rank_2: "Puedes simular una respiración natural, parpadear y mantener una apariencia razonablemente humana durante una conversación.",
                 rank_3: "Puedes reproducir el pulso, los reflejos y otros signos de vida con suficiente naturalidad para pasar por mortal en situaciones habituales.",
@@ -2910,7 +2910,7 @@
                 commonlyPossessedBy: [ "Vampiros" ],
                 specialities: [ "Respiración", "Latidos", "Tono de la Piel", "Sexualidad", "Reflejos" ]
             },
-            { id: "begging", category: [ talent, secondary], name: "Mendigar", description: "Eres un mendigo experimentado, capaz de conseguir que los demás te den su dinero con solo pedirlo. Este Talento es útil para conseguir dinero rápido o para crear una cobertura.",
+            { id: "begging", category: ["talent", "secondary"], name: "Mendigar", description: "Eres un mendigo experimentado, capaz de conseguir que los demás te den su dinero con solo pedirlo. Este Talento es útil para conseguir dinero rápido o para crear una cobertura.",
                 rank_1: "Puedes pedir limosna y conseguir algunas monedas de personas dispuestas a ayudar.",
                 rank_2: "Sabes qué lugares y horarios son mejores para mendigar y puedes conseguir comida o pequeñas cantidades de dinero con regularidad.",
                 rank_3: "Puedes mantenerte mediante la mendicidad y reconocer qué personas son más propensas a darte dinero o ayuda.",
@@ -2919,7 +2919,7 @@
                 commonlyPossessedBy: [ "Mendigos", "Vagabundos" ],
                 specialities: [ "Limosna", "Comida", "Golpear puertas" ]
             },
-            { id: "haggling", category: [ talent, secondary], name: "Regatear", description: "Puedes intercambiar favores y negociar cortes y otros asuntos concretos para que las transacciones resulten a tu favor.",
+            { id: "haggling", category: ["talent", "secondary"], name: "Regatear", description: "Puedes intercambiar favores y negociar cortes y otros asuntos concretos para que las transacciones resulten a tu favor.",
                 rank_1: "Puedes regatear precios sencillos y conseguir pequeños descuentos en compras habituales.",
                 rank_2: "Sabes negociar intercambios y obtener mejores condiciones en transacciones comunes.",
                 rank_3: "Puedes negociar contratos, intercambiar favores y conseguir acuerdos favorables incluso en situaciones complicadas.",
@@ -2928,7 +2928,7 @@
                 commonlyPossessedBy: [ "Negociadores", "Anarquistas", "Agentes de Compra", "Importadores", "Nosferatu" ],
                 specialities: [ "Canjes", "Ventas de Información", "Letras Pequeñas", "Contratos" ]
             },
-            { id: "ventriloquism", category: [ talent, secondary], name: "Ventiloquismo", description: "Tienes la habilidad de proyectar tu voz, haciendo que parezca proceder de algún otro punto (o persona). Sus utilidades para engañar rivales o simplemente como diversión pueden ser potenciadas si se combina con la Habilidad Secundaria Imitación.",
+            { id: "ventriloquism", category: ["talent", "secondary"], name: "Ventiloquismo", description: "Tienes la habilidad de proyectar tu voz, haciendo que parezca proceder de algún otro punto (o persona). Sus utilidades para engañar rivales o simplemente como diversión pueden ser potenciadas si se combina con la Habilidad Secundaria Imitación.",
                 rank_1: "Puedes proyectar tu voz a corta distancia y hacer que parezca proceder de un punto cercano.",
                 rank_2: "Puedes engañar a alguien haciéndole creer que una voz procede de otra persona o de un lugar distinto dentro de una habitación.",
                 rank_3: "Puedes realizar actuaciones de ventriloquia convincentes y proyectar tu voz a través de una habitación sin revelar tu posición.",
@@ -2937,7 +2937,7 @@
                 commonlyPossessedBy: [ "Artistas", "Estafadores", "Bromistas", "Algunos Mediums" ],
                 specialities: [ "Distancia", "Muñeco", "Objetos Inanimados" ]
             },
-            { id: "hobby", category: [ talent, secondary], name: "Hobby", description: "Esta categoría incluye cualquier cosa que el Narrador considere que puede aprenderse de forma autodidacta, normalmente materias más activas que intelectuales. Se debe revisar antes de la elección la lista de Talentos y Talentos Secundarios para comprobar que lo elegido no se halle ya dentro de otro Talento.",
+            { id: "hobby", category: ["talent", "secondary"], name: "Hobby", description: "Esta categoría incluye cualquier cosa que el Narrador considere que puede aprenderse de forma autodidacta, normalmente materias más activas que intelectuales. Se debe revisar antes de la elección la lista de Talentos y Talentos Secundarios para comprobar que lo elegido no se halle ya dentro de otro Talento.",
                 rank_1: "Tienes conocimientos básicos de una afición y puedes realizar sus actividades más sencillas.",
                 rank_2: "Practicas tu afición con cierta regularidad y tienes suficiente experiencia para desenvolverte sin ayuda.",
                 rank_3: "Tienes un nivel avanzado en tu afición y puedes realizar actividades complejas con soltura.",
@@ -2946,7 +2946,7 @@
                 commonlyPossessedBy: [ "Aficionados", "Autodidactas", "Entusiastas" ],
                 specialities: [ "Adivinación", "Negociación", "Vida social" ]
             },
-            { id: "melee", category: [ technique, primary], name: "Melee", description: "Como dice la máxima vampírica, las pistolas no valen de nada contra un corazón sin vida. Las espadas suelen ser mucho más útiles, igual que la habilidad para emplearlas adecuadamente. Armas Cuerpo a Cuerpo representa la capacidad para usar todo tipo de armas de mano, como las espadas y garrotes o la esotérica parafernalia de las artes marciales, como los así y los nunchaku. Y, por supuesto, no podemos olvidarnos de la socorrida estaca de madera…",
+            { id: "melee", category: ["technique", "primary"], name: "Melee", description: "Como dice la máxima vampírica, las pistolas no valen de nada contra un corazón sin vida. Las espadas suelen ser mucho más útiles, igual que la habilidad para emplearlas adecuadamente. Armas Cuerpo a Cuerpo representa la capacidad para usar todo tipo de armas de mano, como las espadas y garrotes o la esotérica parafernalia de las artes marciales, como los así y los nunchaku. Y, por supuesto, no podemos olvidarnos de la socorrida estaca de madera…",
                 rank_1: "Sabes cómo blandir un cuchillo.",
                 rank_2: "Te has metido en alguna pelea callejera.",
                 rank_3: "Podrías participar en el equipo de esgrima de la escuela.",
@@ -2955,7 +2955,7 @@
                 commonlyPossessedBy: [ "Asesinos", "Pandilleros", "Artistas Marciales", "Policías", "Duelistas", "Medievalistas" ],
                 specialities: [ "Cuchillos", "Espadas", "Garrotes Improvisados", "Estacas", "Hachas", "Desarmar" ]
             },
-            { id: "firearms", category: [ technique, primary], name: "Disparar", description: "Esta Técnica representa la familiaridad con todo tipo de armas de fuego, desde los revólveres hasta las ametralladoras. Por supuesto, aquí no se incluye la artillería pesada como morteros o cañones de tanque. Sin embargo, alguien con Armas de Fuego podrá limpiar, reparar, reconocer y (por supuesto) disparar con precisión todo tipo de armas menores. Esta Técnica también se usa para desencasquillar un arma (Astucia + Armas de Fuego).",
+            { id: "firearms", category: ["technique", "primary"], name: "Disparar", description: "Esta Técnica representa la familiaridad con todo tipo de armas de fuego, desde los revólveres hasta las ametralladoras. Por supuesto, aquí no se incluye la artillería pesada como morteros o cañones de tanque. Sin embargo, alguien con Armas de Fuego podrá limpiar, reparar, reconocer y (por supuesto) disparar con precisión todo tipo de armas menores. Esta Técnica también se usa para desencasquillar un arma (Astucia + Armas de Fuego).",
                 rank_1: "De niño tenías una pistola de aire comprimido.",
                 rank_2: "Te pasas a veces por el club de tiro.",
                 rank_3: "Has sobrevivido a un par de tiroteos.",
@@ -2964,7 +2964,7 @@
                 commonlyPossessedBy: [ "Sabbat", "Policías", "Militares", "Cazadores", "Fanáticos de la Supervivencia" ],
                 specialities: [ "Desenfundado Rápido", "Fabricación", "Pistolas", "Tiro de Precisión", "Revólveres", "Escopetas" ]
             },
-            { id: "drive", category: [ technique, primary], name: "Conducir", description: "Sabes conducir un coche y probablemente otros vehículos. Esta Técnica no te proporciona automáticamente una familiaridad con artefactos más complicados como tanques o camiones de 18 ruedas, y las dificultades pueden variar dependiendo de los vehículos con los que hayas tenido experiencia. Después de todo, saber llevar un monovolumen no te sirve para controlar un Lotus a 200 km/h.",
+            { id: "drive", category: ["technique", "primary"], name: "Conducir", description: "Sabes conducir un coche y probablemente otros vehículos. Esta Técnica no te proporciona automáticamente una familiaridad con artefactos más complicados como tanques o camiones de 18 ruedas, y las dificultades pueden variar dependiendo de los vehículos con los que hayas tenido experiencia. Después de todo, saber llevar un monovolumen no te sirve para controlar un Lotus a 200 km/h.",
                 rank_1: "Te manejas con la transmisión automática.",
                 rank_2: "Sabes conducir un cambio manual.",
                 rank_3: "Camionero.",
@@ -2973,7 +2973,7 @@
                 commonlyPossessedBy: [ "Taxistas", "Camioneros", "Pilotos de Carreras", "Casi todos los habitantes de las naciones occidentales del siglo XX" ],
                 specialities: [ "Campo Traviesa", "Curvas", "Cambio Manual", "Frenazos", "Tráfico Denso" ]
             },
-            { id: "etiquette", category: [ technique, primary], name: "Etiqueta", description: "Comprendes los detalles del comportamiento correcto, tanto en la sociedad mortal como en la cultura vampírica. Tu especialidad es la cultura con la que estés más familiarizado. Esta técnica se usa a la hora de regatear, seducir, bailar y comer, así como en todo tipo de reuniones diplomáticas.",
+            { id: "etiquette", category: ["technique", "primary"], name: "Etiqueta", description: "Comprendes los detalles del comportamiento correcto, tanto en la sociedad mortal como en la cultura vampírica. Tu especialidad es la cultura con la que estés más familiarizado. Esta técnica se usa a la hora de regatear, seducir, bailar y comer, así como en todo tipo de reuniones diplomáticas.",
                 rank_1: "Sabes cuándo tener la boca cerrada.",
                 rank_2: "Has ido a un par de fiestas de etiqueta.",
                 rank_3: "Sabes manejarte hasta con la cubertería más complicada.",
@@ -2982,7 +2982,7 @@
                 commonlyPossessedBy: [ "Diplomáticos", "Viajeros", "Elite", "Ejecutivos" ],
                 specialities: [ "Cenas Formales", "Negocios", "Cultura Callejera", "Sociedad Vampírica" ]
             },
-            { id: "performance", category: [ technique, primary], name: "Interpretar", description: "La Técnica Interpretación representa tu habilidad para acometer empeños artísticos como cantar, bailar, actuar o tocar un instrumento musical. Con toda seguridad estarás especializado en un campo, aunque los verdaderos virtuosos pueden tener talento en diversas disciplinas. La Técnica representa no solo los conocimientos técnicos, sino también la capacidad de trabajarse a la audiencia y de interesarla en el espectáculo.",
+            { id: "performance", category: ["technique", "primary"], name: "Interpretar", description: "La Técnica Interpretación representa tu habilidad para acometer empeños artísticos como cantar, bailar, actuar o tocar un instrumento musical. Con toda seguridad estarás especializado en un campo, aunque los verdaderos virtuosos pueden tener talento en diversas disciplinas. La Técnica representa no solo los conocimientos técnicos, sino también la capacidad de trabajarse a la audiencia y de interesarla en el espectáculo.",
                 rank_1: "Podrías cantar en el coro de la iglesia.",
                 rank_2: "Podrías ser protagonista en una función universitaria.",
                 rank_3: "Los locales solicitan tus servicios.",
@@ -2991,7 +2991,7 @@
                 commonlyPossessedBy: [ "Músicos", "Actores", "Bailarines", "Mimos" ],
                 specialities: [ "Bailar", "Cantar", "Rock & Roll", "Actuar", "Solos de Guitarra", "Karaoke Borracho" ]
             },
-            { id: "crafts", category: [ technique, primary], name: "Pericias", description: "Esta Técnica cubre tu habilidad para hacer o arreglar cosas con las manos. Pericias te permite trabajar materiales como la madera o el cuero, e incluye disciplinas como la mecánica de coches. Podrías llegar a crear grandes obras de arte, dependiendo del número de éxitos que logres. Siempre deberás elegir una especialización, aunque conserves una cierta habilidad en todos los demás campos.",
+            { id: "crafts", category: ["technique", "primary"], name: "Pericias", description: "Esta Técnica cubre tu habilidad para hacer o arreglar cosas con las manos. Pericias te permite trabajar materiales como la madera o el cuero, e incluye disciplinas como la mecánica de coches. Podrías llegar a crear grandes obras de arte, dependiendo del número de éxitos que logres. Siempre deberás elegir una especialización, aunque conserves una cierta habilidad en todos los demás campos.",
                 rank_1: "Trabajos manuales en el instituto.",
                 rank_2: "Comienzas a desarrollar tu propio estilo.",
                 rank_3: "Podrías ganarte la vida con tu obra.",
@@ -3000,7 +3000,7 @@
                 commonlyPossessedBy: [ "Mecánicos", "Artesanos", "Artistas", "Diseñadores", "Inventores", "Naturalistas Nueva Era" ],
                 specialities: [ "Cerámica", "Costura", "Reparaciones Caseras", "Carpintería", "Tasación", "Carburadores" ]
             },
-            { id: "security", category: [ technique, primary], name: "Seguridad", description: "Esta Técnica incluye la familiaridad con las herramientas y técnicas necesarias para abrir cerraduras, desactivar alarmas, hacer puentes en los vehículos e incluso abrir cajas fuertes, así como una innumerable lista de técnicas de allanamiento. Seguridad es útil no solo para el ladrón, sino también para crear un «sistema infalible» o para deducir por dónde entró un intruso.",
+            { id: "security", category: ["technique", "primary"], name: "Seguridad", description: "Esta Técnica incluye la familiaridad con las herramientas y técnicas necesarias para abrir cerraduras, desactivar alarmas, hacer puentes en los vehículos e incluso abrir cajas fuertes, así como una innumerable lista de técnicas de allanamiento. Seguridad es útil no solo para el ladrón, sino también para crear un «sistema infalible» o para deducir por dónde entró un intruso.",
                 rank_1: "Puedes abrir una cerradura sencilla.",
                 rank_2: "Sabes hacer un puente.",
                 rank_3: "Puedes superar o desactivar las alarmas de las casas.",
@@ -3009,7 +3009,7 @@
                 commonlyPossessedBy: [ "Ladrones", "Consultores de Seguridad", "Policías" ],
                 specialities: [ "Cajas Fuertes", "Puentes", "Alarmas Eléctricas", "Placas de Presión", "Coches" ]
             },
-            { id: "stealth", category: [ technique, primary], name: "Sigilo", description: "Esta Técnica es la habilidad para evitar ser detectado, ya estés quieto o en movimiento. Normalmente a esta Técnica se le opone la Percepción del observador. Sigilo es muy útil, evidentemente, a la hora de perseguir a una presa.",
+            { id: "stealth", category: ["technique", "primary"], name: "Sigilo", description: "Esta Técnica es la habilidad para evitar ser detectado, ya estés quieto o en movimiento. Normalmente a esta Técnica se le opone la Percepción del observador. Sigilo es muy útil, evidentemente, a la hora de perseguir a una presa.",
                 rank_1: "Puedes ocultarte en una habitación oscura.",
                 rank_2: "Puedes seguir a alguien yendo de farola en farola.",
                 rank_3: "No tienes dificultad encontrando presas.",
@@ -3018,7 +3018,7 @@
                 commonlyPossessedBy: [ "Ladrones", "Asesinos", "Vástagos", "Espías", "Reporteros", "Comandos" ],
                 specialities: [ "Ocultarse", "Movimiento Silencioso", "Seguir" ]
             },
-            { id: "survival", category: [ technique, primary], name: "Supervivencia", description: "Aunque los vampiros no tienen que temer demasiado por la inanición y los elementos, el mundo sigue siendo peligroso para ellos. Esta Técnica permite encontrar refugio, abrirse paso hasta la civilización, seguir presas y puede que hasta evitar a los hombres lobo (aunque esto es especialmente difícil). Al utilizar Sigilo en la naturaleza no puedes tirar más dados por tu puntuación en esa Técnica que la que tengas en Supervivencia.",
+            { id: "survival", category: ["technique", "primary"], name: "Supervivencia", description: "Aunque los vampiros no tienen que temer demasiado por la inanición y los elementos, el mundo sigue siendo peligroso para ellos. Esta Técnica permite encontrar refugio, abrirse paso hasta la civilización, seguir presas y puede que hasta evitar a los hombres lobo (aunque esto es especialmente difícil). Al utilizar Sigilo en la naturaleza no puedes tirar más dados por tu puntuación en esa Técnica que la que tengas en Supervivencia.",
                 rank_1: "Puedes sobrevivir una caminata de 10 km.",
                 rank_2: "Acampabas con regularidad.",
                 rank_3: "Distingues las setas venenosas de las comestibles.",
@@ -3027,7 +3027,7 @@
                 commonlyPossessedBy: [ "Exploradores", "Soldados", "Campistas", "Cazadores", "Guardabosques" ],
                 specialities: [ "Rastrear", "Bosques", "Jungla", "Trampas", "Cazar" ]
             },
-            { id: "animalKen", category: [ technique, primary], name: "Trato con Animales", description: "Puedes comprender los patrones de comportamiento de las bestias. Esta Técnica te permite predecir el modo en el que reaccionaría un animal en una situación determinada, domar a una criatura doméstica o incluso intentar calmar a una fiera.",
+            { id: "animalKen", category: ["technique", "primary"], name: "Trato con Animales", description: "Puedes comprender los patrones de comportamiento de las bestias. Esta Técnica te permite predecir el modo en el que reaccionaría un animal en una situación determinada, domar a una criatura doméstica o incluso intentar calmar a una fiera.",
                 rank_1: "Puedes hacerte amigo de un animal domesticado.",
                 rank_2: "Puedes adiestrar a un perrito.",
                 rank_3: "Podrías entrenar a un perro de muestra.",
@@ -3036,7 +3036,7 @@
                 commonlyPossessedBy: [ "Granjeros", "Domadores", "Cuidadores del Zoo", "Guardabosques", "Dueños de Mascotas" ],
                 specialities: [ "Perros", "Ataque", "Grandes Felinos", "Caballos", "Animales de Granja", "Cetrería" ]
             },
-            { id: "acrobatics", category: [ technique, secondary], name: "Acrobacias", description: "Puedes usar tu cuerpo para realizar proezas que están más allá de la capacidad de la mayoría de la gente. Puedes dar volteretas, balancearte, girar rápidamente, equilibrarte, etc.",
+            { id: "acrobatics", category: ["technique", "secondary"], name: "Acrobacias", description: "Puedes usar tu cuerpo para realizar proezas que están más allá de la capacidad de la mayoría de la gente. Puedes dar volteretas, balancearte, girar rápidamente, equilibrarte, etc.",
                 rank_1: "Puedes realizar volteretas, saltos sencillos y mantener el equilibrio en superficies amplias.",
                 rank_2: "Puedes ejecutar acrobacias básicas, trepar por estructuras y mantener el equilibrio en superficies estrechas.",
                 rank_3: "Puedes realizar secuencias acrobáticas complejas, balancearte entre estructuras y aterrizar con precisión desde alturas considerables.",
@@ -3045,7 +3045,7 @@
                 commonlyPossessedBy: [ "Trapecistas", "Contorsionistas", "Atletas", "Espías" ],
                 specialities: [ "Maniobras Circenses", "Contorsiones", "Acrobacia de Combate" ]
             },
-            { id: "camouflage", category: [ technique, secondary], name: "Camuflaje", description: "Con la aplicación correcta de esta habilidad puedes esconder cualquier cosa. La eficacia depende de lo que quieras esconder y de los materiales con los que tengas para trabajar.",
+            { id: "camouflage", category: ["technique", "secondary"], name: "Camuflaje", description: "Con la aplicación correcta de esta habilidad puedes esconder cualquier cosa. La eficacia depende de lo que quieras esconder y de los materiales con los que tengas para trabajar.",
                 rank_1: "Puedes ocultar objetos pequeños y disimularlos entre otros elementos de su entorno.",
                 rank_2: "Puedes esconder objetos medianos, preparar escondites sencillos y camuflar pertenencias en vehículos o habitaciones.",
                 rank_3: "Puedes ocultar objetos grandes y preparar escondites difíciles de detectar, utilizando materiales disponibles en el entorno.",
@@ -3054,7 +3054,7 @@
                 commonlyPossessedBy: [ "Contrabandistas", "Nosferatu", "Guerrilleros", "Terroristas" ],
                 specialities: [ "Material Militar", "Vehículos", "Camuflaje Urbano" ]
             },
-            { id: "hunting", category: [ technique, secondary], name: "Cazar", description: "Cazar es la habilidad de encontrar y abatir un objetivo de cualquier clase, sobre cualquier terreno, para cualquier propósito, mientras se dispongan los medios adecuados. Puedes conseguir siervos en el bosque o escoger un mortal para alimentarte. Esta habilidad también incluye la posibilidad de perseguir a otros, y se puede aplicar en la búsqueda de otros Vástagos.",
+            { id: "hunting", category: ["technique", "secondary"], name: "Cazar", description: "Cazar es la habilidad de encontrar y abatir un objetivo de cualquier clase, sobre cualquier terreno, para cualquier propósito, mientras se dispongan los medios adecuados. Puedes conseguir siervos en el bosque o escoger un mortal para alimentarte. Esta habilidad también incluye la posibilidad de perseguir a otros, y se puede aplicar en la búsqueda de otros Vástagos.",
                 rank_1: "Puedes rastrear animales comunes y reconocer señales evidentes de su presencia.",
                 rank_2: "Sabes preparar una cacería sencilla, seguir rastros y acercarte a una presa sin alertarla.",
                 rank_3: "Puedes perseguir objetivos durante períodos prolongados, cazar en distintos terrenos y preparar emboscadas eficaces.",
@@ -3063,7 +3063,7 @@
                 commonlyPossessedBy: [ "Cazadores", "Gangrel", "Agentes Federales", "Azotes" ],
                 specialities: [ "Animales", "Presas Humanas", "Caza", "Perseguir", "Juego Gato y Ratón" ]
             },
-            { id: "fireDance", category: [ technique, secondary], name: "Danza de Fuego", description: "Puedes entrar en un estado de trance que te permite saltar a través de las llamas. Esta técnica es vital para el rituales Sabbat de Danza de Fuego. Lo que hace es evitar que el vampiro arda o entre en frenesí. Cuando se realiza se debe estar totalmente concentrado en la Danza. (NOTA: A menos que el fuego haya sido preparado para el ritual, se padecerá Rötschreck de forma habitual). Cada éxito de la tirada disminuye el daño del fuego de la Danza en uno.",
+            { id: "fireDance", category: ["technique", "secondary"], name: "Danza de Fuego", description: "Puedes entrar en un estado de trance que te permite saltar a través de las llamas. Esta técnica es vital para el rituales Sabbat de Danza de Fuego. Lo que hace es evitar que el vampiro arda o entre en frenesí. Cuando se realiza se debe estar totalmente concentrado en la Danza. (NOTA: A menos que el fuego haya sido preparado para el ritual, se padecerá Rötschreck de forma habitual). Cada éxito de la tirada disminuye el daño del fuego de la Danza en uno.",
                 rank_1: "Puedes ejecutar los pasos básicos de la Danza de Fuego y mantener la concentración durante una breve exposición a las llamas rituales.",
                 rank_2: "Puedes atravesar pequeñas llamas preparadas para la Danza sin perder el ritmo ni la concentración.",
                 rank_3: "Puedes realizar la Danza completa con seguridad y atravesar obstáculos de fuego ritual de cierta extensión.",
@@ -3072,7 +3072,7 @@
                 commonlyPossessedBy: [ "Sabbat", "Místicos", "Pueblos Primitivos" ],
                 specialities: [ "Saltar", "Acrobacias", "Distancia" ]
             },
-            { id: "demolitions", category: [ technique, secondary], name: "Demolición", description: "Demoliciones engloba tanto el uso de explosivos como el conocimiento de cómo evitar que estallen en los momentos más inconvenientes. El personaje conoce cómo almacenar, transportar y emplear diversos tipos de explosivos y compuestos incendiarios, pero no puede crearlos (para crearlos se requiere Química). Es extremadamente difícil aprender esta Técnica.",
+            { id: "demolitions", category: ["technique", "secondary"], name: "Demolición", description: "Demoliciones engloba tanto el uso de explosivos como el conocimiento de cómo evitar que estallen en los momentos más inconvenientes. El personaje conoce cómo almacenar, transportar y emplear diversos tipos de explosivos y compuestos incendiarios, pero no puede crearlos (para crearlos se requiere Química). Es extremadamente difícil aprender esta Técnica.",
                 rank_1: "Reconoces explosivos comunes y conoces las precauciones básicas para manipularlos y almacenarlos.",
                 rank_2: "Puedes preparar y utilizar cargas explosivas sencillas, siguiendo procedimientos conocidos y medidas de seguridad.",
                 rank_3: "Puedes planificar demoliciones controladas, identificar trampas explosivas y reconocer dispositivos peligrosos.",
@@ -3081,7 +3081,7 @@
                 commonlyPossessedBy: [ "Terroristas", "Fuerzas Especiales", "Mineros", "Milicia", "Grupos de Desactivación" ],
                 specialities: [ "Desactivación", "Trampas", "Implosión de Edificios", "Detección" ]
             },
-            { id: "disguise", category: [ technique, secondary], name: "Disfraz", description: "Disfrazarse permite cambiar tu aspecto o el de otras personas mediante la adecuada aplicación de maquillaje, ropas y otros elementos como prótesis y demás.",
+            { id: "disguise", category: ["technique", "secondary"], name: "Disfraz", description: "Disfrazarse permite cambiar tu aspecto o el de otras personas mediante la adecuada aplicación de maquillaje, ropas y otros elementos como prótesis y demás.",
                 rank_1: "Puedes modificar tu apariencia con ropa, maquillaje y accesorios sencillos.",
                 rank_2: "Puedes crear disfraces convincentes para alterar tu edad aparente, aspecto general o identidad superficial.",
                 rank_3: "Puedes transformar completamente la apariencia de una persona utilizando maquillaje, prótesis y vestuario especializado.",
@@ -3090,7 +3090,7 @@
                 commonlyPossessedBy: [ "Artistas", "Espías", "Técnicos en Efectos Especiales" ],
                 specialities: [ "Teatro y Televisión", "Heridas Falsas", "Ocultar Identidad" ]
             },
-            { id: "riding", category: [ technique, secondary], name: "Cabalgar", description: "Sabes cómo montar a un animal sin que te tire al suelo. También refleja tu conocimiento sobre estos animales y del equipo necesario, así como tu habilidad para adiestrarlos. Para las peleas montadas no se pueden emplear más círculos en tu Habilidad de combate que los que tengas en Equitación. Es decir, si tienes Armas CC a 4 y Equitación 3, se tirará la tirada correspondiente como si tuvieras Armas CC a 3.",
+            { id: "riding", category: ["technique", "secondary"], name: "Cabalgar", description: "Sabes cómo montar a un animal sin que te tire al suelo. También refleja tu conocimiento sobre estos animales y del equipo necesario, así como tu habilidad para adiestrarlos. Para las peleas montadas no se pueden emplear más círculos en tu Habilidad de combate que los que tengas en Equitación. Es decir, si tienes Armas CC a 4 y Equitación 3, se tirará la tirada correspondiente como si tuvieras Armas CC a 3.",
                 rank_1: "Puedes montar un animal dócil y mantenerte sobre él durante desplazamientos tranquilos.",
                 rank_2: "Puedes controlar tu montura al trote o al galope y superar obstáculos sencillos.",
                 rank_3: "Puedes cabalgar con soltura en terrenos difíciles, realizar maniobras y mantener el control durante situaciones peligrosas.",
@@ -3099,7 +3099,7 @@
                 commonlyPossessedBy: [ "Habitantes de Zonas Rurales", "Vaqueros", "Aficionados", "Antiguos" ],
                 specialities: [ "Combate", "Trucos", "Carreras", "Doma", "Caballos", "Mulas", "Elefantes" ]
             },
-            { id: "flirting", category: [ technique, secondary], name: "Seducción", description: "Puedes utilizar tus armas de seducción para conseguir información de cualquiera. Esta Técnica se refiere al uso del sexo para conseguir un fin. Solo los más torpes no reconocerían los placeres carnales prometidos por el usuario de esta Técnica. (NOTA: Algunos Vástagos pueden considerar desagradable o vulgar esta Técnica, ya que no se dedican a los actos mortales tan primarios).",
+            { id: "flirting", category: ["technique", "secondary"], name: "Seducción", description: "Puedes utilizar tus armas de seducción para conseguir información de cualquiera. Esta Técnica se refiere al uso del sexo para conseguir un fin. Solo los más torpes no reconocerían los placeres carnales prometidos por el usuario de esta Técnica. (NOTA: Algunos Vástagos pueden considerar desagradable o vulgar esta Técnica, ya que no se dedican a los actos mortales tan primarios).",
                 rank_1: "Puedes utilizar el coqueteo y el lenguaje corporal para despertar interés y conseguir pequeñas atenciones.",
                 rank_2: "Sabes identificar qué gestos y actitudes resultan atractivos para una persona y puedes utilizar la seducción para obtener información superficial.",
                 rank_3: "Puedes utilizar la seducción deliberadamente para conseguir información, favores y acceso a determinados círculos sociales.",
@@ -3108,7 +3108,7 @@
                 commonlyPossessedBy: [ "Prostitutas", "Espías", "Esposas aburridas" ],
                 specialities: [ "Lencería", "Juegos", "Sadomasoquismo" ]
             },
-            { id: "herbalism", category: [ technique, secondary], name: "Herbalismo", description: "Tienes conocimientos de hierbas y otras sustancias naturales, así como de sus propiedades medicinales o de cualquier otro tipo. Sabes dónde puedes encontrar los ingredientes y puedes buscarlos y conservarlos.",
+            { id: "herbalism", category: ["technique", "secondary"], name: "Herbalismo", description: "Tienes conocimientos de hierbas y otras sustancias naturales, así como de sus propiedades medicinales o de cualquier otro tipo. Sabes dónde puedes encontrar los ingredientes y puedes buscarlos y conservarlos.",
                 rank_1: "Reconoces algunas plantas comunes y conoces sus usos tradicionales más sencillos.",
                 rank_2: "Puedes identificar hierbas medicinales y preparar remedios básicos utilizando ingredientes naturales.",
                 rank_3: "Sabes recolectar, conservar y combinar distintas sustancias naturales para preparar remedios, infusiones y preparados especializados.",
@@ -3117,7 +3117,7 @@
                 commonlyPossessedBy: [ "Brujos", "Sanadores Alternativos", "Alquimistas" ],
                 specialities: [ "Cocinar", "Medicina", "Toxinas", "Narcóticos", "Alucinógenos" ]
             },
-            { id: "lipReading", category: [ technique, secondary], name: "Lectura de Labios", description: "Eres capaz de entender el habla normal sin tener que escuchar las palabras mientras puedas ver moverse la boca de tu objetivo.",
+            { id: "lipReading", category: ["technique", "secondary"], name: "Lectura de Labios", description: "Eres capaz de entender el habla normal sin tener que escuchar las palabras mientras puedas ver moverse la boca de tu objetivo.",
                 rank_1: "Puedes reconocer algunas palabras y expresiones sencillas observando los labios de una persona.",
                 rank_2: "Puedes comprender frases cortas si tienes una buena vista del rostro y el hablante articula claramente.",
                 rank_3: "Puedes seguir conversaciones completas a distancia moderada, incluso cuando no puedes escuchar a los interlocutores.",
@@ -3126,7 +3126,7 @@
                 commonlyPossessedBy: [ "Espías", "Detectives", "Sordos" ],
                 specialities: [ "Acentos", "Mala Iluminación", "Borrachos", "Habla Rápida" ]
             },
-            { id: "meditation", category: [ technique, secondary], name: "Meditación", description: "Eres capaz de entrar en un trance relajador que te permite enfocar tu mente hacia el interior. Se requiere una tirada de Inteligencia + Meditación para entrar en trance a una dificultad de 7 y tiene los siguientes usos (NOTA: Se requiere un tiempo de meditación mínimo de una hora para poder emplearlos): Recuperar Fuerza de Voluntad gastada (Tirada de Inteligencia + Meditación a dificultad 9, cada éxito recupera 1 punto), Intentar resolver acertijos o unir piezas dispares de un caso (Tirada de Percepción + Meditación a dificultad 9, cada éxito rebaja en uno la dificultad de la siguiente tirada de Investigación o Enigmas), sobreponerse a las penalizaciones por heridas (Tirada de Resistencia + Meditación a una dificultad equivalente al número de Niveles de Salud perdidos +2, los éxitos son la cantidad máxima de dados de penalización que se puede ignorar durante una noche) o endurecer al personaje contra la Bestia (Tirada de Astucia + Meditación a una dificultad de 10 – Autocontrol, cada éxito es un dado adicional que puede usarse en la siguiente tirada para resistir el Frenesí, dura una sola noche). Si la meditación es interrumpida (una breve conversación no interfiere, pero sí cualquier acción física) se pierden todos los beneficios. También requiere un foco (cánticos, posiciones de yoga, etc.).",
+            { id: "meditation", category: ["technique", "secondary"], name: "Meditación", description: "Eres capaz de entrar en un trance relajador que te permite enfocar tu mente hacia el interior. Se requiere una tirada de Inteligencia + Meditación para entrar en trance a una dificultad de 7 y tiene los siguientes usos (NOTA: Se requiere un tiempo de meditación mínimo de una hora para poder emplearlos): Recuperar Fuerza de Voluntad gastada (Tirada de Inteligencia + Meditación a dificultad 9, cada éxito recupera 1 punto), Intentar resolver acertijos o unir piezas dispares de un caso (Tirada de Percepción + Meditación a dificultad 9, cada éxito rebaja en uno la dificultad de la siguiente tirada de Investigación o Enigmas), sobreponerse a las penalizaciones por heridas (Tirada de Resistencia + Meditación a una dificultad equivalente al número de Niveles de Salud perdidos +2, los éxitos son la cantidad máxima de dados de penalización que se puede ignorar durante una noche) o endurecer al personaje contra la Bestia (Tirada de Astucia + Meditación a una dificultad de 10 – Autocontrol, cada éxito es un dado adicional que puede usarse en la siguiente tirada para resistir el Frenesí, dura una sola noche). Si la meditación es interrumpida (una breve conversación no interfiere, pero sí cualquier acción física) se pierden todos los beneficios. También requiere un foco (cánticos, posiciones de yoga, etc.).",
                 rank_1: "Puedes relajarte y concentrarte durante períodos breves, utilizando técnicas sencillas de respiración.",
                 rank_2: "Puedes entrar en un estado de concentración profunda y mantenerlo durante una sesión de meditación prolongada.",
                 rank_3: "Puedes alcanzar estados de trance estables y utilizar técnicas de concentración para reflexionar sobre problemas complejos.",
@@ -3135,7 +3135,7 @@
                 commonlyPossessedBy: [ "Místicos", "Artistas Marciales", "Filósofos", "Vampiros en Busca de la Golconda" ],
                 specialities: [ "Trascendencia", "Condiciones Adversas", "Análisis de Problemas" ]
             },
-            { id: "piloting", category: [ technique, secondary], name: "Pilotar", description: "Puedes manejar vehículos aéreos o marítimos. Pilotar debe adquirirse separadamente por cada tipo de aparato indicado a continuación. Se recuerda que los vehículos deben ser mucho más complicados que un coche, con instrumentos y controles propios y específicos.\nCategorías aéreas recomendadas: Ala Delta, Bombardero, Caza, Globo, Helicóptero de Combate, Helicóptero de Observación / Tráfico, Helicóptero de Pasajeros / Transporte, Reactor Comercial, Un Motor, Transporte / Pasajeros.\nCategorías navales recomendadas: Aerodeslizador, Barco Pequeño, Barco Grande, Barco Enorme, Bote Inflable de Asalto, Crucero, Deslizador para Pantanos, Lancha Motora de Carreras, Veleros, Yate, Submarino de Investigación.",
+            { id: "piloting", category: ["technique", "secondary"], name: "Pilotar", description: "Puedes manejar vehículos aéreos o marítimos. Pilotar debe adquirirse separadamente por cada tipo de aparato indicado a continuación. Se recuerda que los vehículos deben ser mucho más complicados que un coche, con instrumentos y controles propios y específicos.\nCategorías aéreas recomendadas: Ala Delta, Bombardero, Caza, Globo, Helicóptero de Combate, Helicóptero de Observación / Tráfico, Helicóptero de Pasajeros / Transporte, Reactor Comercial, Un Motor, Transporte / Pasajeros.\nCategorías navales recomendadas: Aerodeslizador, Barco Pequeño, Barco Grande, Barco Enorme, Bote Inflable de Asalto, Crucero, Deslizador para Pantanos, Lancha Motora de Carreras, Veleros, Yate, Submarino de Investigación.",
                 rank_1: "Puedes manejar embarcaciones o aeronaves muy sencillas bajo condiciones favorables, siempre que hayas recibido instrucción básica.",
                 rank_2: "Puedes pilotar modelos sencillos de tu categoría elegida y realizar maniobras habituales con seguridad.",
                 rank_3: "Puedes manejar vehículos especializados, navegar o volar en condiciones complicadas y responder a emergencias habituales.",
@@ -3144,7 +3144,7 @@
                 commonlyPossessedBy: [ "Profesionales", "Personal Policial y Militar", "Aficionados" ],
                 specialities: [ "Maniobras de Combate", "Mal Tiempo", "Espacios Reducidos / Baja Altitud", "Modelos Específicos", "Carreras", "Despegue / Aterrizaje / Atraque" ]
             },
-            { id: "archery", category: [ technique, secondary], name: "Arqueria", description: "Tiro con Arco engloba el uso de los arcos normales y las ballestas, así como su construcción y elaboración de flechas.",
+            { id: "archery", category: ["technique", "secondary"], name: "Arqueria", description: "Tiro con Arco engloba el uso de los arcos normales y las ballestas, así como su construcción y elaboración de flechas.",
                 rank_1: "Puedes utilizar un arco sencillo y acertar a objetivos grandes a corta distancia.",
                 rank_2: "Puedes disparar con precisión a objetivos habituales y conoces el mantenimiento básico de arcos y ballestas.",
                 rank_3: "Puedes acertar a objetivos pequeños a distancias considerables y fabricar o reparar flechas y equipo de tiro.",
@@ -3153,7 +3153,7 @@
                 commonlyPossessedBy: [ "Antiguos", "Cazadores", "Aficionados", "Competidores", "Tradicionalistas" ],
                 specialities: [ "Fuego Indirecto", "Bosques", "Tiros de Precisión", "Caza" ]
             },
-            { id: "sleightOfHand", category: [ technique, secondary], name: "Juego de Manos", description: "La velocidad y agilidad de tus manos puede engañar la vista. Realizar trucos mágicos, robar bolsillos o hacer trampa con las cartas son solo algunos usos.",
+            { id: "sleightOfHand", category: ["technique", "secondary"], name: "Juego de Manos", description: "La velocidad y agilidad de tus manos puede engañar la vista. Realizar trucos mágicos, robar bolsillos o hacer trampa con las cartas son solo algunos usos.",
                 rank_1: "Puedes realizar trucos sencillos con monedas, cartas y pequeños objetos, aunque alguien atento puede descubrir el engaño.",
                 rank_2: "Puedes ocultar objetos pequeños, realizar trucos de cartas y distraer a alguien mientras manipulas algo con las manos.",
                 rank_3: "Puedes robar bolsillos, hacer trampas con las cartas y realizar trucos de magia convincentes ante un público.",
@@ -3162,7 +3162,7 @@
                 commonlyPossessedBy: [ "Ladrones", "Magos", "Jugadores" ],
                 specialities: [ "Naipes", "Carterismo", "Conjuración", "Entretenimiento" ]
             },
-            { id: "professional", category: [ technique, secondary], name: "Profesion", description: "Esta categoría incluye cualquier cosa que el Narrador considere que puede ser una Habilidad básicamente activa que pueda enseñarse. Habrá que examinar antes las Técnicas y las Técnicas Secundarias existentes para determinar si una tarea particular puede ser especialidad de una de ellas.",
+            { id: "professional", category: ["technique", "secondary"], name: "Profesion", description: "Esta categoría incluye cualquier cosa que el Narrador considere que puede ser una Habilidad básicamente activa que pueda enseñarse. Habrá que examinar antes las Técnicas y las Técnicas Secundarias existentes para determinar si una tarea particular puede ser especialidad de una de ellas.",
                 rank_1: "Tienes conocimientos básicos de una profesión práctica y puedes realizar sus tareas más sencillas.",
                 rank_2: "Puedes realizar tareas habituales de tu profesión sin supervisión y resolver problemas comunes.",
                 rank_3: "Tienes experiencia profesional y puedes realizar trabajos complejos con autonomía.",
@@ -3171,7 +3171,7 @@
                 commonlyPossessedBy: [ "Profesionales", "Artesanos", "Trabajadores Especializados" ],
                 specialities: [ "Cocinar", "Desenfundar", "Herrería", "Falsificación", "Juego", "Mecánico" ]
             },
-            { id: "academicism", category: [knowledge, primary], name: "Academicismo", description: "Este Conocimiento general determina la erudición del personaje en las «humanidades»: literatura, historia, arte, filosofía y otras ciencias «liberales». Un vampiro con círculos en Academicismo suele tener una base sólida en estos campos, y en los niveles superiores podría ser considerado un experto en una o varias áreas de estudio. Este Conocimiento no solo sirve para impresionar en los bailes y otras funciones del elíseo, sino también ofrece valiosas pistas sobre los movimientos pasados (y futuros) de la Yihad.",
+            { id: "academicism", category: ["knowledge", "primary"], name: "Academicismo", description: "Este Conocimiento general determina la erudición del personaje en las «humanidades»: literatura, historia, arte, filosofía y otras ciencias «liberales». Un vampiro con círculos en Academicismo suele tener una base sólida en estos campos, y en los niveles superiores podría ser considerado un experto en una o varias áreas de estudio. Este Conocimiento no solo sirve para impresionar en los bailes y otras funciones del elíseo, sino también ofrece valiosas pistas sobre los movimientos pasados (y futuros) de la Yihad.",
                 rank_1: "Estudiante: Sabes que 1066 es algo más que el código de Beverly Hills.",
                 rank_2: "Licenciado: Puedes citar a los clásicos, identificar los principales movimientos culturales y hablar sobre las diferencias entre Ming y Moghul.",
                 rank_3: "Posgraduado: Podrías conseguir que te publicaran un artículo en el periódico de la universidad.",
@@ -3180,7 +3180,7 @@
                 commonlyPossessedBy: [ "Profesores", "Literatos", "Antiguos" ],
                 specialities: [ "Postestructuralismo", "Pintura Impresionista", "Roma Imperial", "Realismo Americano" ]
             },
-            { id: "science", category: [knowledge, primary], name: "Ciencia", description: "Tienes una comprensión básica de casi todas las ciencias «físicas», como la química, la biología, la física y la geología. Este Conocimiento tiene todo tipo de aplicaciones prácticas.",
+            { id: "science", category: ["knowledge", "primary"], name: "Ciencia", description: "Tienes una comprensión básica de casi todas las ciencias «físicas», como la química, la biología, la física y la geología. Este Conocimiento tiene todo tipo de aplicaciones prácticas.",
                 rank_1: "Estudiante: Conoces lo básico de muchas ciencias.",
                 rank_2: "Licenciado: Conoces las principales teorías.",
                 rank_3: "Posgraduado: Podrías enseñar en el instituto.",
@@ -3189,7 +3189,7 @@
                 commonlyPossessedBy: [ "Científicos", "Estudiantes", "Investigadores", "Profesores", "Ingenieros", "Técnicos", "Pilotos" ],
                 specialities: [ "Química", "Biología", "Geología", "Física", "Astronomía" ]
             },
-            { id: "finance", category: [knowledge, primary], name: "Finanzas", description: "Conoces todos los trucos del comercio, desde la evaluación del valor relativo de las cosas hasta los tipos de cambio. Este Conocimiento es imprescindible a la hora de vender, jugar con los números o invertir en bolsa. Unos niveles lo suficientemente altos te permitirán elevar tu nivel de vida de forma apreciable.",
+            { id: "finance", category: ["knowledge", "primary"], name: "Finanzas", description: "Conoces todos los trucos del comercio, desde la evaluación del valor relativo de las cosas hasta los tipos de cambio. Este Conocimiento es imprescindible a la hora de vender, jugar con los números o invertir en bolsa. Unos niveles lo suficientemente altos te permitirán elevar tu nivel de vida de forma apreciable.",
                 rank_1: "Estudiante: Has dado algunas clases de Economía.",
                 rank_2: "Licenciado: Tienes experiencia práctica y puedes mantener los libros en orden.",
                 rank_3: "Posgraduado: Serías un buen agente de bolsa.",
@@ -3198,7 +3198,7 @@
                 commonlyPossessedBy: [ "Ejecutivos", "Clases Altas", "Brokers", "Contables", "Peristas", "Camellos", "Contrabandistas" ],
                 specialities: [ "La Bolsa", "Lavado de Dinero", "Tasación", "Moneda Extranjera", "Contabilidad", "Corporaciones" ]
             },
-            { id: "computer", category: [knowledge, primary], name: "Informatica", description: "Este Conocimiento representa la habilidad de manejar y programar ordenadores, así como la de mantenerse informado de los últimos adelantos.",
+            { id: "computer", category: ["knowledge", "primary"], name: "Informatica", description: "Este Conocimiento representa la habilidad de manejar y programar ordenadores, así como la de mantenerse informado de los últimos adelantos.",
                 rank_1: "Estudiante: Señala y cliquea.",
                 rank_2: "Licenciado: Puedes procesar datos con facilidad.",
                 rank_3: "Posgraduado: Puedes diseñar programas.",
@@ -3207,7 +3207,7 @@
                 commonlyPossessedBy: [ "Piratas", "Oficinistas", "Programadores", "Procesadores de Datos", "Estudiantes" ],
                 specialities: [ "Lenguajes de programación", "Internet", "Encriptación", "Virus", "Recuperación de datos" ]
             },
-            { id: "investigation", category: [knowledge, primary], name: "Investigación", description: "Has aprendido a detectar detalles que otros pasarían por alto, lo que te convierte en un detective admirable. Este Conocimiento representa no solo un buen ojo para los detalles, sino también la habilidad de investigar y seguir pistas.",
+            { id: "investigation", category: ["knowledge", "primary"], name: "Investigación", description: "Has aprendido a detectar detalles que otros pasarían por alto, lo que te convierte en un detective admirable. Este Conocimiento representa no solo un buen ojo para los detalles, sino también la habilidad de investigar y seguir pistas.",
                 rank_1: "Estudiante: Has leído mucho a Agatha Christie.",
                 rank_2: "Licenciado: Oficial de Policía.",
                 rank_3: "Posgraduado: Detective privado.",
@@ -3216,7 +3216,7 @@
                 commonlyPossessedBy: [ "Detectives", "Aficionados al Misterio", "Policías" ],
                 specialities: [ "Forense", "Seguir", "Buscar" ]
             },
-            { id: "law", category: [knowledge, primary], name: "Leyes", description: "Con todos los abogados y legisladores que existen, este Conocimiento puede ser de gran utilidad. Leyes puede servir para realizar demandas, evitarlas o salir de la cárcel. Además, hasta los Vástagos tienen sus propias leyes, y más de un vampiro ha salvado su no-vida explotando astutamente un tecnicismo en algunas de las Tradiciones.",
+            { id: "law", category: ["knowledge", "primary"], name: "Leyes", description: "Con todos los abogados y legisladores que existen, este Conocimiento puede ser de gran utilidad. Leyes puede servir para realizar demandas, evitarlas o salir de la cárcel. Además, hasta los Vástagos tienen sus propias leyes, y más de un vampiro ha salvado su no-vida explotando astutamente un tecnicismo en algunas de las Tradiciones.",
                 rank_1: "Estudiante: Has visto muchas series de abogados.",
                 rank_2: "Licenciado: Has realizado estudios de Derecho.",
                 rank_3: "Posgraduado: Sigues a las ambulancias en busca de clientes.",
@@ -3225,7 +3225,7 @@
                 commonlyPossessedBy: [ "Abogados", "Policías", "Jueces", "Detectives", "Legisladores" ],
                 specialities: [ "Criminal", "Demandas", "Cortes", "Contratos", "Procedimiento Policial" ]
             },
-            { id: "linguistics", category: [knowledge, primary], name: "Linguistica", description: "Comienzas el juego con un idioma materno de tu elección sin coste alguno, pero si quieres hablar otras lenguas, tanto modernas como antiguas, debes tener Lingüistica. Esta Habilidad te permite comprender otros idiomas, pero en los niveles superiores también concede un conocimiento general de las estructuras lingüísticas. Sirve para reconocer acentos y resolver crucigramas.",
+            { id: "linguistics", category: ["knowledge", "primary"], name: "Linguistica", description: "Comienzas el juego con un idioma materno de tu elección sin coste alguno, pero si quieres hablar otras lenguas, tanto modernas como antiguas, debes tener Lingüistica. Esta Habilidad te permite comprender otros idiomas, pero en los niveles superiores también concede un conocimiento general de las estructuras lingüísticas. Sirve para reconocer acentos y resolver crucigramas.",
                 rank_1: "Estudiante: Un idioma.",
                 rank_2: "Licenciado: Dos idiomas.",
                 rank_3: "Posgraduado: Cuatro idiomas.",
@@ -3234,7 +3234,7 @@
                 commonlyPossessedBy: [ "Diplomáticos", "Embajadores", "Viajeros", "Vampiros Antiguos", "Criptólogos", "Eruditos", "Traductores" ],
                 specialities: [ "Lenguajes Romance", "Kanji", "Idiomas", "Jeroglíficos", "Expresión Escrita", "Cifrados" ]
             },
-            { id: "medicine", category: [knowledge, primary], name: "Medicina", description: "Comprendes el funcionamiento del cuerpo humano y, hasta cierto punto, también del vampírico. Esta Habilidad incluye conocimientos de medicina, enfermedades, primeros auxilios y diagnosis. Medicina es de gran ayuda para los Vástagos interesados en la reparación, el daño y el funcionamiento del cuerpo humano.",
+            { id: "medicine", category: ["knowledge", "primary"], name: "Medicina", description: "Comprendes el funcionamiento del cuerpo humano y, hasta cierto punto, también del vampírico. Esta Habilidad incluye conocimientos de medicina, enfermedades, primeros auxilios y diagnosis. Medicina es de gran ayuda para los Vástagos interesados en la reparación, el daño y el funcionamiento del cuerpo humano.",
                 rank_1: "Estudiante: Has dado un curso de RCP.",
                 rank_2: "Licenciado: Enfermero.",
                 rank_3: "Posgraduado: Médico general.",
@@ -3243,7 +3243,7 @@
                 commonlyPossessedBy: [ "Estudiantes de Medicina", "Doctores", "Salvavidas", "Padres", "Enfermeros", "Tzimisce" ],
                 specialities: [ "Transplante de Órganos", "Urgencias", "Envenenamientos", "Patología", "Farmacéutica" ]
             },
-            { id: "occultism", category: [knowledge, primary], name: "Ocultismo", description: "Conoces algunas disciplinas ocultistas, como el misticismo, las maldiciones, la magia, el folklore y, especialmente, la cultura vampírica. Al contrario que otros Conocimientos, Ocultismo no tiene porqué representar el dominio de una determinada información real, ya que gran parte no són más que rumores, mitos, especulaciones y herejías. Sin embargo, los secretos que se pueden aprender en este campo proceden de siglos de leyendas. Una puntuación elevada implica un profundo conocimiento de los vampiros, así como una buena base en los demás aspectos del ocultismo. Como mínimo serás capaz de discernir lo que es claramente falso.",
+            { id: "occultism", category: ["knowledge", "primary"], name: "Ocultismo", description: "Conoces algunas disciplinas ocultistas, como el misticismo, las maldiciones, la magia, el folklore y, especialmente, la cultura vampírica. Al contrario que otros Conocimientos, Ocultismo no tiene porqué representar el dominio de una determinada información real, ya que gran parte no són más que rumores, mitos, especulaciones y herejías. Sin embargo, los secretos que se pueden aprender en este campo proceden de siglos de leyendas. Una puntuación elevada implica un profundo conocimiento de los vampiros, así como una buena base en los demás aspectos del ocultismo. Como mínimo serás capaz de discernir lo que es claramente falso.",
                 rank_1: "Estudiante: Hojeas en la sección Nueva Era de Waldenbooks.",
                 rank_2: "Licenciado: Parece que detrás de los rumores hay algunas verdades inquietantes.",
                 rank_3: "Posgraduado: Has oído muchas cosas y has presenciado algunas personalmente.",
@@ -3252,7 +3252,7 @@
                 commonlyPossessedBy: [ "Ocultistas", "Supersticiosos", "Nueva Era", "Tremere" ],
                 specialities: [ "Conocimiento de los Vástagos", "Rituales", "Infernalismo", "Brujería" ]
             },
-            { id: "politics", category: [knowledge, primary], name: "Politica", description: "Estás familiarizado con la política del momento, incluyendo la gente que está al mando y el modo en que llegaron allí. Este Conocimiento puede ayudarte a influir en políticos mortales, o incluso ofrecerte un cierto conocimiento de la estructura del poder Cainita Local.",
+            { id: "politics", category: ["knowledge", "primary"], name: "Politica", description: "Estás familiarizado con la política del momento, incluyendo la gente que está al mando y el modo en que llegaron allí. Este Conocimiento puede ayudarte a influir en políticos mortales, o incluso ofrecerte un cierto conocimiento de la estructura del poder Cainita Local.",
                 rank_1: "Estudiante: Activista.",
                 rank_2: "Licenciado: Estudiante de Ciencias Políticas.",
                 rank_3: "Posgraduado: Director de campaña p de tertulia radiofónica.",
@@ -3261,7 +3261,7 @@
                 commonlyPossessedBy: [ "Activistas", "Políticos", "Abogados", "Vampiros" ],
                 specialities: [ "Urbana", "Estatal", "Federal", "Sobornos", "Dogma", "Radical", "Camarilla" ]
             },
-            { id: "bureaucracy", category: [ knowledge, secondary], name: "Burocracia", description: "Burocracia representa tu habilidad para conseguir lo que quieres del «sistema», ya sea mediante papeleo, llamadas telefónicas o sobornos.",
+            { id: "bureaucracy", category: ["knowledge", "secondary"], name: "Burocracia", description: "Burocracia representa tu habilidad para conseguir lo que quieres del «sistema», ya sea mediante papeleo, llamadas telefónicas o sobornos.",
                 rank_1: "Conoces los procedimientos burocráticos más habituales y sabes qué formularios presentar para realizar trámites sencillos.",
                 rank_2: "Puedes desenvolverte en organismos públicos y privados, identificar a quién acudir y evitar algunos obstáculos administrativos.",
                 rank_3: "Sabes acelerar trámites, conseguir documentos difíciles de obtener y utilizar contactos para sortear procedimientos engorrosos.",
@@ -3270,7 +3270,7 @@
                 commonlyPossessedBy: [ "Banqueros", "Oficinistas", "Abogados", "Políticos", "Periodistas" ],
                 specialities: [ "Negociación", "Sobornos", "Diplomacia", "Retrasos", "Gobierno", "Ejército" ]
             },
-            { id: "blackHandKnowledge", category: [ knowledge, secondary], name: "Conocimiento de la Mano Negra", description: "Has descubierto información sobre la Mano Negra que puede o no ser cierta, ya que fuera de esta organización se sabe muy poco.",
+            { id: "blackHandKnowledge", category: ["knowledge", "secondary"], name: "Conocimiento de la Mano Negra", description: "Has descubierto información sobre la Mano Negra que puede o no ser cierta, ya que fuera de esta organización se sabe muy poco.",
                 rank_1: "Has oído rumores sobre la Mano Negra y conoces algunas de sus historias más conocidas.",
                 rank_2: "Conoces sus principios generales, algunas figuras importantes y ciertas tácticas atribuidas a la organización.",
                 rank_3: "Puedes identificar miembros, reconocer símbolos y rituales, y distinguir algunos rumores verdaderos de las falsedades.",
@@ -3279,7 +3279,7 @@
                 commonlyPossessedBy: [ "Miembros de la Mano Negra", "Orden de San Blaise", "Líderes del Sabbat" ],
                 specialities: [ "Historia", "Tácticas", "Secretos", "Rituales", "Miembros Locales" ]
             },
-            { id: "clanKnowledge", category: [ knowledge, secondary], name: "Conocimiento de Clan", description: "Dispones de información sobre un clan particular de vampiros que no debería tener ningún ajeno al clan. Conoces las costumbres del clan, sus rituales, secretos y puedes aprovecharte de este conocimiento. No obstante, a los miembros del clan en cuestión puede no gustarles que sepas todo esto. Este Conocimiento solo garantiza información acerca de un clan en particular. Debe adquirirse por separado para cada clan.",
+            { id: "clanKnowledge", category: ["knowledge", "secondary"], name: "Conocimiento de Clan", description: "Dispones de información sobre un clan particular de vampiros que no debería tener ningún ajeno al clan. Conoces las costumbres del clan, sus rituales, secretos y puedes aprovecharte de este conocimiento. No obstante, a los miembros del clan en cuestión puede no gustarles que sepas todo esto. Este Conocimiento solo garantiza información acerca de un clan en particular. Debe adquirirse por separado para cada clan.",
                 rank_1: "Conoces las costumbres generales del clan, sus disciplinas características y algunas de sus tradiciones más conocidas.",
                 rank_2: "Estás familiarizado con su estructura interna, sus figuras importantes y sus costumbres menos evidentes.",
                 rank_3: "Conoces rituales, rivalidades y secretos que la mayoría de los vampiros ajenos al clan ignoran.",
@@ -3288,7 +3288,7 @@
                 commonlyPossessedBy: [ "Vástagos", "Cazadores", "Ghouls Ambiciosos", "Estudiosos de lo Arcano" ],
                 specialities: [ "Estructura de Poder", "Cadena de Mando", "Secretos", "Peces Gordos" ]
             },
-            { id: "underworldKnowledge", category: [ knowledge, secondary], name: "Conocimiento del Bajo Mundo", description: "Conoces las políticas y figuras del crimen organizado dentro de tu ciudad. Comprendes el funcionamiento del sistema. Sabes dónde conseguir lo que buscas y quiénes son los jugadores. Este conocimiento puede abarcar a miembros de todas las organizaciones criminales, étnicas o no, incluyendo a la Mafia, la Yakuza y las Bandas Callejeras.",
+            { id: "underworldKnowledge", category: ["knowledge", "secondary"], name: "Conocimiento del Bajo Mundo", description: "Conoces las políticas y figuras del crimen organizado dentro de tu ciudad. Comprendes el funcionamiento del sistema. Sabes dónde conseguir lo que buscas y quiénes son los jugadores. Este conocimiento puede abarcar a miembros de todas las organizaciones criminales, étnicas o no, incluyendo a la Mafia, la Yakuza y las Bandas Callejeras.",
                 rank_1: "Conoces algunas bandas locales, sus territorios y los lugares donde se mueve el mundo criminal.",
                 rank_2: "Reconoces a los principales grupos delictivos y sabes cómo contactar con delincuentes de poca monta.",
                 rank_3: "Conoces las relaciones entre organizaciones, sus negocios y sus principales representantes.",
@@ -3297,7 +3297,7 @@
                 commonlyPossessedBy: [ "Dones de la Mafia", "Yakuza", "Gobernantes", "Policías", "Criminales con Contactos" ],
                 specialities: [ "Prestamistas", "Drogas", "Contrabando", "Esclavitud" ]
             },
-            { id: "cryptography", category: [ knowledge, secondary], name: "Criptografia", description: "Estás habituado a crear y romper códigos y claves. Con una tirada de Inteligencia + Criptografía (Dificultad definida por el Narrador, base 7) puedes crear un código que solo entenderá aquel que haya sacado igual o mayor cantidad de éxitos en la misma tirada. Algunos códigos pueden requerir niveles de Informática. Los códigos gubernamentales pueden llevar semanas de arduo trabajo, o ser irrompibles.",
+            { id: "cryptography", category: ["knowledge", "secondary"], name: "Criptografia", description: "Estás habituado a crear y romper códigos y claves. Con una tirada de Inteligencia + Criptografía (Dificultad definida por el Narrador, base 7) puedes crear un código que solo entenderá aquel que haya sacado igual o mayor cantidad de éxitos en la misma tirada. Algunos códigos pueden requerir niveles de Informática. Los códigos gubernamentales pueden llevar semanas de arduo trabajo, o ser irrompibles.",
                 rank_1: "Puedes crear y reconocer códigos sencillos, sustituciones de letras y mensajes ocultos básicos.",
                 rank_2: "Puedes descifrar códigos comunes y crear sistemas de comunicación que resulten difíciles de comprender para una persona sin preparación.",
                 rank_3: "Puedes analizar cifrados complejos, detectar patrones y proteger comunicaciones mediante sistemas elaborados.",
@@ -3306,7 +3306,7 @@
                 commonlyPossessedBy: [ "Matemáticos", "Programadores", "Espías", "Oficiales Militares de Inteligencia" ],
                 specialities: [ "Comprensión de Datos", "Encriptación Matemática", "Encriptación Alfabética" ]
             },
-            { id: "camarillaCulture", category: [ knowledge, secondary], name: "Cultura de la Camarilla", description: "Sabes mucho sobre la Camarilla. Estás familiarizado con sus dirigentes, tanto reales como las marionetas, y con miles de detalles más. No todos los miembros de la Camarilla tienen esta Habilidad.",
+            { id: "camarillaCulture", category: ["knowledge", "secondary"], name: "Cultura de la Camarilla", description: "Sabes mucho sobre la Camarilla. Estás familiarizado con sus dirigentes, tanto reales como las marionetas, y con miles de detalles más. No todos los miembros de la Camarilla tienen esta Habilidad.",
                 rank_1: "Conoces los principios básicos de la Camarilla, sus Tradiciones y algunas de sus figuras más conocidas.",
                 rank_2: "Estás familiarizado con la organización, sus cargos y las responsabilidades de sus principales autoridades.",
                 rank_3: "Conoces la historia de la secta, sus conflictos internos y las relaciones entre sus principales dirigentes.",
@@ -3315,7 +3315,7 @@
                 commonlyPossessedBy: [ "Miembros de la Camarilla", "Espías del Sabbat", "Sabios Independientes" ],
                 specialities: [ "Historia", "Leyendas", "Príncipes", "Leyes y Decisiones" ]
             },
-            { id: "sewerCulture", category: [ knowledge, secondary], name: "Cultura de las Alcantarillas", description: "Sabes bastante sobre las alcantarillas en general y estás familiarizado con las de tu ciudad en particular. Conoces las leyendas sobre estos lugares, pudiendo identificar cuáles son ciertas y cuáles son falsas, qué territorios han sido reclamados por Nosferatu o Giovanni y dónde se encuentran.",
+            { id: "sewerCulture", category: ["knowledge", "secondary"], name: "Cultura de las Alcantarillas", description: "Sabes bastante sobre las alcantarillas en general y estás familiarizado con las de tu ciudad en particular. Conoces las leyendas sobre estos lugares, pudiendo identificar cuáles son ciertas y cuáles son falsas, qué territorios han sido reclamados por Nosferatu o Giovanni y dónde se encuentran.",
                 rank_1: "Conoces la distribución general de las alcantarillas y algunos de sus accesos más evidentes.",
                 rank_2: "Puedes orientarte por los túneles, reconocer rutas habituales y localizar algunos refugios o escondrijos.",
                 rank_3: "Conoces buena parte de la red subterránea local, sus leyendas y los territorios reclamados por diferentes grupos.",
@@ -3324,7 +3324,7 @@
                 commonlyPossessedBy: [ "Nosferatu", "Giovanni", "Samedi", "Empleados de Mantenimiento" ],
                 specialities: [ "Comida", "Atajos", "Refugios", "Mantenerse Limpio", "Escondrijos" ]
             },
-            { id: "sabbatCulture", category: [ knowledge, secondary], name: "Cultura del Sabbat", description: "Conoces cosas sobre el Sabbat. Sabes quién manda en cada sitio, su historia, los principios de las diversas creencias, las manadas famosas e innumerables cosas más. No todos los miembros del Sabbat poseen este conocimiento. Los Ritos de Iniciación evitan que este conocimiento pueda ser adquirido durante la creación del personaje.",
+            { id: "sabbatCulture", category: ["knowledge", "secondary"], name: "Cultura del Sabbat", description: "Conoces cosas sobre el Sabbat. Sabes quién manda en cada sitio, su historia, los principios de las diversas creencias, las manadas famosas e innumerables cosas más. No todos los miembros del Sabbat poseen este conocimiento. Los Ritos de Iniciación evitan que este conocimiento pueda ser adquirido durante la creación del personaje.",
                 rank_1: "Conoces los principios generales del Sabbat, sus creencias y algunas de sus prácticas más conocidas.",
                 rank_2: "Estás familiarizado con sus jerarquías, sus cargos y las funciones de las manadas.",
                 rank_3: "Conoces su historia, sus principales figuras y los ritos que forman parte de su cultura.",
@@ -3333,7 +3333,7 @@
                 commonlyPossessedBy: [ "Miembros del Sabbat", "Espías de la Camarilla", "Arcontes de la Camarilla" ],
                 specialities: [ "Historia", "Leyendas", "Líderes", "Auctoritas Ritae", "Temas Candentes" ]
             },
-            { id: "localCulture", category: [ knowledge, secondary], name: "Cultura Local", description: "Estás familiarizado con la geografía, la política y los residentes mortales de una zona. Este conocimiento no abarca los asuntos vampíricos.",
+            { id: "localCulture", category: ["knowledge", "secondary"], name: "Cultura Local", description: "Estás familiarizado con la geografía, la política y los residentes mortales de una zona. Este conocimiento no abarca los asuntos vampíricos.",
                 rank_1: "Conoces los principales lugares de la zona y algunos aspectos de su historia y costumbres.",
                 rank_2: "Puedes orientarte con facilidad y conoces los barrios, las instituciones y los servicios más importantes.",
                 rank_3: "Estás familiarizado con la política local, las figuras públicas y las costumbres de sus habitantes.",
@@ -3342,7 +3342,7 @@
                 commonlyPossessedBy: [ "Policías Locales", "Guías Turísticos", "Reporteros", "Urbanistas" ],
                 specialities: [ "Historia", "Geografía", "Política", "Transporte", "Costumbres" ]
             },
-            { id: "research", category: [ knowledge, secondary], name: "Documentación", description: "Cualquiera que desee encontrar una información específica necesita este Conocimiento. Documentación y el material adecuado permiten dar con prácticamente cualquier cosa que haya sido puesta sobre el papel.",
+            { id: "research", category: ["knowledge", "secondary"], name: "Documentación", description: "Cualquiera que desee encontrar una información específica necesita este Conocimiento. Documentación y el material adecuado permiten dar con prácticamente cualquier cosa que haya sido puesta sobre el papel.",
                 rank_1: "Sabes buscar información en libros, archivos y fuentes documentales sencillas.",
                 rank_2: "Puedes localizar datos concretos en bibliotecas, hemerotecas y archivos públicos.",
                 rank_3: "Sabes investigar temas complejos, cruzar distintas fuentes y encontrar información difícil de localizar.",
@@ -3351,7 +3351,7 @@
                 commonlyPossessedBy: [ "Profesores", "Escritores", "Periodistas", "Bibliotecarios", "Eruditos" ],
                 specialities: [ "Online", "Ocultismo", "Tradición Oral", "Lectura Rápida", "Entrevistas" ]
             },
-            { id: "economics", category: [ knowledge, secondary], name: "Economia", description: "La Economía es el estudio de cómo se mueve el dinero y de sus efectos. Puedes predecir, con cierta precisión, las tendencias y pautas financieras. Aparte de esto, estás al corriente de los efectos de los Vástagos sobre los mercados mundiales.",
+            { id: "economics", category: ["knowledge", "secondary"], name: "Economia", description: "La Economía es el estudio de cómo se mueve el dinero y de sus efectos. Puedes predecir, con cierta precisión, las tendencias y pautas financieras. Aparte de esto, estás al corriente de los efectos de los Vástagos sobre los mercados mundiales.",
                 rank_1: "Comprendes los conceptos económicos básicos y puedes interpretar precios, presupuestos y operaciones sencillas.",
                 rank_2: "Puedes analizar negocios, identificar gastos innecesarios y comprender las tendencias económicas más comunes.",
                 rank_3: "Puedes evaluar inversiones, interpretar mercados y anticipar algunos cambios financieros.",
@@ -3360,7 +3360,7 @@
                 commonlyPossessedBy: [ "Economistas", "Agentes de Bolsa", "Ventrue", "Asesores Financieros" ],
                 specialities: [ "Macroeconomía", "Altas Finanzas", "Microeconomía", "Inversiones" ]
             },
-            { id: "enigmas", category: [ knowledge, secondary], name: "Enigmas", description: "Enigmas te permite reunir información para resolver rompecabezas de todas las formas y tamaños. También es útil para penetrar los múltiples velos de engaño con los que se rodean tanto los Vástagos como el ganado.",
+            { id: "enigmas", category: ["knowledge", "secondary"], name: "Enigmas", description: "Enigmas te permite reunir información para resolver rompecabezas de todas las formas y tamaños. También es útil para penetrar los múltiples velos de engaño con los que se rodean tanto los Vástagos como el ganado.",
                 rank_1: "Puedes resolver acertijos sencillos y reconocer patrones evidentes.",
                 rank_2: "Puedes relacionar pistas, interpretar símbolos y resolver rompecabezas de dificultad moderada.",
                 rank_3: "Puedes abordar enigmas complejos, descubrir contradicciones y encontrar conexiones que no resultan evidentes.",
@@ -3369,7 +3369,7 @@
                 commonlyPossessedBy: [ "Sabios", "Filósofos", "Metafísicos", "Detectives", "Místicos", "Jugadores" ],
                 specialities: [ "Acertijos", "Interpretación de los Sueños", "Física Cuántica" ]
             },
-            { id: "history", category: [ knowledge, secondary], name: "Historia", description: "Estás familiarizado con la sucesión de acontecimientos, mortales e inmortales. Puedes ubicar sucesos en su contexto histórico e incluso detectar la influencia de la Estirpe en el transcurso de la historia mortal.",
+            { id: "history", category: ["knowledge", "secondary"], name: "Historia", description: "Estás familiarizado con la sucesión de acontecimientos, mortales e inmortales. Puedes ubicar sucesos en su contexto histórico e incluso detectar la influencia de la Estirpe en el transcurso de la historia mortal.",
                 rank_1: "Conoces los acontecimientos históricos más importantes y puedes ubicar hechos conocidos en su época.",
                 rank_2: "Estás familiarizado con períodos históricos concretos y puedes reconocer personajes, conflictos y movimientos importantes.",
                 rank_3: "Puedes relacionar acontecimientos de distintas épocas y comprender sus causas y consecuencias.",
@@ -3378,7 +3378,7 @@
                 commonlyPossessedBy: [ "Historiadores", "Antiguos", "Profesores Universitarios", "Recreadores Históricos" ],
                 specialities: [ "Historia Militar", "Historia de la Estirpe", "Historia Social" ]
             },
-            { id: "computerHacking", category: [ knowledge, secondary], name: "Hackear", description: "Puedes usar tu ordenador para introducir tu presencia virtual en los sistemas ajenos. Esto incluye que puedas hacerlo mientras cubres tus pasos.",
+            { id: "computerHacking", category: ["knowledge", "secondary"], name: "Hackear", description: "Puedes usar tu ordenador para introducir tu presencia virtual en los sistemas ajenos. Esto incluye que puedas hacerlo mientras cubres tus pasos.",
                 rank_1: "Puedes acceder a sistemas poco protegidos y realizar intrusiones digitales sencillas.",
                 rank_2: "Puedes superar medidas de seguridad comunes, aprovechar vulnerabilidades conocidas y ocultar algunas de tus acciones.",
                 rank_3: "Puedes penetrar sistemas protegidos, obtener información restringida y borrar rastros digitales.",
@@ -3387,7 +3387,7 @@
                 commonlyPossessedBy: [ "Piratas Informáticos", "Especialistas de Seguridad", "Intrusos Telefónicos" ],
                 specialities: [ "Seguridad Militar", "Asuntos Financieros", "Virus", "Cifrado" ]
             },
-            { id: "psychology", category: [ knowledge, secondary], name: "Psicologia", description: "Cuentas con conocimientos de psicología, tanto teóricos como prácticos.",
+            { id: "psychology", category: ["knowledge", "secondary"], name: "Psicologia", description: "Cuentas con conocimientos de psicología, tanto teóricos como prácticos.",
                 rank_1: "Conoces los conceptos básicos de la psicología y puedes reconocer algunas reacciones emocionales habituales.",
                 rank_2: "Puedes interpretar comportamientos comunes y comprender ciertos patrones de pensamiento y conducta.",
                 rank_3: "Puedes analizar personalidades, reconocer trastornos y comprender motivaciones complejas.",
@@ -3396,7 +3396,7 @@
                 commonlyPossessedBy: [ "Psiquiatras", "Psicólogos", "Asistentes Psicológicos", "Trabajadores Sociales" ],
                 specialities: [ "Freudiana", "Neuropsiquiatría", "Psicopatología", "Jungiana" ]
             },
-            { id: "citySecrets", category: [ knowledge, secondary], name: "Secretos de Ciudad", description: "Sabes cosas. Secretos de la Ciudad es una medida de lo que tu personaje conoce sobre los asuntos ocultos de la zona en que vive: las intrigas, las luchas por el poder, las estructuras sociales y las traiciones de cada noche, sin limitarse necesariamente a los Vástagos. Este Conocimiento no puede ser adquirido durante la creación del personaje. Se recomienda que el Narrador le otorgue a esta Habilidad Secundaria puntos al final de determinadas crónicas en las cuales los personajes logren una mayor familiarización con el mundo de los Vástagos. La ciudad o zona de la cual se conoce debe ser especificada y hay una Habilidad Secundaria para cada una.",
+            { id: "citySecrets", category: ["knowledge", "secondary"], name: "Secretos de Ciudad", description: "Sabes cosas. Secretos de la Ciudad es una medida de lo que tu personaje conoce sobre los asuntos ocultos de la zona en que vive: las intrigas, las luchas por el poder, las estructuras sociales y las traiciones de cada noche, sin limitarse necesariamente a los Vástagos. Este Conocimiento no puede ser adquirido durante la creación del personaje. Se recomienda que el Narrador le otorgue a esta Habilidad Secundaria puntos al final de determinadas crónicas en las cuales los personajes logren una mayor familiarización con el mundo de los Vástagos. La ciudad o zona de la cual se conoce debe ser especificada y hay una Habilidad Secundaria para cada una.",
                 rank_1: "Conoces algunos rumores locales, figuras influyentes y lugares donde se reúnen los habitantes sobrenaturales.",
                 rank_2: "Estás familiarizado con las principales facciones y algunas de las intrigas que afectan a la zona.",
                 rank_3: "Conoces las relaciones de poder, las rivalidades y los secretos de varios grupos importantes de la ciudad.",
@@ -3405,7 +3405,7 @@
                 commonlyPossessedBy: [ "Vástagos", "Ghouls", "Cazadores con Suerte", "Reporteros" ],
                 specialities: [ "Príncipe / Arzobispo", "Primogenitura", "Alta Sociedad", "Mascarada" ]
             },
-            { id: "expertKnowledge", category: [ knowledge, secondary], name: "Conocimiento Experto", description: "Este Conocimiento representa cualquier actividad básicamente intelectual o mental que deba ser estudiada. El Narrador debe examinar la lista de Conocimientos básicos y secundarios para determinar si un campo específico cae dentro de alguno de ellos. Conocimientos sugeridos: Arqueología, Ingeniería (Aeroespacial, Arquitectura, Mecánica, etc.), Ciencia Militar y Filosofía.",
+            { id: "expertKnowledge", category: ["knowledge", "secondary"], name: "Conocimiento Experto", description: "Este Conocimiento representa cualquier actividad básicamente intelectual o mental que deba ser estudiada. El Narrador debe examinar la lista de Conocimientos básicos y secundarios para determinar si un campo específico cae dentro de alguno de ellos. Conocimientos sugeridos: Arqueología, Ingeniería (Aeroespacial, Arquitectura, Mecánica, etc.), Ciencia Militar y Filosofía.",
                 rank_1: "Posees conocimientos básicos del campo elegido y comprendes sus conceptos fundamentales.",
                 rank_2: "Tienes formación suficiente para realizar tareas habituales y resolver problemas comunes relacionados con tu especialidad.",
                 rank_3: "Eres un profesional competente, capaz de abordar problemas complejos y aplicar tus conocimientos de forma independiente.",
@@ -8108,7 +8108,6 @@
 
         // --- HABILIDADES ---
         const abilityRecords = skills;
-
         const abilityContainer = document.getElementById("systemAbilities");
 
         abilityContainer.innerHTML = `
@@ -8116,15 +8115,19 @@
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
                     <h2 style="margin:0;">Habilidades</h2>
                     <div style="display:flex; gap:6px;">
-                        <button class="tab-button active" id="abilityPrimaryToggle" type="button">Principales</button>
-                        <button class="tab-button" id="abilitySecondaryToggle" type="button">Secundarias</button>
+                        <button class="tab-button active" id="abilityPrimaryToggle" type="button">
+                            Principales
+                        </button>
+                        <button class="tab-button" id="abilitySecondaryToggle" type="button">
+                            Secundarias
+                        </button>
                     </div>
                 </div>
 
                 <p>Las habilidades representan los conocimientos, talentos y técnicas aprendidos por el personaje.</p>
 
                 <div class="tabs" id="abilityCategorySelector">
-                    <button class="tab-button" data-category="talent">Talentos</button>
+                    <button class="tab-button active" data-category="talent">Talentos</button>
                     <button class="tab-button" data-category="technique">Técnicas</button>
                     <button class="tab-button" data-category="knowledge">Conocimientos</button>
                 </div>
@@ -8140,12 +8143,12 @@
             const results = document.getElementById("abilityResults");
 
             const filteredAbilities = abilityRecords.filter(item => {
-                const categoryMatch = item.category.includes(selectedAbilityCategory);
-                const priorityMatch = selectedAbilityPriorities.some(priority =>
-                    item.category.includes(priority)
-                );
+                const categories = item.category || [];
 
-                return categoryMatch && priorityMatch;
+                return categories.includes(selectedAbilityCategory) &&
+                    selectedAbilityPriorities.some(priority =>
+                        categories.includes(priority)
+                    );
             });
 
             results.innerHTML = filteredAbilities.map(item => `
@@ -8163,17 +8166,22 @@
 
                     <div style="margin-top:10px;">
                         <strong>Comúnmente poseído por</strong>
-                        <span style="display:block;">${(item.commonlyPossessedBy || []).join(", ")}</span>
+                        <span style="display:block;">
+                            ${(item.commonlyPossessedBy || []).join(", ")}
+                        </span>
                     </div>
 
                     <div style="margin-top:10px;">
                         <strong>Especializaciones</strong>
-                        <span style="display:block;">${(item.specialities || []).join(", ")}</span>
+                        <span style="display:block;">
+                            ${(item.specialities || []).join(", ")}
+                        </span>
                     </div>
                 </div>
             `).join("");
         }
 
+        // Filtro de habilidades principales y secundarias
         const abilityPriorityButtons = {
             primary: document.getElementById("abilityPrimaryToggle"),
             secondary: document.getElementById("abilitySecondaryToggle")
@@ -8197,6 +8205,7 @@
             });
         });
 
+        // Filtro de talentos, técnicas y conocimientos
         document.querySelectorAll("#abilityCategorySelector .tab-button")
             .forEach(button => {
                 button.addEventListener("click", function() {
@@ -8214,31 +8223,7 @@
                 });
             });
 
-        document.querySelector('#abilityCategorySelector [data-category="talent"]')
-            .classList.add("active");
-
         renderAbilityResults();
-
-        // --- COMBATE: INICIATIVA ---
-        function renderCombatList(containerId, items, showSystem = false) {
-            const container = document.getElementById(containerId);
-
-            container.innerHTML = `
-                <div class="rule-list">
-                    ${items.map(item => `
-                        <div class="rule-item">
-                            <strong>${item.order ? item.order + ". " : ""}${item.name}</strong>
-                            <span>
-                                ${item.description || ""}
-                                ${showSystem && item.system
-                                    ? " " + item.system.join(" ")
-                                    : ""}
-                            </span>
-                        </div>
-                    `).join("")}
-                </div>
-            `;
-        }
 
         // --- EXPLICACIÓN DE INICIATIVA ---
         const initiativeRule = combatSystem.concepts.find(
