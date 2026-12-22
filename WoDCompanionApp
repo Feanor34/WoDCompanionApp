@@ -2964,7 +2964,7 @@
                 commonlyPossessedBy: [ "Sabbat", "Policías", "Militares", "Cazadores", "Fanáticos de la Supervivencia" ],
                 specialities: [ "Desenfundado Rápido", "Fabricación", "Pistolas", "Tiro de Precisión", "Revólveres", "Escopetas" ]
             },
-            { id: "drive", category: [ echnique, primary], name: "Conducir", description: "Sabes conducir un coche y probablemente otros vehículos. Esta Técnica no te proporciona automáticamente una familiaridad con artefactos más complicados como tanques o camiones de 18 ruedas, y las dificultades pueden variar dependiendo de los vehículos con los que hayas tenido experiencia. Después de todo, saber llevar un monovolumen no te sirve para controlar un Lotus a 200 km/h.",
+            { id: "drive", category: [ technique, primary], name: "Conducir", description: "Sabes conducir un coche y probablemente otros vehículos. Esta Técnica no te proporciona automáticamente una familiaridad con artefactos más complicados como tanques o camiones de 18 ruedas, y las dificultades pueden variar dependiendo de los vehículos con los que hayas tenido experiencia. Después de todo, saber llevar un monovolumen no te sirve para controlar un Lotus a 200 km/h.",
                 rank_1: "Te manejas con la transmisión automática.",
                 rank_2: "Sabes conducir un cambio manual.",
                 rank_3: "Camionero.",
@@ -8107,13 +8107,7 @@
         );
 
         // --- HABILIDADES ---
-        const abilityRecords = [
-            alert, athletics, streetwise, empathy, dodge, expression, intimidation, leadership, brawl, subterfuge, agenciar, goodFortune, search, diplomacy, style, grace, imitation, instruction, interrogation, intrigue,
-            intuition, throwing, masquerade, begging, haggling, ventriloquism, hobby, melee, firearms, drive, etiquette, performance, crafts, security, stealth, survival, animalKen, acrobatics, camouflage, hunting,
-            fireDance, demolitions, disguise, riding, flirting, herbalism, lipReading, meditation, piloting, archery, sleightOfHand, professional, academicism, science, finance, computer, investigation, law, linguistics,
-            medicine, occultism, politics, bureaucracy, blackHandKnowledge, clanKnowledge, underworldKnowledge, cryptography, camarillaCulture, sewerCulture, sabbatCulture, localCulture, research, economics, enigmas,
-            history, computerHacking, psychology, citySecrets, expertKnowledge
-        ];
+        const abilityRecords = skills;
 
         const abilityContainer = document.getElementById("systemAbilities");
 
@@ -8126,31 +8120,30 @@
                         <button class="tab-button" id="abilitySecondaryToggle" type="button">Secundarias</button>
                     </div>
                 </div>
+
                 <p>Las habilidades representan los conocimientos, talentos y técnicas aprendidos por el personaje.</p>
 
                 <div class="tabs" id="abilityCategorySelector">
-                    <button class="tab-button" data-category="Talento">Talentos</button>
-                    <button class="tab-button" data-category="Tecnica">Técnicas</button>
-                    <button class="tab-button" data-category="Conocimiento">Conocimientos</button>
+                    <button class="tab-button" data-category="talent">Talentos</button>
+                    <button class="tab-button" data-category="technique">Técnicas</button>
+                    <button class="tab-button" data-category="knowledge">Conocimientos</button>
                 </div>
 
                 <div class="rule-list" id="abilityResults"></div>
             </div>
         `;
 
-        let selectedAbilityCategory = "all";
+        let selectedAbilityCategory = "talent";
         let selectedAbilityPriorities = ["primary"];
 
         function renderAbilityResults() {
             const results = document.getElementById("abilityResults");
 
             const filteredAbilities = abilityRecords.filter(item => {
-                const categoryMatch =
-                    selectedAbilityCategory === "all" ||
-                    item.category === selectedAbilityCategory;
-
-                const priorityMatch =
-                    selectedAbilityPriorities.includes(item.type);
+                const categoryMatch = item.category.includes(selectedAbilityCategory);
+                const priorityMatch = selectedAbilityPriorities.some(priority =>
+                    item.category.includes(priority)
+                );
 
                 return categoryMatch && priorityMatch;
             });
@@ -8161,11 +8154,11 @@
                     <span style="display:block;">${item.description || ""}</span>
 
                     <div style="margin-top:10px;">
-                        <span style="display:block;">● Nivel 1: ${item.first || ""}</span>
-                        <span style="display:block;">●● Nivel 2: ${item.second || ""}</span>
-                        <span style="display:block;">●●● Nivel 3: ${item.third || ""}</span>
-                        <span style="display:block;">●●●● Nivel 4: ${item.fourth || ""}</span>
-                        <span style="display:block;">●●●●● Nivel 5: ${item.fifth || ""}</span>
+                        <span style="display:block;">● Nivel 1: ${item.rank_1 || ""}</span>
+                        <span style="display:block;">●● Nivel 2: ${item.rank_2 || ""}</span>
+                        <span style="display:block;">●●● Nivel 3: ${item.rank_3 || ""}</span>
+                        <span style="display:block;">●●●● Nivel 4: ${item.rank_4 || ""}</span>
+                        <span style="display:block;">●●●●● Nivel 5: ${item.rank_5 || ""}</span>
                     </div>
 
                     <div style="margin-top:10px;">
@@ -8175,7 +8168,7 @@
 
                     <div style="margin-top:10px;">
                         <strong>Especializaciones</strong>
-                        <span style="display:block;">${(item.specialties || []).join(", ")}</span>
+                        <span style="display:block;">${(item.specialities || []).join(", ")}</span>
                     </div>
                 </div>
             `).join("");
@@ -8186,7 +8179,7 @@
             secondary: document.getElementById("abilitySecondaryToggle")
         };
 
-        Object.entries(abilityPriorityButtons).forEach(function([priority, button]) {
+        Object.entries(abilityPriorityButtons).forEach(([priority, button]) => {
             button.addEventListener("click", function() {
                 if (selectedAbilityPriorities.includes(priority)) {
                     selectedAbilityPriorities =
@@ -8207,10 +8200,7 @@
         document.querySelectorAll("#abilityCategorySelector .tab-button")
             .forEach(button => {
                 button.addEventListener("click", function() {
-                    selectedAbilityCategory =
-                        selectedAbilityCategory === button.dataset.category
-                            ? "all"
-                            : button.dataset.category;
+                    selectedAbilityCategory = button.dataset.category;
 
                     document.querySelectorAll("#abilityCategorySelector .tab-button")
                         .forEach(item => {
@@ -8223,6 +8213,9 @@
                     renderAbilityResults();
                 });
             });
+
+        document.querySelector('#abilityCategorySelector [data-category="talent"]')
+            .classList.add("active");
 
         renderAbilityResults();
 
